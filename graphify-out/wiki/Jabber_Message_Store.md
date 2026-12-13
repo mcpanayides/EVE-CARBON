@@ -1,11 +1,10 @@
 # Jabber Message Store
 
-> 26 nodes · cohesion 0.09
+> 19 nodes · cohesion 0.13
 
 ## Key Concepts
 
 - **jabber_data_db.js** (24 connections) — `src/jabber_data_db.js`
-- **jabber_rooms.test.js** (12 connections) — `test/jabber_rooms.test.js`
 - **parseJabberMessage()** (5 connections) — `src/jabber_data_db.js`
 - **extractField()** (4 connections) — `src/jabber_data_db.js`
 - **stripInvisible()** (3 connections) — `src/jabber_data_db.js`
@@ -21,34 +20,26 @@
 - **initJabberDb()** (1 connections) — `src/jabber_data_db.js`
 - **markRoomRead()** (1 connections) — `src/jabber_data_db.js`
 - **wipeJabberDb()** (1 connections) — `src/jabber_data_db.js`
-- **roomMsg()** (1 connections) — `test/jabber_rooms.test.js`
 - **{ open }** (1 connections) — `src/jabber_data_db.js`
 - **path** (1 connections) — `src/jabber_data_db.js`
 - **sqlite3** (1 connections) — `src/jabber_data_db.js`
-- **assert** (1 connections) — `test/jabber_rooms.test.js`
-- **fs** (1 connections) — `test/jabber_rooms.test.js`
-- **os** (1 connections) — `test/jabber_rooms.test.js`
-- **path** (1 connections) — `test/jabber_rooms.test.js`
-- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Palette Accent Split Test](Palette_Accent_Split_Test.md) (3 shared connections)
 - [Demo Calendar Feeds](Demo_Calendar_Feeds.md) (2 shared connections)
-- [NPM Runtime Dependencies](NPM_Runtime_Dependencies.md) (2 shared connections)
-- [PI Roles Test](PI_Roles_Test.md) (2 shared connections)
+- [Fleet Ops Test](Fleet_Ops_Test.md) (2 shared connections)
 - [Electron Main Process](Electron_Main_Process.md) (1 shared connections)
-- [Asset Valuation Test](Asset_Valuation_Test.md) (1 shared connections)
+- [Modern Layout Shipped Test](Modern_Layout_Shipped_Test.md) (1 shared connections)
+- [Alliance Packs Spec](Alliance_Packs_Spec.md) (1 shared connections)
 
 ## Source Files
 
 - `src/jabber_data_db.js`
-- `test/jabber_rooms.test.js`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (71%)
-- INFERRED: 12 (29%)
+- EXTRACTED: 18 (60%)
+- INFERRED: 12 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

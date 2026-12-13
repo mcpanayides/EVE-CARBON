@@ -2,7 +2,7 @@
 
 > God node · 44 connections · `src/vendor/chartjs/chart.umd.js`
 
-**Community:** [Chart Umd (bo)](Chart_Umd_bo.md)
+**Community:** [Chart Umd ($n)](Chart_Umd_$n.md)
 
 ## Connections by Relation
 

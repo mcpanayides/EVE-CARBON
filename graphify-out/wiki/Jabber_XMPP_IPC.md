@@ -39,7 +39,7 @@
 - [Ping Classify](Ping_Classify.md) (3 shared connections)
 - [Demo Jabber Pings](Demo_Jabber_Pings.md) (2 shared connections)
 - [Electron Main Process](Electron_Main_Process.md) (2 shared connections)
-- [Assets IPC](Assets_IPC.md) (1 shared connections)
+- [Forum IPC](Forum_IPC.md) (1 shared connections)
 - [Message Styling](Message_Styling.md) (1 shared connections)
 
 ## Source Files

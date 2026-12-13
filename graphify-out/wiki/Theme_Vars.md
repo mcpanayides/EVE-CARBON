@@ -19,7 +19,7 @@
 
 ## Relationships
 
-- [Palette Accent Split Test](Palette_Accent_Split_Test.md) (1 shared connections)
+- [Modern Layout Shipped Test](Modern_Layout_Shipped_Test.md) (1 shared connections)
 
 ## Source Files
 

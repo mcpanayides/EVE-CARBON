@@ -1,15 +1,19 @@
 # Demo Data Spec
 
-> 26 nodes · cohesion 0.08
+> 34 nodes · cohesion 0.06
 
 ## Key Concepts
 
 - **demo-data.spec.js** (14 connections) — `e2e/demo-data.spec.js`
+- **performance-mode.spec.js** (14 connections) — `e2e/performance-mode.spec.js`
 - **shots.js** (10 connections) — `scripts/shots.js`
 - **demo-shots.js** (9 connections) — `scripts/demo-shots.js`
 - **ref_playwright** (7 connections)
 - **openPage()** (1 connections) — `e2e/demo-data.spec.js`
 - **tool()** (1 connections) — `e2e/demo-data.spec.js`
+- **loops()** (1 connections) — `e2e/performance-mode.spec.js`
+- **openGeneral()** (1 connections) — `e2e/performance-mode.spec.js`
+- **savedMode()** (1 connections) — `e2e/performance-mode.spec.js`
 - **arg()** (1 connections) — `scripts/demo-shots.js`
 - **arg()** (1 connections) — `scripts/shots.js`
 - **shootWithin()** (1 connections) — `scripts/shots.js`
@@ -20,36 +24,33 @@
 - **path** (1 connections) — `e2e/demo-data.spec.js`
 - **REPO** (1 connections) — `e2e/demo-data.spec.js`
 - **{ test, expect }** (1 connections) — `e2e/demo-data.spec.js`
+- **{ _electron: electron }** (1 connections) — `e2e/performance-mode.spec.js`
+- **fs** (1 connections) — `e2e/performance-mode.spec.js`
+- **path** (1 connections) — `e2e/performance-mode.spec.js`
+- **SPINNERS** (1 connections) — `e2e/performance-mode.spec.js`
 - **{ _electron: electron }** (1 connections) — `scripts/demo-shots.js`
-- **fs** (1 connections) — `scripts/demo-shots.js`
-- **PAGES** (1 connections) — `scripts/demo-shots.js`
-- **path** (1 connections) — `scripts/demo-shots.js`
-- **REPO_ROOT** (1 connections) — `scripts/demo-shots.js`
-- **{ _electron: electron }** (1 connections) — `scripts/shots.js`
-- **fs** (1 connections) — `scripts/shots.js`
-- **path** (1 connections) — `scripts/shots.js`
-- **REPO_ROOT** (1 connections) — `scripts/shots.js`
-- *... and 1 more nodes in this community*
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Palette Accent Split Test](Palette_Accent_Split_Test.md) (6 shared connections)
+- [Modern Layout Shipped Test](Modern_Layout_Shipped_Test.md) (8 shared connections)
+- [SDE Progress Spec](SDE_Progress_Spec.md) (4 shared connections)
 - [NPM Dev Dependencies](NPM_Dev_Dependencies.md) (1 shared connections)
-- [Asset Valuation Test](Asset_Valuation_Test.md) (1 shared connections)
+- [Alliance Packs Spec](Alliance_Packs_Spec.md) (1 shared connections)
+- [Patterns](Patterns.md) (1 shared connections)
 - [Seed Stress](Seed_Stress.md) (1 shared connections)
-- [Performance Mode Spec](Performance_Mode_Spec.md) (1 shared connections)
-- [Electron App](Electron_App.md) (1 shared connections)
 - [Video Map](Video_Map.md) (1 shared connections)
 
 ## Source Files
 
 - `e2e/demo-data.spec.js`
+- `e2e/performance-mode.spec.js`
 - `scripts/demo-shots.js`
 - `scripts/shots.js`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (100%)
+- EXTRACTED: 50 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

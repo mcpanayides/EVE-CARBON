@@ -30,6 +30,31 @@ See `test/updater_critical.test.js`.
 
 ---
 
+## [4.1.5] - 2026-12-13
+
+Fewer game-data downloads, a chat log folder setting, and up-to-date foundations.
+
+### Added
+- **Choose where EVE's chat logs are.** Early Warning, enemy-fleet tracking and your
+  characters' live positions all read EVE's chat logs, which EVE Carbon looks for
+  under Documents. If yours are somewhere else, they found nothing. Settings → Fleet
+  Commander now takes the folder (the Chatlogs folder, or the EVE or logs folder
+  above it), shows how many characters and channels it found, and switches over at
+  once. "Use default" goes back to finding it automatically.
+
+### Changed
+- **Game data (SDE) no longer downloads on most days you start EVE Carbon.** CCP
+  publishes a new build almost every weekday, mostly SKINs and translations, and each
+  one cost a 95 MB download and two minutes of building. EVE Carbon now reads CCP's
+  list of what changed: new ships, modules, traits, blueprints, balance passes and map
+  changes still come in straight away, and the small builds wait up to a week.
+  Settings → Database shows when one is waiting, and its Update button still fetches
+  it at once.
+- **Built on Electron 45** (from 43), with current versions of dotenv and the build
+  tools. This clears every open security alert in what EVE Carbon ships.
+
+---
+
 ## [4.1.4] - 2026-11-22
 
 > **CRITICAL UPDATE** — on some PCs, game-data updates get stuck and leave about

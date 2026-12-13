@@ -1,11 +1,10 @@
 # PI Model
 
-> 27 nodes · cohesion 0.10
+> 18 nodes · cohesion 0.18
 
 ## Key Concepts
 
 - **pi_model.js** (19 connections) — `src/shared/pi_model.js`
-- **pi_model.test.js** (11 connections) — `test/pi_model.test.js`
 - **tierOf()** (5 connections) — `src/shared/pi_model.js`
 - **colonyBudget()** (4 connections) — `src/shared/pi_model.js`
 - **rolesForCcu()** (4 connections) — `src/shared/pi_model.js`
@@ -23,27 +22,19 @@
 - **indexSchematics()** (1 connections) — `src/shared/pi_model.js`
 - **rawFixFor()** (1 connections) — `src/shared/pi_model.js`
 - **tallyNetwork()** (1 connections) — `src/shared/pi_model.js`
-- **extractor()** (1 connections) — `test/pi_model.test.js`
-- **factory()** (1 connections) — `test/pi_model.test.js`
-- **idx()** (1 connections) — `test/pi_model.test.js`
-- **perPlanet()** (1 connections) — `test/pi_model.test.js`
-- **assert** (1 connections) — `test/pi_model.test.js`
-- **SCHEMATICS** (1 connections) — `test/pi_model.test.js`
-- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [PI Roles Test](PI_Roles_Test.md) (3 shared connections)
+- [Fleet AAR Test](Fleet_AAR_Test.md) (2 shared connections)
 
 ## Source Files
 
 - `src/shared/pi_model.js`
-- `test/pi_model.test.js`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (57%)
-- INFERRED: 17 (42%)
+- EXTRACTED: 13 (43%)
+- INFERRED: 17 (57%)
 - AMBIGUOUS: 0 (0%)
 
 ---

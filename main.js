@@ -79,6 +79,7 @@ const perfModeArgs = () => (performanceMode === 'performance' ? ['--perf-mode=pe
 const { APP_USER_AGENT, ESI_BASE, ESI_COMPATIBILITY_DATE, Esi } = require('./src/app_ident');   // ESI_BASE/identity: one definition, src/shared/esi.js
 const resfileBackgrounds      = require('./src/resfile_backgrounds');
 const sdeFetch                = require('./src/sde_fetch');
+const { decideSdeUpdate }     = require('./src/sde_policy');
 const { createSdeStore }      = require('./src/sde_store');
 const sdeCleanup              = require('./src/sde_cleanup');
 const { runWithWatchdog }     = require('./src/sde_watchdog');
@@ -4938,7 +4939,15 @@ ipcHandle('sde-check-update', async () => {
     // rebuild anyway. "Not older" rather than "equal": if CCP ever went back a
     // build, "equal" would download it on every launch and never use it.
     const schemaOk = !!(best && best.schemaOk);
-    return { upToDate: schemaOk && Number(localMd5) >= Number(remoteMd5), remoteMd5, localMd5, schemaOk };
+    if (!schemaOk || !localMd5) return { upToDate: false, remoteMd5, localMd5, schemaOk };
+    if (Number(localMd5) >= Number(remoteMd5)) return { upToDate: true, remoteMd5, localMd5, schemaOk };
+    // Behind CCP, which is most days: CCP publishes a build almost every weekday.
+    // Only fetch for something worth two minutes of the user's launch (see
+    // src/sde_policy.js); the Settings button still updates at once.
+    const pending = await sdeFetch.pendingBuilds(localMd5, remoteMd5, APP_USER_AGENT);
+    const verdict = decideSdeUpdate(pending);
+    if (verdict.update) return { upToDate: false, remoteMd5, localMd5, schemaOk, reason: verdict.reason };
+    return { upToDate: true, remoteMd5, localMd5, schemaOk, deferred: { build: remoteMd5, dueAt: verdict.dueAt } };
   } catch (e) {
     return { error: e.message };
   }

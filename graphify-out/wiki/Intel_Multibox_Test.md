@@ -1,10 +1,10 @@
 # Intel Multibox Test
 
-> 17 nodes · cohesion 0.12
+> 14 nodes · cohesion 0.15
 
 ## Key Concepts
 
-- **intel_multibox.test.js** (27 connections) — `test/intel_multibox.test.js`
+- **intel_multibox.test.js** (26 connections) — `test/intel_multibox.test.js`
 - **header()** (2 connections) — `test/intel_multibox.test.js`
 - **logFile()** (2 connections) — `test/intel_multibox.test.js`
 - **line()** (2 connections) — `test/intel.test.js`
@@ -18,18 +18,16 @@
 - **os** (1 connections) — `test/intel_multibox.test.js`
 - **path** (1 connections) — `test/intel_multibox.test.js`
 - **test** (1 connections) — `test/intel_multibox.test.js`
-- **c_users_mia_panayides_coding_projects_eve_carbon_src_intel_chatlog_reader_createchatlogreader** (1 connections)
-- **c_users_mia_panayides_coding_projects_eve_carbon_src_intel_chatlog_reader_detectonlinecharacters** (1 connections)
-- **c_users_mia_panayides_coding_projects_eve_carbon_src_intel_chatlog_reader_linetimestamp** (1 connections)
 
 ## Relationships
 
-- [Chatlog Dir](Chatlog_Dir.md) (5 shared connections)
-- [PI Roles Test](PI_Roles_Test.md) (2 shared connections)
-- [Palette Accent Split Test](Palette_Accent_Split_Test.md) (2 shared connections)
+- [Chatlog Reader](Chatlog_Reader.md) (3 shared connections)
+- [Intel IPC](Intel_IPC.md) (3 shared connections)
+- [Local Position](Local_Position.md) (2 shared connections)
+- [Fleet AAR Test](Fleet_AAR_Test.md) (2 shared connections)
+- [Modern Layout Shipped Test](Modern_Layout_Shipped_Test.md) (2 shared connections)
 - [Intel Test](Intel_Test.md) (1 shared connections)
-- [Chatlog Reader](Chatlog_Reader.md) (1 shared connections)
-- [Asset Valuation Test](Asset_Valuation_Test.md) (1 shared connections)
+- [Alliance Packs Spec](Alliance_Packs_Spec.md) (1 shared connections)
 
 ## Source Files
 
@@ -38,8 +36,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 28 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 27 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -26,12 +26,12 @@
 
 ## Relationships
 
-- [Palette Accent Split Test](Palette_Accent_Split_Test.md) (4 shared connections)
+- [Modern Layout Shipped Test](Modern_Layout_Shipped_Test.md) (4 shared connections)
 - [Electron Main Process](Electron_Main_Process.md) (2 shared connections)
-- [SDE Update Test](SDE_Update_Test.md) (2 shared connections)
-- [PI Roles Test](PI_Roles_Test.md) (2 shared connections)
+- [SDE Store](SDE_Store.md) (2 shared connections)
+- [Fleet AAR Test](Fleet_AAR_Test.md) (2 shared connections)
 - [NPM Dev Dependencies](NPM_Dev_Dependencies.md) (1 shared connections)
-- [Asset Valuation Test](Asset_Valuation_Test.md) (1 shared connections)
+- [Alliance Packs Spec](Alliance_Packs_Spec.md) (1 shared connections)
 
 ## Source Files
 

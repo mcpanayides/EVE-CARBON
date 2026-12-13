@@ -433,23 +433,79 @@ function registerIntelHandlers({ ipcHandle, getSdeDb, loadConfig, saveConfig, lo
 
   ipcHandle('intel-get-config', async () => cfg());
 
-  ipcHandle('intel-set-config', async (_e, patch) => {
-    const before = cfg().logDir;
-    const next = saveIntelConfig(patch || {});
-    // Point the position watcher at the new directory. Without this it goes on
-    // tailing the old one — silently, and reporting positions that get older
-    // every minute while looking exactly as live as they did before.
-    if (next.logDir !== before && localPos) {
+  /**
+   * Point everything that reads chat logs at the folder now saved. Without this
+   * the position watcher and the intel reader go on tailing the old one —
+   * silently, reporting positions and reports that get older every minute
+   * while looking exactly as live as they did before.
+   */
+  function chatlogFolderMoved() {
+    if (localPos) {
       localPos.stop();
       localPos = null;
       ensureLocalWatcher();
     }
+    if (ready && service && service.status().running) {
+      const saved = cfg();
+      service.start(saved.channels || [], { dir: saved.logDir });
+    }
+  }
+
+  ipcHandle('intel-set-config', async (_e, patch) => {
+    const before = cfg().logDir;
+    const next = saveIntelConfig(patch || {});
+    if (next.logDir !== before) chatlogFolderMoved();
     if (ready && service) {
       if (patch && patch.options) service.setOptions(patch.options);
       // Channel list changed → restart the reader against the new set.
-      if (patch && patch.channels) service.start(next.channels || [], { dir: next.logDir });
+      if (patch && patch.channels && next.logDir === before) service.start(next.channels || [], { dir: next.logDir });
     }
     return next;
+  });
+
+  // ── Chat log folder (Settings → Fleet Commander) ───────────────────────────
+  // EVE writes chat logs under Documents, and the app looks in the usual places
+  // for it. Someone who moved Documents (or EVE's logs) elsewhere sees no intel
+  // channels, no Local positions and none of their characters, so the folder
+  // can be named here. Empty means "find it as usual".
+  function chatlogFolderState() {
+    const { findChatlogDir, normalizeChatlogDir, describeChatlogDir } = require('../intel/chatlog_reader');
+    const custom = cfg().logDir || '';
+    const own = custom ? normalizeChatlogDir(custom) : null;
+    let customFound = false;
+    try { customFound = !!own && fs.statSync(own).isDirectory(); } catch (_) { /* gone */ }
+    const inUse = findChatlogDir(custom || null);
+    return { custom, customFound, inUse, auto: findChatlogDir(null), ...describeChatlogDir(inUse) };
+  }
+
+  ipcHandle('intel-chatlog-folder', async () => chatlogFolderState());
+
+  ipcHandle('intel-set-chatlog-folder', async (_e, dir) => {
+    const { normalizeChatlogDir } = require('../intel/chatlog_reader');
+    const raw = typeof dir === 'string' ? dir.trim() : '';
+    let logDir = '';
+    if (raw) {
+      logDir = normalizeChatlogDir(raw);
+      let ok = false;
+      try { ok = fs.statSync(logDir).isDirectory(); } catch (_) { /* missing */ }
+      if (!ok) return { ok: false, error: `That folder doesn't exist: ${raw}`, ...chatlogFolderState() };
+    }
+    const before = cfg().logDir || '';
+    saveIntelConfig({ logDir });
+    if (logDir !== before) chatlogFolderMoved();
+    return { ok: true, ...chatlogFolderState() };
+  });
+
+  ipcHandle('intel-pick-chatlog-folder', async (e) => {
+    const { dialog } = require('electron');
+    const win = BrowserWindow.fromWebContents(e.sender);
+    const state = chatlogFolderState();
+    const result = await dialog.showOpenDialog(win, {
+      title: 'Choose your EVE Chatlogs folder',
+      defaultPath: state.inUse || undefined,
+      properties: ['openDirectory'],
+    });
+    return result.canceled || !result.filePaths.length ? null : result.filePaths[0];
   });
 
   // ── Lifecycle ───────────────────────────────────────────────────────────────

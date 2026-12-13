@@ -1,7 +1,7 @@
 {
   "name": "eve-carbon",
   "productName": "EVE Carbon",
-  "version": "4.1.4",
+  "version": "4.1.5",
   "author": "Mia Christina Panayides",
   "description": "EVE Online desktop companion for industrialists: recursive blueprint calculations, live ESI wealth tracking, industry job monitoring, and integrated Jabber comms.",
   "main": "main.js",
@@ -95,19 +95,20 @@
       "build/icon.ico",
       "!**/*.map",
       "!node_modules/.cache",
-      "!node_modules/sqlite3/deps"
+      "!node_modules/sqlite3/deps",
+      "!node_modules/tar/**"
     ]
   },
   "devDependencies": {
-    "@electron/rebuild": "^4.0.4",
-    "@playwright/test": "^1.61.1",
-    "electron": "^43.8.7",
-    "electron-builder": "^26.8.1",
+    "@electron/rebuild": "^4.2.1",
+    "@playwright/test": "^1.66.0",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
     "yazl": "^3.3.1"
   },
   "dependencies": {
     "@xmpp/client": "^0.14.0",
-    "dotenv": "^17.4.2",
+    "dotenv": "^18.0.10",
     "js-yaml": "^5.5.0",
     "sqlite": "^5.1.1",
     "sqlite3": "^6.0.1",
@@ -118,7 +119,7 @@
     "sqlite3@6.0.1": true
   },
   "overrides": {
-    "brace-expansion": "^5.0.8",
-    "tar": "^7.5.21"
+    "brace-expansion": "^5.0.12",
+    "tar": "^7.5.24"
   }
 }

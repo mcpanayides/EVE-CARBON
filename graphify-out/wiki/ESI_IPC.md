@@ -27,12 +27,12 @@
 
 ## Relationships
 
-- [PI Roles Test](PI_Roles_Test.md) (4 shared connections)
+- [Fleet AAR Test](Fleet_AAR_Test.md) (4 shared connections)
 - [Character IPC](Character_IPC.md) (3 shared connections)
 - [Electron Main Process](Electron_Main_Process.md) (2 shared connections)
-- [Account & Auth IPC](Account_&_Auth_IPC.md) (1 shared connections)
+- [Auto Updater](Auto_Updater.md) (1 shared connections)
 - [Demo Mode](Demo_Mode.md) (1 shared connections)
-- [Assets IPC](Assets_IPC.md) (1 shared connections)
+- [Forum IPC](Forum_IPC.md) (1 shared connections)
 
 ## Source Files
 

@@ -33,8 +33,8 @@
 
 ## Relationships
 
-- [Palette Accent Split Test](Palette_Accent_Split_Test.md) (6 shared connections)
-- [Asset Valuation Test](Asset_Valuation_Test.md) (2 shared connections)
+- [Modern Layout Shipped Test](Modern_Layout_Shipped_Test.md) (6 shared connections)
+- [Alliance Packs Spec](Alliance_Packs_Spec.md) (2 shared connections)
 - [Character Database](Character_Database.md) (1 shared connections)
 - [NPM Dev Dependencies](NPM_Dev_Dependencies.md) (1 shared connections)
 - [Demo Data Spec](Demo_Data_Spec.md) (1 shared connections)

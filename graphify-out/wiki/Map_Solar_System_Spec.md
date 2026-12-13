@@ -13,7 +13,7 @@
 
 ## Relationships
 
-- [Electron App](Electron_App.md) (3 shared connections)
+- [SDE Progress Spec](SDE_Progress_Spec.md) (3 shared connections)
 
 ## Source Files
 

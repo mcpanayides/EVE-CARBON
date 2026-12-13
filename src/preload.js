@@ -247,6 +247,10 @@ contextBridge.exposeInMainWorld('eveAPI', {
   intelDiscoverChannels: ()          => ipcRenderer.invoke('intel-discover-channels'),
   intelGetConfig:        ()          => ipcRenderer.invoke('intel-get-config'),
   intelSetConfig:        (patch)     => ipcRenderer.invoke('intel-set-config', patch),
+  // Where EVE's chat logs are read from (Settings → Fleet Commander); '' = find it
+  intelChatlogFolder:     ()         => ipcRenderer.invoke('intel-chatlog-folder'),
+  intelSetChatlogFolder:  (dir)      => ipcRenderer.invoke('intel-set-chatlog-folder', dir),
+  intelPickChatlogFolder: ()         => ipcRenderer.invoke('intel-pick-chatlog-folder'),
   intelStart:            (opts)      => ipcRenderer.invoke('intel-start', opts),
   intelStop:             ()          => ipcRenderer.invoke('intel-stop'),
   intelStatus:           ()          => ipcRenderer.invoke('intel-status'),

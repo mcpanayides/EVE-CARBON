@@ -959,8 +959,21 @@
       <div id="settingsTabFleetCommander" class="settings-tab" style="display:none;">
         <div class="panel" style="padding:16px; margin:0; background:var(--bg-panel); border:none; box-shadow:none;">
           <div class="settings-panel-block">
-            <div class="settings-panel-title">Fleet Commander Settings</div>
-            <div style="font-size:13px; color:var(--text-2);">Fleet Commander settings are coming soon.</div>
+            <div class="settings-panel-title">EVE chat log folder</div>
+            <div class="settings-toggle-desc chatlog-folder-desc">
+              Early Warning, enemy-fleet tracking and your characters' live positions are read from
+              EVE's chat logs. EVE Carbon finds them under Documents\EVE\logs\Chatlogs. If yours are
+              somewhere else, choose the folder here &mdash; the Chatlogs folder itself, or the EVE
+              or logs folder above it.
+            </div>
+            <div class="chatlog-folder-row">
+              <input id="chatlogFolderInput" class="chatlog-folder-input" type="text" spellcheck="false" autocomplete="off"
+                     placeholder="Found automatically" aria-label="EVE chat log folder"/>
+              <button id="chatlogFolderBrowse" class="calc-btn chatlog-folder-btn" type="button">Browse…</button>
+              <button id="chatlogFolderSave" class="calc-btn chatlog-folder-btn" type="button">Save</button>
+              <button id="chatlogFolderReset" class="calc-btn chatlog-folder-btn" type="button">Use default</button>
+            </div>
+            <div id="chatlogFolderStatus" class="chatlog-folder-status" aria-live="polite"></div>
           </div>
         </div>
       </div>
@@ -1599,6 +1612,7 @@
 <script src="./shared/sde_eta.js"></script>    <!-- SDE update: percentage and time left (pure) -->
 <script src="./func/sde_progress.js"></script> <!-- SDE update: the top-right progress card -->
 <script src="./func/sde_cleanup_card.js"></script> <!-- Hotfix card: leftovers of stuck SDE updates -->
+<script src="./func/chatlog_folder.js"></script> <!-- Settings → Fleet Commander: where EVE's chat logs are read from -->
 <script src="./func/characters.js"></script>
 <script src="./func/assets.js"></script>
 <script src="./func/trade-math.js"></script>  <!-- pure tax/price math; must precede blueprints.js -->
@@ -1754,7 +1768,16 @@
       if (statusEl) { statusEl.textContent = ''; }
       return;
     }
-    if (result.upToDate) {
+    if (result.upToDate && result.deferred) {
+      // CCP has a newer build, but only translations and small item tweaks:
+      // it comes in with the next update that matters, or within a week.
+      el.textContent = 'Up to date';
+      el.style.color = 'var(--success)';
+      if (statusEl) {
+        const due = new Date(result.deferred.dueAt);
+        statusEl.textContent = `Minor CCP build ${result.deferred.build} — fetched by ${due.toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}`;
+      }
+    } else if (result.upToDate) {
       el.textContent = 'Up to date';
       el.style.color = 'var(--success)';
       if (statusEl) { statusEl.textContent = result.remoteMd5 ? result.remoteMd5.slice(0, 12) + '…' : ''; }

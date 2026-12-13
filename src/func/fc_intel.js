@@ -580,7 +580,7 @@ async function _intelOpenChannels() {
   catch (e) { return showToast(`Could not read chat logs: ${e.message}`, 'error'); }
 
   if (!data.dir) {
-    return showToast('No EVE chat logs found. Enable "Log Chat to File" in EVE (Settings → Chat).', 'error');
+    return showToast('No EVE chat logs found. Enable "Log Chat to File" in EVE (Settings → Chat), or choose the folder in Settings → Fleet Commander.', 'error');
   }
   const watching = new Set(data.watching || []);
   const rows = data.channels.map(c => `

@@ -775,6 +775,21 @@ input[type="range"] { accent-color: var(--accent); }
 .settings-toggle-label   { font-size: 13px; color: var(--text-1); font-weight: 600; }
 .settings-toggle-desc    { font-size: 11px; color: var(--text-3); line-height: 1.5; max-width: 420px; }
 
+/* ── CHAT LOG FOLDER (Settings → Fleet Commander) ─────────────────────────────
+   Where EVE's chat logs are read from, for anyone whose Documents is elsewhere
+   (func/chatlog_folder.js). The path is long and Windows-shaped: mono, and the
+   row wraps the buttons under it on a narrow drawer rather than squeezing it. */
+.chatlog-folder-desc   { max-width: 560px; }
+.chatlog-folder-row    { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.chatlog-folder-input  { flex: 1 1 280px; min-width: 0; box-sizing: border-box; padding: 8px 10px; font-family: var(--mono); font-size: 12px;
+                         background: var(--bg-deep); border: 1px solid var(--border); border-radius: 6px; color: var(--text-1); }
+.chatlog-folder-input:focus { outline: none; border-color: var(--accent); }
+.chatlog-folder-btn    { width: auto; padding: 8px 14px; font-size: 12px; white-space: nowrap; }
+.chatlog-folder-status { font-size: 12px; line-height: 1.5; color: var(--text-2); word-break: break-all; }
+.chatlog-folder-status:empty { display: none; }
+.chatlog-folder-status.is-ok   { color: var(--success); }
+.chatlog-folder-status.is-warn { color: var(--warning); }
+
 /* Toggle switch */
 .switch                  { position: relative; display: inline-block; width: 42px; height: 24px; flex-shrink: 0; }
 .switch input            { opacity: 0; width: 0; height: 0; }

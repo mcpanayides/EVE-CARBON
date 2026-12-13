@@ -138,6 +138,66 @@ function fetchManifest(userAgent) {
   });
 }
 
+// What one CCP build changed, against the build before it:
+//   {"_key":"_meta","buildNumber":N,"lastBuildNumber":M,"releaseDate":"..."}
+//   {"_key":"types","changed":[...],"changedLocalization":[...]}  … one line per table
+// CCP publishes a build most weekdays, so these are what tell a new item from a
+// translation fix (see src/sde_policy.js). Probed live 2026-12-13.
+const CHANGES_URL = (build) => `https://developers.eveonline.com/static-data/tranquility/changes/${Number(build)}.jsonl`;
+
+/** One build's change list: { build, lastBuild, releaseDate, tables: { name: { added, changed, … } } }. */
+function fetchChanges(build, userAgent) {
+  return new Promise((resolve, reject) => {
+    idleTimeout(https.get(CHANGES_URL(build), { headers: { 'User-Agent': userAgent } }, (res) => {
+      if (res.statusCode >= 400) { res.resume(); return reject(new Error(`HTTP ${res.statusCode} fetching SDE changes for ${build}`)); }
+      res.on('error', reject);
+      let body = '';
+      res.on('data', c => body += c);
+      res.on('end', () => {
+        try {
+          const out = { build: Number(build), lastBuild: 0, releaseDate: null, tables: {} };
+          for (const line of body.split('\n')) {
+            if (!line.trim()) continue;
+            const row = JSON.parse(line);
+            if (row._key === '_meta') {
+              out.lastBuild = Number(row.lastBuildNumber) || 0;
+              out.releaseDate = row.releaseDate || null;
+              continue;
+            }
+            const t = {};
+            for (const [k, v] of Object.entries(row)) {
+              if (k !== '_key') t[k] = Array.isArray(v) ? v.length : v;
+            }
+            out.tables[row._key] = t;
+          }
+          if (!out.lastBuild) throw new Error('no _meta line');
+          resolve(out);
+        } catch (e) { reject(new Error(`Could not parse SDE changes for ${build}: ${e.message}`)); }
+      });
+    }), 'checking what the SDE changed').on('error', reject);
+  });
+}
+
+/**
+ * Every build after `localBuild` up to `remoteBuild`, newest first, or null when
+ * the chain can't be followed back that far (a gap, an error, or more than
+ * `maxHops` builds: anything that old is due anyway).
+ */
+async function pendingBuilds(localBuild, remoteBuild, userAgent, { maxHops = 40, fetch = fetchChanges } = {}) {
+  const out = [];
+  let build = Number(remoteBuild);
+  const local = Number(localBuild);
+  while (build > local) {
+    if (out.length >= maxHops) return null;
+    let c;
+    try { c = await fetch(build, userAgent); } catch (_) { return null; }
+    out.push(c);
+    if (!(c.lastBuild < build)) return null;   // a chain that doesn't go back never ends
+    build = c.lastBuild;
+  }
+  return out;
+}
+
 // developers.eveonline.com serves the "latest" zip as a 302 to a build-numbered
 // CloudFront URL — https.get never follows redirects on its own (confirmed live:
 // GET .../eve-online-static-data-latest-jsonl.zip -> 302 Location: .../eve-online-
@@ -257,6 +317,7 @@ async function fetchAndBuildSde({ userAgent, outSqlitePath, onProgress }) {
 
 module.exports = {
   fetchManifest, downloadFile, fetchAndBuildSde, MANIFEST_URL, ZIP_URL,
+  fetchChanges, pendingBuilds, CHANGES_URL,
   // Exported for test/sde_extract.test.js — this is the security boundary that
   // replaced a vulnerable dependency, so it is tested against real hostile
   // archives rather than trusted to review.

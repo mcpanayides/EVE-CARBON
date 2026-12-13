@@ -22,10 +22,10 @@
 
 ## Relationships
 
-- [Palette Accent Split Test](Palette_Accent_Split_Test.md) (2 shared connections)
+- [Modern Layout Shipped Test](Modern_Layout_Shipped_Test.md) (2 shared connections)
 - [Electron Main Process](Electron_Main_Process.md) (1 shared connections)
 - [ESI IPC](ESI_IPC.md) (1 shared connections)
-- [Asset Valuation Test](Asset_Valuation_Test.md) (1 shared connections)
+- [Alliance Packs Spec](Alliance_Packs_Spec.md) (1 shared connections)
 
 ## Source Files
 

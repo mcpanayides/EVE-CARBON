@@ -47,15 +47,44 @@ const CANDIDATE_DIRS = [
 
 const POLL_MS = 1000;
 
-/** Where EVE is writing chat logs, or null. */
+const isDir = (p) => { try { return fs.statSync(p).isDirectory(); } catch (_) { return false; } };
+
+/**
+ * The Chatlogs folder a user named (Settings → Fleet Commander), or null. A
+ * parent is fine: pointing at "D:\EVE" or "...\EVE\logs" finds the Chatlogs
+ * folder inside, which is what people pick when EVE's Documents folder is
+ * somewhere of their own choosing.
+ */
+function normalizeChatlogDir(p) {
+  if (!p) return null;
+  const dir = String(p).trim().replace(/^"(.*)"$/, '$1').trim();
+  if (!dir) return null;
+  for (const sub of [['Chatlogs'], ['logs', 'Chatlogs'], ['EVE', 'logs', 'Chatlogs']]) {
+    const inner = path.join(dir, ...sub);
+    if (isDir(inner)) return inner;
+  }
+  return path.normalize(dir);
+}
+
+/** Where EVE is writing chat logs, or null. A folder the user set wins while it exists. */
 function findChatlogDir(explicit) {
-  if (explicit && fs.existsSync(explicit)) return explicit;
+  const own = normalizeChatlogDir(explicit);
+  if (own && isDir(own)) return own;
   const home = os.homedir();
   for (const parts of CANDIDATE_DIRS) {
     const dir = path.join(home, ...parts);
-    try { if (fs.statSync(dir).isDirectory()) return dir; } catch (_) { /* next */ }
+    if (isDir(dir)) return dir;
   }
   return null;
+}
+
+/** What a Chatlogs folder holds: how many channels, and how many characters wrote to it. */
+function describeChatlogDir(dir) {
+  if (!dir) return { channels: 0, characters: 0 };
+  const listing = chatlogListing(dir);
+  const chars = new Set();
+  for (const ch of listing.channels.values()) for (const id of ch.byChar.keys()) chars.add(id);
+  return { channels: listing.channels.size, characters: chars.size };
 }
 
 /** Channel name out of a log filename, or null if it isn't one. */
@@ -507,6 +536,7 @@ function detectOnlineCharacters(dir, freshMs = 10 * 60 * 1000) {
 
 module.exports = {
   createChatlogReader, findChatlogDir, discoverChannels, detectOnlineCharacters,
+  normalizeChatlogDir, describeChatlogDir,
   channelOf, readHeader, lineTimestamp,
   CANDIDATE_DIRS, POLL_MS, BACKFILL_MAX_BYTES,
 };

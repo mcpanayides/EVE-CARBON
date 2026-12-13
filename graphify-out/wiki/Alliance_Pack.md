@@ -20,7 +20,7 @@
 ## Relationships
 
 - [Electron Main Process](Electron_Main_Process.md) (1 shared connections)
-- [Alliance Pack Test](Alliance_Pack_Test.md) (1 shared connections)
+- [NPM Runtime Dependencies](NPM_Runtime_Dependencies.md) (1 shared connections)
 
 ## Source Files
 

@@ -23,8 +23,8 @@
 
 ## Relationships
 
-- [Electron App](Electron_App.md) (3 shared connections)
-- [Palette Accent Split Test](Palette_Accent_Split_Test.md) (2 shared connections)
+- [SDE Progress Spec](SDE_Progress_Spec.md) (3 shared connections)
+- [Modern Layout Shipped Test](Modern_Layout_Shipped_Test.md) (2 shared connections)
 
 ## Source Files
 

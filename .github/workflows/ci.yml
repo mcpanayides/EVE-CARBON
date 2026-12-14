@@ -117,10 +117,10 @@ jobs:
             artifact: dist/*.exe
           - os: macos-latest
             target: --mac
-            artifact: dist/*.dmg
+            artifact: dist/*-arm64.dmg dist/*-x64.dmg
           - os: ubuntu-latest
             target: --linux
-            artifact: dist/*.AppImage
+            artifact: dist/*.AppImage dist/*.deb dist/*.rpm dist/*.pacman
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -128,6 +128,11 @@ jobs:
           node-version: 22
           cache: npm
       # Full install: postinstall rebuilds the native sqlite3 module for Electron.
+      # rpmbuild for the .rpm, bsdtar for the Arch package (the release job
+      # installs the same). Without bsdtar the pacman target dies with exit 127.
+      - name: Install Linux packaging tools
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y rpm libarchive-tools
       - name: Install dependencies
         run: npm ci
       # The build bundles .env and data/ via extraResources (package.json "build").
@@ -146,10 +151,14 @@ jobs:
         shell: bash
         run: |
           shopt -s nullglob
-          files=(${{ matrix.artifact }})
-          if [ ${#files[@]} -eq 0 ]; then
-            echo "::error::Build produced no artifact matching '${{ matrix.artifact }}'"
-            ls -la dist || true
-            exit 1
-          fi
-          echo "Built artifact(s): ${files[*]}"
+          # Every pattern must match: a target that silently stops building
+          # (one Mac arch, one Linux package) fails here, not at release time.
+          for pattern in ${{ matrix.artifact }}; do
+            files=($pattern)
+            if [ ${#files[@]} -eq 0 ]; then
+              echo "::error::Build produced no artifact matching '$pattern'"
+              ls -la dist || true
+              exit 1
+            fi
+            echo "Built: ${files[*]}"
+          done

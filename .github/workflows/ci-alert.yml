@@ -22,10 +22,14 @@ permissions:
 jobs:
   alert:
     runs-on: ubuntu-latest
-    # Only main and version tags matter here; feature branches are noise.
+    # Only main and version tags matter here; feature branches are noise. So are
+    # trial builds started by hand (Build and Release → Run workflow): finding
+    # out whether a build works is what they are for, and a red one is not main
+    # being broken.
     if: >
+      github.event.workflow_run.event != 'workflow_dispatch' && (
       github.event.workflow_run.head_branch == 'main' ||
-      startsWith(github.event.workflow_run.head_branch, 'v')
+      startsWith(github.event.workflow_run.head_branch, 'v'))
     steps:
       - name: Open, update or close the CI-failure issue
         uses: actions/github-script@v9

@@ -30,7 +30,10 @@ See `test/updater_critical.test.js`.
 
 ---
 
-## [4.1.6] - Unreleased
+## [4.1.5] - 2026-12-14
+
+EVE Carbon for Intel Macs and Linux, fewer game-data downloads, a chat log folder
+setting, and up-to-date foundations.
 
 ### Added
 - **EVE Carbon for Intel Macs.** Each release now has two Mac downloads:
@@ -44,14 +47,6 @@ See `test/updater_critical.test.js`.
   a Flatpak or as a Snap) for Early Warning and live positions; a Steam library on
   another drive can be set in Settings → Fleet Commander. The AppImage updates
   from the update prompt; the packages open the downloads page to pick from.
-
----
-
-## [4.1.5] - 2026-12-14
-
-Fewer game-data downloads, a chat log folder setting, and up-to-date foundations.
-
-### Added
 - **Choose where EVE's chat logs are.** Early Warning, enemy-fleet tracking and your
   characters' live positions all read EVE's chat logs, which EVE Carbon looks for
   under Documents. If yours are somewhere else, they found nothing. Settings → Fleet

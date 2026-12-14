@@ -1,11 +1,13 @@
 # SDE Update Test
 
-> 22 nodes · cohesion 0.10
+> 24 nodes · cohesion 0.09
 
 ## Key Concepts
 
 - **sde_update.test.js** (41 connections) — `test/sde_update.test.js`
 - **storeWith()** (4 connections) — `test/sde_update.test.js`
+- **runWithWatchdog()** (3 connections) — `src/sde_watchdog.js`
+- **sde_watchdog.js** (3 connections) — `src/sde_watchdog.js`
 - **makeDb()** (2 connections) — `test/sde_update.test.js`
 - **tmp()** (2 connections) — `test/sde_update.test.js`
 - **fakeCcp()** (1 connections) — `test/sde_update.test.js`
@@ -31,25 +33,25 @@
 
 - [SDE Store](SDE_Store.md) (4 shared connections)
 - [SDE Cleanup](SDE_Cleanup.md) (3 shared connections)
-- [SDE Build](SDE_Build.md) (2 shared connections)
 - [Electron Main Process](Electron_Main_Process.md) (2 shared connections)
-- [Palette Slots Test](Palette_Slots_Test.md) (2 shared connections)
-- [Demo Data Spec](Demo_Data_Spec.md) (2 shared connections)
-- [Fetch SDE](Fetch_SDE.md) (1 shared connections)
-- [Alliance Packs Spec](Alliance_Packs_Spec.md) (1 shared connections)
+- [SDE Build](SDE_Build.md) (2 shared connections)
+- [SDE Fetch & Build](SDE_Fetch_&_Build.md) (2 shared connections)
+- [Sso Scopes Test](Sso_Scopes_Test.md) (2 shared connections)
+- [Region Layouts Curated Test](Region_Layouts_Curated_Test.md) (2 shared connections)
+- [Demo Mode Test](Demo_Mode_Test.md) (1 shared connections)
 - [Auto Updater](Auto_Updater.md) (1 shared connections)
-- [Fleet Ops Test](Fleet_Ops_Test.md) (1 shared connections)
+- [Repair Jabber Feed](Repair_Jabber_Feed.md) (1 shared connections)
 - [NPM Dev Dependencies](NPM_Dev_Dependencies.md) (1 shared connections)
-- [SDE Fetch & Build](SDE_Fetch_&_Build.md) (1 shared connections)
 
 ## Source Files
 
+- `src/sde_watchdog.js`
 - `test/sde_update.test.js`
 
 ## Audit Trail
 
-- EXTRACTED: 44 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 46 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

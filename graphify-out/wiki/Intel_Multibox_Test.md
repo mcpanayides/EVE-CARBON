@@ -23,10 +23,10 @@
 
 - [Chatlog Reader](Chatlog_Reader.md) (5 shared connections)
 - [Chatlog Reader (createChatlogReader)](Chatlog_Reader_createChatlogReader.md) (3 shared connections)
-- [Palette Slots Test](Palette_Slots_Test.md) (2 shared connections)
-- [Demo Data Spec](Demo_Data_Spec.md) (2 shared connections)
+- [Sso Scopes Test](Sso_Scopes_Test.md) (2 shared connections)
+- [Region Layouts Curated Test](Region_Layouts_Curated_Test.md) (2 shared connections)
 - [Intel Test](Intel_Test.md) (1 shared connections)
-- [Alliance Packs Spec](Alliance_Packs_Spec.md) (1 shared connections)
+- [Demo Mode Test](Demo_Mode_Test.md) (1 shared connections)
 
 ## Source Files
 

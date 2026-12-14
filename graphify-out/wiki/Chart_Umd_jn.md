@@ -1,6 +1,6 @@
 # Chart Umd (jn)
 
-> 36 nodes · cohesion 0.10
+> 35 nodes · cohesion 0.10
 
 ## Key Concepts
 
@@ -12,7 +12,6 @@
 - **so()** (10 connections) — `src/vendor/chartjs/chart.umd.js`
 - **.updateElements()** (7 connections) — `src/vendor/chartjs/chart.umd.js`
 - **.updateElements()** (7 connections) — `src/vendor/chartjs/chart.umd.js`
-- **.updateElement()** (6 connections) — `src/vendor/chartjs/chart.umd.js`
 - **parseArrayData()** (6 connections) — `src/vendor/chartjs/chart.umd.js`
 - **parseObjectData()** (6 connections) — `src/vendor/chartjs/chart.umd.js`
 - **parsePrimitiveData()** (5 connections) — `src/vendor/chartjs/chart.umd.js`
@@ -29,19 +28,20 @@
 - **.update()** (3 connections) — `src/vendor/chartjs/chart.umd.js`
 - **getMaxOverflow()** (2 connections) — `src/vendor/chartjs/chart.umd.js`
 - **.calculateCircumference()** (2 connections) — `src/vendor/chartjs/chart.umd.js`
-- *... and 11 more nodes in this community*
+- **.calculateTotal()** (2 connections) — `src/vendor/chartjs/chart.umd.js`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Chart Umd](Chart_Umd.md) (17 shared connections)
-- [Chart Umd (Ns)](Chart_Umd_Ns.md) (13 shared connections)
-- [Chart Umd (bo)](Chart_Umd_bo.md) (6 shared connections)
-- [Chart Umd (ko)](Chart_Umd_ko.md) (5 shared connections)
-- [Chart Umd (bn)](Chart_Umd_bn.md) (5 shared connections)
+- [Chart Umd](Chart_Umd.md) (16 shared connections)
+- [Chart Umd (Ns)](Chart_Umd_Ns.md) (10 shared connections)
+- [Chart Umd (bn)](Chart_Umd_bn.md) (8 shared connections)
+- [Chart Umd (bo)](Chart_Umd_bo.md) (7 shared connections)
 - [Chart Umd (Eo)](Chart_Umd_Eo.md) (4 shared connections)
-- [Chart Umd (no)](Chart_Umd_no.md) (3 shared connections)
-- [Chart Umd (Js)](Chart_Umd_Js.md) (2 shared connections)
-- [Chart Umd (buildOrUpdateScales)](Chart_Umd_buildOrUpdateScales.md) (1 shared connections)
+- [Chart Umd (ha)](Chart_Umd_ha.md) (4 shared connections)
+- [Chart Umd (ko)](Chart_Umd_ko.md) (3 shared connections)
+- [Chart Umd (bindUserEvents)](Chart_Umd_bindUserEvents.md) (1 shared connections)
+- [Chart Umd (Js)](Chart_Umd_Js.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,7 +49,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 118 (97%)
+- EXTRACTED: 114 (97%)
 - INFERRED: 4 (3%)
 - AMBIGUOUS: 0 (0%)
 

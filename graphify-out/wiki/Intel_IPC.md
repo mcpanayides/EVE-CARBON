@@ -26,9 +26,10 @@
 - [Chatlog Reader](Chatlog_Reader.md) (11 shared connections)
 - [Alert Rules](Alert_Rules.md) (4 shared connections)
 - [Intel Service](Intel_Service.md) (2 shared connections)
-- [Intel IPC (_serveDemoForum)](Intel_IPC__serveDemoForum.md) (2 shared connections)
 - [Main Process ESI & Cache Layer](Main_Process_ESI_&_Cache_Layer.md) (2 shared connections)
 - [Electron Main Process](Electron_Main_Process.md) (1 shared connections)
+- [Forum IPC](Forum_IPC.md) (1 shared connections)
+- [Region Layouts Curated Test](Region_Layouts_Curated_Test.md) (1 shared connections)
 
 ## Source Files
 

@@ -32,7 +32,7 @@
 
 ## Relationships
 
-- [NPM Runtime Dependencies](NPM_Runtime_Dependencies.md) (1 shared connections)
+- [NPM Dev Dependencies](NPM_Dev_Dependencies.md) (1 shared connections)
 
 ## Source Files
 

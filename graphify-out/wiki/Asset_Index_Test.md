@@ -26,11 +26,12 @@
 
 ## Relationships
 
-- [Palette Slots Test](Palette_Slots_Test.md) (2 shared connections)
-- [Demo Data Spec](Demo_Data_Spec.md) (2 shared connections)
-- [Fleet Ops Test](Fleet_Ops_Test.md) (2 shared connections)
-- [Asset Index Schema](Asset_Index_Schema.md) (2 shared connections)
-- [Alliance Packs Spec](Alliance_Packs_Spec.md) (1 shared connections)
+- [Sso Scopes Test](Sso_Scopes_Test.md) (2 shared connections)
+- [Region Layouts Curated Test](Region_Layouts_Curated_Test.md) (2 shared connections)
+- [Repair Jabber Feed](Repair_Jabber_Feed.md) (2 shared connections)
+- [Demo Mode Test](Demo_Mode_Test.md) (1 shared connections)
+- [Asset Index Schema](Asset_Index_Schema.md) (1 shared connections)
+- [Asset Valuation](Asset_Valuation.md) (1 shared connections)
 
 ## Source Files
 

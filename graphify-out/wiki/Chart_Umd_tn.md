@@ -30,7 +30,7 @@
 ## Relationships
 
 - [Chart Umd](Chart_Umd.md) (3 shared connections)
-- [Chart Umd (buildOrUpdateScales)](Chart_Umd_buildOrUpdateScales.md) (3 shared connections)
+- [Chart Umd (bindUserEvents)](Chart_Umd_bindUserEvents.md) (3 shared connections)
 - [Chart Umd (An)](Chart_Umd_An.md) (2 shared connections)
 - [Chart Umd (buildOrUpdateControllers)](Chart_Umd_buildOrUpdateControllers.md) (2 shared connections)
 - [Chart Umd (de)](Chart_Umd_de.md) (1 shared connections)

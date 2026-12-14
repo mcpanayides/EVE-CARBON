@@ -33,8 +33,8 @@
 
 ## Relationships
 
-- [Dashboard Widgets](Dashboard_Widgets.md) (30 shared connections)
-- [Dashboard Auto-Sync & Live Widgets](Dashboard_Auto-Sync_&_Live_Widgets.md) (4 shared connections)
+- [Dashboard Widgets](Dashboard_Widgets.md) (29 shared connections)
+- [Dashboard Auto-Sync & Live Widgets](Dashboard_Auto-Sync_&_Live_Widgets.md) (5 shared connections)
 - [Dashboard Widgets (_getJobWatch)](Dashboard_Widgets__getJobWatch.md) (1 shared connections)
 
 ## Source Files

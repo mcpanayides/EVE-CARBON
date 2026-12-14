@@ -26,12 +26,12 @@
 
 ## Relationships
 
-- [Demo Data Spec](Demo_Data_Spec.md) (4 shared connections)
+- [Region Layouts Curated Test](Region_Layouts_Curated_Test.md) (4 shared connections)
 - [Electron Main Process](Electron_Main_Process.md) (2 shared connections)
 - [SDE Store](SDE_Store.md) (2 shared connections)
-- [Palette Slots Test](Palette_Slots_Test.md) (2 shared connections)
-- [NPM Runtime Dependencies](NPM_Runtime_Dependencies.md) (1 shared connections)
-- [Alliance Packs Spec](Alliance_Packs_Spec.md) (1 shared connections)
+- [Sso Scopes Test](Sso_Scopes_Test.md) (2 shared connections)
+- [NPM Dev Dependencies](NPM_Dev_Dependencies.md) (1 shared connections)
+- [Demo Mode Test](Demo_Mode_Test.md) (1 shared connections)
 
 ## Source Files
 

@@ -28,12 +28,13 @@
 
 ## Relationships
 
-- [Gridstack Events & Handlers](Gridstack_Events_&_Handlers.md) (5 shared connections)
-- [Gridstack Vendor Library (y)](Gridstack_Vendor_Library_y.md) (4 shared connections)
-- [Gridstack Vendor Library (f)](Gridstack_Vendor_Library_f.md) (3 shared connections)
+- [Gridstack Vendor Library (f)](Gridstack_Vendor_Library_f.md) (5 shared connections)
+- [Gridstack Events & Handlers](Gridstack_Events_&_Handlers.md) (4 shared connections)
+- [Gridstack Vendor Library (y)](Gridstack_Vendor_Library_y.md) (2 shared connections)
 - [Gridstack Touch & Drag-Drop](Gridstack_Touch_&_Drag-Drop.md) (2 shared connections)
 - [Gridstack Vendor Library (v)](Gridstack_Vendor_Library_v.md) (1 shared connections)
 - [Gridstack Vendor Library](Gridstack_Vendor_Library.md) (1 shared connections)
+- [Gridstack Vendor Library (w)](Gridstack_Vendor_Library_w.md) (1 shared connections)
 - [Gridstack Core & Initialisation](Gridstack_Core_&_Initialisation.md) (1 shared connections)
 
 ## Source Files

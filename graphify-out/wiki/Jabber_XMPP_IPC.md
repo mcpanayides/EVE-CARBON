@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **jabber_ipc.js** (46 connections) — `src/jabber_ipc.js`
+- **jabber_ipc.js** (48 connections) — `src/jabber_ipc.js`
 - **getXmppClient()** (7 connections) — `src/jabber_ipc.js`
 - **startBeehiveRecheck()** (6 connections) — `src/jabber_ipc.js`
 - **joinBeehiveRoom()** (4 connections) — `src/jabber_ipc.js`
@@ -29,14 +29,15 @@
 
 ## Relationships
 
-- [Jabber XMPP IPC (bareJid)](Jabber_XMPP_IPC_bareJid.md) (21 shared connections)
+- [Jabber XMPP IPC (bareJid)](Jabber_XMPP_IPC_bareJid.md) (22 shared connections)
 - [Jabber Disco Test](Jabber_Disco_Test.md) (6 shared connections)
 - [Jabber Connection State Test](Jabber_Connection_State_Test.md) (2 shared connections)
-- [NPM Runtime Dependencies](NPM_Runtime_Dependencies.md) (1 shared connections)
+- [NPM Dev Dependencies](NPM_Dev_Dependencies.md) (1 shared connections)
 - [Electron Main Process](Electron_Main_Process.md) (1 shared connections)
-- [Intel IPC (_serveDemoForum)](Intel_IPC__serveDemoForum.md) (1 shared connections)
+- [Forum IPC](Forum_IPC.md) (1 shared connections)
 - [Ping Classify](Ping_Classify.md) (1 shared connections)
 - [Message Styling](Message_Styling.md) (1 shared connections)
+- [Jabber Room Order Test](Jabber_Room_Order_Test.md) (1 shared connections)
 - [Message Styling Test](Message_Styling_Test.md) (1 shared connections)
 
 ## Source Files
@@ -46,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 54 (83%)
-- INFERRED: 11 (17%)
+- EXTRACTED: 55 (82%)
+- INFERRED: 12 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

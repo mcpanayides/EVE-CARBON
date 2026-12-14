@@ -33,7 +33,7 @@
 
 ## Relationships
 
-- [Palette Slots Test](Palette_Slots_Test.md) (2 shared connections)
+- [Sso Scopes Test](Sso_Scopes_Test.md) (2 shared connections)
 - [Chart Umd (bo)](Chart_Umd_bo.md) (1 shared connections)
 - [Chart Umd](Chart_Umd.md) (1 shared connections)
 

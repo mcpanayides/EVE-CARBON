@@ -19,7 +19,7 @@
 
 ## Relationships
 
-- [Palette Slots Test](Palette_Slots_Test.md) (1 shared connections)
+- [Map IPC](Map_IPC.md) (1 shared connections)
 
 ## Source Files
 

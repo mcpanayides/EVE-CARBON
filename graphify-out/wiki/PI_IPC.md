@@ -5,7 +5,7 @@
 ## Key Concepts
 
 - **pi_ipc.js** (11 connections) — `src/ipc/pi_ipc.js`
-- **syncPIForCharacter()** (7 connections) — `src/ipc/pi_ipc.js`
+- **syncPIForCharacter()** (6 connections) — `src/ipc/pi_ipc.js`
 - **registerPIHandlers()** (4 connections) — `src/ipc/pi_ipc.js`
 - **summariseStorage()** (3 connections) — `src/ipc/pi_ipc.js`
 - **buildStorageTypes()** (2 connections) — `src/ipc/pi_ipc.js`
@@ -16,7 +16,7 @@
 
 ## Relationships
 
-- [Electron Main Process](Electron_Main_Process.md) (3 shared connections)
+- [Electron Main Process](Electron_Main_Process.md) (2 shared connections)
 - [Main Process ESI & Cache Layer](Main_Process_ESI_&_Cache_Layer.md) (2 shared connections)
 - [Character IPC](Character_IPC.md) (2 shared connections)
 
@@ -26,8 +26,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 17 (85%)
-- INFERRED: 3 (15%)
+- EXTRACTED: 16 (84%)
+- INFERRED: 3 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

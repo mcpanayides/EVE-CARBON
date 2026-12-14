@@ -31,7 +31,7 @@
 
 ## Relationships
 
-- [Palette Slots Test](Palette_Slots_Test.md) (3 shared connections)
+- [Sso Scopes Test](Sso_Scopes_Test.md) (3 shared connections)
 - [Electron Main Process](Electron_Main_Process.md) (1 shared connections)
 
 ## Source Files

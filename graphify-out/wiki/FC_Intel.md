@@ -33,7 +33,7 @@
 
 ## Relationships
 
-- [Gsf Sigs (GSF Alliance Pack gsf_sigs yam)](Gsf_Sigs_GSF_Alliance_Pack_gsf_sigs_yam.md) (1 shared connections)
+- [Ping Alert](Ping_Alert.md) (1 shared connections)
 - [Dashboard Widgets](Dashboard_Widgets.md) (1 shared connections)
 
 ## Source Files

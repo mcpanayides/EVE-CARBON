@@ -21,7 +21,7 @@
 
 ## Relationships
 
-- [Demo Data Spec](Demo_Data_Spec.md) (2 shared connections)
+- [Region Layouts Curated Test](Region_Layouts_Curated_Test.md) (2 shared connections)
 
 ## Source Files
 

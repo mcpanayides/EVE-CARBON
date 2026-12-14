@@ -27,7 +27,8 @@
 
 ## Relationships
 
-- [Gridstack Events & Handlers](Gridstack_Events_&_Handlers.md) (9 shared connections)
+- [Gridstack Events & Handlers](Gridstack_Events_&_Handlers.md) (5 shared connections)
+- [Gridstack Vendor Library (w)](Gridstack_Vendor_Library_w.md) (4 shared connections)
 - [Gridstack Vendor Library (_)](Gridstack_Vendor_Library__.md) (1 shared connections)
 - [Gridstack Vendor Library (f)](Gridstack_Vendor_Library_f.md) (1 shared connections)
 

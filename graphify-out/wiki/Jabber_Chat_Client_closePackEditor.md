@@ -14,9 +14,8 @@
 
 ## Relationships
 
-- [Jabber Chat Client](Jabber_Chat_Client.md) (7 shared connections)
+- [Jabber Chat Client](Jabber_Chat_Client.md) (8 shared connections)
 - [Jabber Chat Client (applyJabberStatus)](Jabber_Chat_Client_applyJabberStatus.md) (3 shared connections)
-- [Jabber Chat Client (gatherJabberSettings)](Jabber_Chat_Client_gatherJabberSettings.md) (1 shared connections)
 
 ## Source Files
 

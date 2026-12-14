@@ -16,11 +16,11 @@
 
 ## Relationships
 
-- [Jabber Chat Client](Jabber_Chat_Client.md) (14 shared connections)
+- [Jabber Chat Client](Jabber_Chat_Client.md) (12 shared connections)
+- [Jabber Chat Client (initJabberFeedFilter)](Jabber_Chat_Client_initJabberFeedFilter.md) (3 shared connections)
 - [Jabber Chat Client (closePackEditor)](Jabber_Chat_Client_closePackEditor.md) (3 shared connections)
 - [Jabber Chat Client (initJabberColsToggle)](Jabber_Chat_Client_initJabberColsToggle.md) (1 shared connections)
-- [Jabber Chat Client (initJabberZoom)](Jabber_Chat_Client_initJabberZoom.md) (1 shared connections)
-- [Jabber Chat Client (jabberLiveToRow)](Jabber_Chat_Client_jabberLiveToRow.md) (1 shared connections)
+- [Jabber Chat Client (jabberBadgeFromYaml)](Jabber_Chat_Client_jabberBadgeFromYaml.md) (1 shared connections)
 
 ## Source Files
 

@@ -5,7 +5,7 @@
 ## Key Concepts
 
 - **sde_store.js** (13 connections) — `src/sde_store.js`
-- **createSdeStore()** (12 connections) — `src/sde_store.js`
+- **createSdeStore()** (11 connections) — `src/sde_store.js`
 - **inspectSde()** (5 connections) — `src/sde_store.js`
 - **pick()** (4 connections) — `src/sde_store.js`
 - **bundled()** (2 connections) — `src/sde_store.js`
@@ -21,12 +21,11 @@
 ## Relationships
 
 - [SDE Update Test](SDE_Update_Test.md) (4 shared connections)
-- [Electron Main Process](Electron_Main_Process.md) (3 shared connections)
+- [SDE Fetch & Build](SDE_Fetch_&_Build.md) (3 shared connections)
+- [Electron Main Process](Electron_Main_Process.md) (2 shared connections)
 - [Upkeep Test](Upkeep_Test.md) (2 shared connections)
-- [SDE Fetch & Build](SDE_Fetch_&_Build.md) (2 shared connections)
-- [Demo Data Spec](Demo_Data_Spec.md) (2 shared connections)
-- [Fetch SDE](Fetch_SDE.md) (1 shared connections)
-- [Fleet Ops Test](Fleet_Ops_Test.md) (1 shared connections)
+- [Region Layouts Curated Test](Region_Layouts_Curated_Test.md) (2 shared connections)
+- [Repair Jabber Feed](Repair_Jabber_Feed.md) (1 shared connections)
 
 ## Source Files
 
@@ -34,8 +33,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 22 (73%)
-- INFERRED: 8 (27%)
+- EXTRACTED: 21 (72%)
+- INFERRED: 8 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

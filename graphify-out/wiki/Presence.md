@@ -22,7 +22,7 @@
 ## Relationships
 
 - [Electron Main Process](Electron_Main_Process.md) (4 shared connections)
-- [Palette Slots Test](Palette_Slots_Test.md) (2 shared connections)
+- [Sso Scopes Test](Sso_Scopes_Test.md) (2 shared connections)
 - [Auto Updater](Auto_Updater.md) (1 shared connections)
 
 ## Source Files

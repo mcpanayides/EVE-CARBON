@@ -10,7 +10,6 @@
 - **.isHorizontal()** (13 connections) — `src/vendor/chartjs/chart.umd.js`
 - **._computeLabelItems()** (12 connections) — `src/vendor/chartjs/chart.umd.js`
 - **.getContext()** (11 connections) — `src/vendor/chartjs/chart.umd.js`
-- **._computeGridLineItems()** (9 connections) — `src/vendor/chartjs/chart.umd.js`
 - **._layers()** (9 connections) — `src/vendor/chartjs/chart.umd.js`
 - **.draw()** (8 connections) — `src/vendor/chartjs/chart.umd.js`
 - **._getLabelSizes()** (8 connections) — `src/vendor/chartjs/chart.umd.js`
@@ -25,25 +24,26 @@
 - **._convertTicksToLabels()** (6 connections) — `src/vendor/chartjs/chart.umd.js`
 - **.drawBorder()** (6 connections) — `src/vendor/chartjs/chart.umd.js`
 - **.drawGrid()** (5 connections) — `src/vendor/chartjs/chart.umd.js`
-- **Ae()** (4 connections) — `src/vendor/chartjs/chart.umd.js`
 - **._calculatePadding()** (4 connections) — `src/vendor/chartjs/chart.umd.js`
 - **.getMatchingVisibleMetas()** (4 connections) — `src/vendor/chartjs/chart.umd.js`
 - **.getMinMax()** (4 connections) — `src/vendor/chartjs/chart.umd.js`
+- **.getPixelForTick()** (4 connections) — `src/vendor/chartjs/chart.umd.js`
+- **Y()** (4 connections) — `src/vendor/chartjs/chart.umd.js`
 - *... and 44 more nodes in this community*
 
 ## Relationships
 
-- [Chart Umd (ko)](Chart_Umd_ko.md) (13 shared connections)
-- [Chart Umd](Chart_Umd.md) (11 shared connections)
-- [Chart Umd (bn)](Chart_Umd_bn.md) (8 shared connections)
-- [Chart Umd (Eo)](Chart_Umd_Eo.md) (7 shared connections)
-- [Chart Umd (bo)](Chart_Umd_bo.md) (6 shared connections)
-- [Chart Umd (no)](Chart_Umd_no.md) (4 shared connections)
-- [Chart Umd (buildOrUpdateScales)](Chart_Umd_buildOrUpdateScales.md) (2 shared connections)
-- [Chart Umd (jn)](Chart_Umd_jn.md) (2 shared connections)
+- [Chart Umd (ko)](Chart_Umd_ko.md) (12 shared connections)
+- [Chart Umd](Chart_Umd.md) (12 shared connections)
+- [Chart Umd (bn)](Chart_Umd_bn.md) (12 shared connections)
+- [Chart Umd (Eo)](Chart_Umd_Eo.md) (9 shared connections)
+- [Chart Umd (bo)](Chart_Umd_bo.md) (8 shared connections)
+- [Chart Umd (ha)](Chart_Umd_ha.md) (4 shared connections)
 - [Chart Umd (An)](Chart_Umd_An.md) (1 shared connections)
 - [Chart Umd (bindEvents)](Chart_Umd_bindEvents.md) (1 shared connections)
 - [Chart Umd (tn)](Chart_Umd_tn.md) (1 shared connections)
+- [Chart Umd (bindUserEvents)](Chart_Umd_bindUserEvents.md) (1 shared connections)
+- [Chart Umd (jn)](Chart_Umd_jn.md) (1 shared connections)
 
 ## Source Files
 

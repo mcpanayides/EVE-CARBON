@@ -13,8 +13,8 @@
 
 ## Relationships
 
-- [Palette Slots Test](Palette_Slots_Test.md) (2 shared connections)
-- [NPM Runtime Dependencies](NPM_Runtime_Dependencies.md) (1 shared connections)
+- [Sso Scopes Test](Sso_Scopes_Test.md) (2 shared connections)
+- [NPM Dev Dependencies](NPM_Dev_Dependencies.md) (1 shared connections)
 - [Jabber XMPP IPC (bareJid)](Jabber_XMPP_IPC_bareJid.md) (1 shared connections)
 - [Jabber XMPP IPC](Jabber_XMPP_IPC.md) (1 shared connections)
 - [Message Styling](Message_Styling.md) (1 shared connections)

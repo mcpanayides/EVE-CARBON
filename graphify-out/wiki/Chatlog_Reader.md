@@ -35,10 +35,10 @@
 
 - [Chatlog Reader (createChatlogReader)](Chatlog_Reader_createChatlogReader.md) (12 shared connections)
 - [Intel IPC](Intel_IPC.md) (11 shared connections)
-- [Demo Data Spec](Demo_Data_Spec.md) (9 shared connections)
+- [Region Layouts Curated Test](Region_Layouts_Curated_Test.md) (9 shared connections)
 - [Intel Multibox Test](Intel_Multibox_Test.md) (5 shared connections)
-- [Palette Slots Test](Palette_Slots_Test.md) (4 shared connections)
-- [Alliance Packs Spec](Alliance_Packs_Spec.md) (3 shared connections)
+- [Sso Scopes Test](Sso_Scopes_Test.md) (4 shared connections)
+- [Demo Mode Test](Demo_Mode_Test.md) (3 shared connections)
 - [Intel Service](Intel_Service.md) (1 shared connections)
 
 ## Source Files

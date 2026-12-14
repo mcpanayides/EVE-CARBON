@@ -19,7 +19,7 @@
 
 ## Relationships
 
-- [Region Layouts Curated Test](Region_Layouts_Curated_Test.md) (1 shared connections)
+- [Theme IPC](Theme_IPC.md) (1 shared connections)
 
 ## Source Files
 

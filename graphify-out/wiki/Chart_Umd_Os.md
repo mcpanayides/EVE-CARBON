@@ -22,7 +22,7 @@
 ## Relationships
 
 - [Chart Umd](Chart_Umd.md) (3 shared connections)
-- [Chart Umd (bn)](Chart_Umd_bn.md) (2 shared connections)
+- [Chart Umd (sn)](Chart_Umd_sn.md) (2 shared connections)
 - [Chart Umd (Ns)](Chart_Umd_Ns.md) (1 shared connections)
 - [Chart Umd (Eo)](Chart_Umd_Eo.md) (1 shared connections)
 - [Chart Umd (bt)](Chart_Umd_bt.md) (1 shared connections)

@@ -23,8 +23,8 @@
 
 ## Relationships
 
-- [SDE Progress Spec](SDE_Progress_Spec.md) (3 shared connections)
-- [Region Layouts Curated Test](Region_Layouts_Curated_Test.md) (2 shared connections)
+- [Electron App](Electron_App.md) (3 shared connections)
+- [Fleet Ops Test](Fleet_Ops_Test.md) (2 shared connections)
 
 ## Source Files
 

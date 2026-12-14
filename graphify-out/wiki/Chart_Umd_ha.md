@@ -1,6 +1,6 @@
 # Chart Umd (ha)
 
-> 50 nodes · cohesion 0.06
+> 48 nodes · cohesion 0.06
 
 ## Key Concepts
 
@@ -20,8 +20,6 @@
 - **_getTimestampsForTable()** (5 connections) — `src/vendor/chartjs/chart.umd.js`
 - **initOffsets()** (5 connections) — `src/vendor/chartjs/chart.umd.js`
 - **sa()** (5 connections) — `src/vendor/chartjs/chart.umd.js`
-- **In()** (4 connections) — `src/vendor/chartjs/chart.umd.js`
-- **lt()** (4 connections) — `src/vendor/chartjs/chart.umd.js`
 - **._getLabelSize()** (4 connections) — `src/vendor/chartjs/chart.umd.js`
 - **.initOffsets()** (4 connections) — `src/vendor/chartjs/chart.umd.js`
 - **._tickFormatFunction()** (4 connections) — `src/vendor/chartjs/chart.umd.js`
@@ -29,18 +27,18 @@
 - **et()** (3 connections) — `src/vendor/chartjs/chart.umd.js`
 - **.getDecimalForValue()** (3 connections) — `src/vendor/chartjs/chart.umd.js`
 - **._getLabelBounds()** (3 connections) — `src/vendor/chartjs/chart.umd.js`
-- *... and 25 more nodes in this community*
+- **.getPixelForValue()** (3 connections) — `src/vendor/chartjs/chart.umd.js`
+- **.path()** (3 connections) — `src/vendor/chartjs/chart.umd.js`
+- *... and 23 more nodes in this community*
 
 ## Relationships
 
-- [Chart Umd](Chart_Umd.md) (24 shared connections)
-- [Chart Umd (ko)](Chart_Umd_ko.md) (9 shared connections)
-- [Chart Umd (Eo)](Chart_Umd_Eo.md) (6 shared connections)
-- [Chart Umd (bn)](Chart_Umd_bn.md) (6 shared connections)
-- [Chart Umd (Js)](Chart_Umd_Js.md) (4 shared connections)
-- [Chart Umd (jn)](Chart_Umd_jn.md) (4 shared connections)
-- [Chart Umd (bo)](Chart_Umd_bo.md) (4 shared connections)
-- [Chart Umd (Ns)](Chart_Umd_Ns.md) (1 shared connections)
+- [Chart Umd](Chart_Umd.md) (23 shared connections)
+- [Chart Umd (bo)](Chart_Umd_bo.md) (10 shared connections)
+- [Chart Umd (sn)](Chart_Umd_sn.md) (10 shared connections)
+- [Chart Umd (Js)](Chart_Umd_Js.md) (5 shared connections)
+- [Chart Umd (Eo)](Chart_Umd_Eo.md) (5 shared connections)
+- [Chart Umd ($n)](Chart_Umd_$n.md) (1 shared connections)
 
 ## Source Files
 
@@ -48,7 +46,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 128 (98%)
+- EXTRACTED: 122 (98%)
 - INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 

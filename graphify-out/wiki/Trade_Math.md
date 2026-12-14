@@ -1,28 +1,33 @@
 # Trade Math
 
-> 6 nodes · cohesion 0.33
+> 10 nodes · cohesion 0.20
 
 ## Key Concepts
 
 - **trade-math.js** (6 connections) — `src/func/trade-math.js`
+- **trade-math.test.js** (6 connections) — `test/trade-math.test.js`
 - **brokerFee()** (1 connections) — `src/func/trade-math.js`
 - **netFactor()** (1 connections) — `src/func/trade-math.js`
 - **pickPrice()** (1 connections) — `src/func/trade-math.js`
 - **reprocessUnitValue()** (1 connections) — `src/func/trade-math.js`
 - **salesTax()** (1 connections) — `src/func/trade-math.js`
+- **approx()** (1 connections) — `test/trade-math.test.js`
+- **assert** (1 connections) — `test/trade-math.test.js`
+- **test** (1 connections) — `test/trade-math.test.js`
 
 ## Relationships
 
-- [Sso Scopes Test](Sso_Scopes_Test.md) (1 shared connections)
+- [Fleet Teams Test](Fleet_Teams_Test.md) (2 shared connections)
 
 ## Source Files
 
 - `src/func/trade-math.js`
+- `test/trade-math.test.js`
 
 ## Audit Trail
 
-- EXTRACTED: 1 (17%)
-- INFERRED: 5 (83%)
+- EXTRACTED: 6 (55%)
+- INFERRED: 5 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

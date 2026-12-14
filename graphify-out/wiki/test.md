@@ -1,8 +1,8 @@
 # test
 
-> God node · 43 connections · `e2e/support/electron-app.js`
+> God node · 45 connections · `e2e/support/electron-app.js`
 
-**Community:** [SDE Progress Spec](SDE_Progress_Spec.md)
+**Community:** [Electron App](Electron_App.md)
 
 ## Connections by Relation
 
@@ -35,7 +35,7 @@
 - force-projection.spec.js `EXTRACTED`
 - map-toolbar.spec.js `EXTRACTED`
 - palette-signals.spec.js `EXTRACTED`
-- *…and 19 more `imports` connection(s) not listed (lowest-degree first to go)*
+- *…and 21 more `imports` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

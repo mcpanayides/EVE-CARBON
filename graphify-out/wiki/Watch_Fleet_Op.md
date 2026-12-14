@@ -16,9 +16,8 @@
 
 ## Relationships
 
-- [Repair Jabber Feed](Repair_Jabber_Feed.md) (2 shared connections)
+- [Fleet Ops Test](Fleet_Ops_Test.md) (3 shared connections)
 - [Chart Umd](Chart_Umd.md) (1 shared connections)
-- [Region Layouts Curated Test](Region_Layouts_Curated_Test.md) (1 shared connections)
 
 ## Source Files
 

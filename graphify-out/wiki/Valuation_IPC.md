@@ -33,9 +33,8 @@
 ## Relationships
 
 - [Electron Main Process](Electron_Main_Process.md) (4 shared connections)
-- [Sso Scopes Test](Sso_Scopes_Test.md) (4 shared connections)
-- [Asset Valuation](Asset_Valuation.md) (1 shared connections)
-- [Asset Index Schema](Asset_Index_Schema.md) (1 shared connections)
+- [Fleet Teams Test](Fleet_Teams_Test.md) (4 shared connections)
+- [Asset Index Schema](Asset_Index_Schema.md) (2 shared connections)
 
 ## Source Files
 

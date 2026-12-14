@@ -27,15 +27,15 @@
 - [Fetch SDE](Fetch_SDE.md) (5 shared connections)
 - [SDE Extract Test](SDE_Extract_Test.md) (3 shared connections)
 - [SDE Build](SDE_Build.md) (3 shared connections)
-- [SDE Store](SDE_Store.md) (3 shared connections)
-- [SDE Update Test](SDE_Update_Test.md) (2 shared connections)
-- [Region Layouts Curated Test](Region_Layouts_Curated_Test.md) (2 shared connections)
-- [Auto Updater](Auto_Updater.md) (2 shared connections)
+- [SDE Update Test](SDE_Update_Test.md) (3 shared connections)
+- [Fleet Ops Test](Fleet_Ops_Test.md) (3 shared connections)
+- [SDE Store](SDE_Store.md) (2 shared connections)
 - [SDE Policy Test](SDE_Policy_Test.md) (2 shared connections)
 - [Electron Main Process](Electron_Main_Process.md) (1 shared connections)
-- [Demo Mode Test](Demo_Mode_Test.md) (1 shared connections)
-- [NPM Dev Dependencies](NPM_Dev_Dependencies.md) (1 shared connections)
-- [SDE Cleanup](SDE_Cleanup.md) (1 shared connections)
+- [Alliance Packs Spec](Alliance_Packs_Spec.md) (1 shared connections)
+- [Presence](Presence.md) (1 shared connections)
+- [NPM Runtime Dependencies](NPM_Runtime_Dependencies.md) (1 shared connections)
+- [Auto Updater](Auto_Updater.md) (1 shared connections)
 
 ## Source Files
 

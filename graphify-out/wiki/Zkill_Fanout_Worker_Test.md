@@ -17,9 +17,9 @@
 
 ## Relationships
 
-- [Sso Scopes Test](Sso_Scopes_Test.md) (2 shared connections)
-- [Region Layouts Curated Test](Region_Layouts_Curated_Test.md) (1 shared connections)
-- [Resfile Backgrounds](Resfile_Backgrounds.md) (1 shared connections)
+- [Fleet Teams Test](Fleet_Teams_Test.md) (2 shared connections)
+- [Fleet Ops Test](Fleet_Ops_Test.md) (1 shared connections)
+- [Electron Main Process](Electron_Main_Process.md) (1 shared connections)
 
 ## Source Files
 

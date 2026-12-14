@@ -33,9 +33,9 @@
 
 ## Relationships
 
-- [Region Layouts Curated Test](Region_Layouts_Curated_Test.md) (6 shared connections)
+- [Fleet Ops Test](Fleet_Ops_Test.md) (6 shared connections)
 - [Demo Data Spec](Demo_Data_Spec.md) (2 shared connections)
-- [Demo Mode Test](Demo_Mode_Test.md) (2 shared connections)
+- [Alliance Packs Spec](Alliance_Packs_Spec.md) (2 shared connections)
 - [Character Database](Character_Database.md) (1 shared connections)
 
 ## Source Files

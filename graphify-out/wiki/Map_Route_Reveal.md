@@ -14,7 +14,7 @@
 
 ## Relationships
 
-- [Sso Scopes Test](Sso_Scopes_Test.md) (1 shared connections)
+- [Fleet Teams Test](Fleet_Teams_Test.md) (1 shared connections)
 
 ## Source Files
 

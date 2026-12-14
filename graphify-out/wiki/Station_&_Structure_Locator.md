@@ -33,10 +33,11 @@
 
 ## Relationships
 
-- [Character IPC](Character_IPC.md) (3 shared connections)
-- [Sso Scopes Test](Sso_Scopes_Test.md) (2 shared connections)
+- [Forum IPC](Forum_IPC.md) (3 shared connections)
 - [Electron Main Process](Electron_Main_Process.md) (1 shared connections)
 - [Auto Updater](Auto_Updater.md) (1 shared connections)
+- [Fleet Teams Test](Fleet_Teams_Test.md) (1 shared connections)
+- [Fleet Ops Test](Fleet_Ops_Test.md) (1 shared connections)
 
 ## Source Files
 

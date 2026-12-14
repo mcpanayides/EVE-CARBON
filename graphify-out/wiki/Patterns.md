@@ -33,11 +33,13 @@
 
 ## Relationships
 
-- [Intel Service](Intel_Service.md) (5 shared connections)
-- [Proximity](Proximity.md) (3 shared connections)
+- [Alert Rules](Alert_Rules.md) (3 shared connections)
+- [Intel Service](Intel_Service.md) (2 shared connections)
 - [Jabber Disco Test](Jabber_Disco_Test.md) (2 shared connections)
-- [Sso Scopes Test](Sso_Scopes_Test.md) (2 shared connections)
+- [Proximity](Proximity.md) (2 shared connections)
+- [Fleet Teams Test](Fleet_Teams_Test.md) (2 shared connections)
 - [Demo Data Spec](Demo_Data_Spec.md) (1 shared connections)
+- [Chatlog Reader (createChatlogReader)](Chatlog_Reader_createChatlogReader.md) (1 shared connections)
 
 ## Source Files
 

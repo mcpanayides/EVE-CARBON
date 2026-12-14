@@ -17,8 +17,8 @@
 ## Relationships
 
 - [SDE Fetch & Build](SDE_Fetch_&_Build.md) (5 shared connections)
-- [Character IPC](Character_IPC.md) (2 shared connections)
-- [Region Layouts Curated Test](Region_Layouts_Curated_Test.md) (2 shared connections)
+- [Forum IPC](Forum_IPC.md) (2 shared connections)
+- [Fleet Ops Test](Fleet_Ops_Test.md) (2 shared connections)
 
 ## Source Files
 

@@ -1,6 +1,6 @@
 # Chatlog Reader (createChatlogReader)
 
-> 25 nodes · cohesion 0.15
+> 26 nodes · cohesion 0.14
 
 ## Key Concepts
 
@@ -11,6 +11,7 @@
 - **pick()** (7 connections) — `src/intel/chatlog_reader.js`
 - **openChannel()** (6 connections) — `src/intel/chatlog_reader.js`
 - **remember()** (6 connections) — `src/intel/chatlog_reader.js`
+- **buildAdjacency()** (6 connections) — `src/intel/proximity.js`
 - **tick()** (5 connections) — `src/intel/chatlog_reader.js`
 - **drain()** (4 connections) — `src/intel/chatlog_reader.js`
 - **backfill()** (3 connections) — `src/intel/chatlog_reader.js`
@@ -28,28 +29,32 @@
 - **os** (1 connections) — `test/intel_resume.test.js`
 - **path** (1 connections) — `test/intel_resume.test.js`
 - **SDE** (1 connections) — `test/intel_resume.test.js`
-- **test** (1 connections) — `test/intel_resume.test.js`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
 - [Chatlog Reader](Chatlog_Reader.md) (12 shared connections)
-- [Intel Service](Intel_Service.md) (4 shared connections)
-- [Intel Multibox Test](Intel_Multibox_Test.md) (3 shared connections)
+- [Alert Rules](Alert_Rules.md) (3 shared connections)
+- [Local Position](Local_Position.md) (3 shared connections)
+- [Intel Service](Intel_Service.md) (3 shared connections)
 - [Proximity](Proximity.md) (3 shared connections)
-- [Sso Scopes Test](Sso_Scopes_Test.md) (2 shared connections)
-- [Region Layouts Curated Test](Region_Layouts_Curated_Test.md) (2 shared connections)
-- [Demo Mode Test](Demo_Mode_Test.md) (1 shared connections)
+- [Fleet Teams Test](Fleet_Teams_Test.md) (2 shared connections)
+- [Fleet Ops Test](Fleet_Ops_Test.md) (2 shared connections)
+- [Patterns](Patterns.md) (1 shared connections)
+- [Intel Test](Intel_Test.md) (1 shared connections)
+- [Alliance Packs Spec](Alliance_Packs_Spec.md) (1 shared connections)
 
 ## Source Files
 
 - `src/intel/chatlog_reader.js`
+- `src/intel/proximity.js`
 - `test/intel_multibox.test.js`
 - `test/intel_resume.test.js`
 
 ## Audit Trail
 
-- EXTRACTED: 67 (93%)
-- INFERRED: 5 (7%)
+- EXTRACTED: 71 (92%)
+- INFERRED: 6 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

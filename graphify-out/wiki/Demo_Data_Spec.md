@@ -33,11 +33,11 @@
 
 ## Relationships
 
-- [Region Layouts Curated Test](Region_Layouts_Curated_Test.md) (8 shared connections)
-- [SDE Progress Spec](SDE_Progress_Spec.md) (5 shared connections)
+- [Fleet Ops Test](Fleet_Ops_Test.md) (8 shared connections)
+- [Electron App](Electron_App.md) (5 shared connections)
 - [NPM Dev Dependencies](NPM_Dev_Dependencies.md) (2 shared connections)
 - [Seed Stress](Seed_Stress.md) (2 shared connections)
-- [Demo Mode Test](Demo_Mode_Test.md) (1 shared connections)
+- [Alliance Packs Spec](Alliance_Packs_Spec.md) (1 shared connections)
 - [Patterns](Patterns.md) (1 shared connections)
 - [Video Map](Video_Map.md) (1 shared connections)
 

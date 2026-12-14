@@ -16,8 +16,8 @@
 
 ## Relationships
 
-- [Sso Scopes Test](Sso_Scopes_Test.md) (2 shared connections)
-- [Fleet After-Action Report](Fleet_After-Action_Report.md) (1 shared connections)
+- [Fleet Teams Test](Fleet_Teams_Test.md) (2 shared connections)
+- [Fleet Op Records](Fleet_Op_Records.md) (1 shared connections)
 
 ## Source Files
 

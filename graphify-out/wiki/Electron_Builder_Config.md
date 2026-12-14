@@ -1,13 +1,11 @@
 # Electron Builder Config
 
-> 26 nodes · cohesion 0.08
+> 18 nodes · cohesion 0.11
 
 ## Key Concepts
 
-- **build** (11 connections) — `package.json`
+- **build** (12 connections) — `package.json`
 - **nsis** (7 connections) — `package.json`
-- **linux** (4 connections) — `package.json`
-- **mac** (4 connections) — `package.json`
 - **win** (3 connections) — `package.json`
 - **directories** (2 connections) — `package.json`
 - **appId** (1 connections) — `package.json`
@@ -16,12 +14,6 @@
 - **icon** (1 connections) — `package.json`
 - **productName** (1 connections) — `package.json`
 - **buildResources** (1 connections) — `package.json`
-- **category** (1 connections) — `package.json`
-- **icon** (1 connections) — `package.json`
-- **target** (1 connections) — `package.json`
-- **icon** (1 connections) — `package.json`
-- **identity** (1 connections) — `package.json`
-- **target** (1 connections) — `package.json`
 - **allowToChangeInstallationDirectory** (1 connections) — `package.json`
 - **createDesktopShortcut** (1 connections) — `package.json`
 - **displayLanguageSelector** (1 connections) — `package.json`
@@ -29,11 +21,14 @@
 - **installerSidebar** (1 connections) — `package.json`
 - **oneClick** (1 connections) — `package.json`
 - **icon** (1 connections) — `package.json`
-- *... and 1 more nodes in this community*
+- **target** (1 connections) — `package.json`
 
 ## Relationships
 
+- [Auto Updater](Auto_Updater.md) (1 shared connections)
 - [NPM Dev Dependencies](NPM_Dev_Dependencies.md) (1 shared connections)
+- [Package Manifest (mac)](Package_Manifest_mac.md) (1 shared connections)
+- [Package Manifest (linux)](Package_Manifest_linux.md) (1 shared connections)
 
 ## Source Files
 
@@ -41,7 +36,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 26 (100%)
+- EXTRACTED: 21 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

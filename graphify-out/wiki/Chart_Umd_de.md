@@ -28,10 +28,10 @@
 ## Relationships
 
 - [Chart Umd](Chart_Umd.md) (5 shared connections)
-- [Chart Umd (bn)](Chart_Umd_bn.md) (2 shared connections)
+- [Chart Umd (sn)](Chart_Umd_sn.md) (2 shared connections)
 - [Chart Umd (Zt)](Chart_Umd_Zt.md) (1 shared connections)
 - [Chart Umd (tn)](Chart_Umd_tn.md) (1 shared connections)
-- [Intel Service](Intel_Service.md) (1 shared connections)
+- [Intel Zkill Stream Test](Intel_Zkill_Stream_Test.md) (1 shared connections)
 
 ## Source Files
 

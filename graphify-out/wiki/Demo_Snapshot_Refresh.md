@@ -18,9 +18,8 @@
 
 ## Relationships
 
-- [Region Layouts Curated Test](Region_Layouts_Curated_Test.md) (2 shared connections)
-- [Repair Jabber Feed](Repair_Jabber_Feed.md) (1 shared connections)
-- [Character IPC](Character_IPC.md) (1 shared connections)
+- [Fleet Ops Test](Fleet_Ops_Test.md) (3 shared connections)
+- [Forum IPC](Forum_IPC.md) (1 shared connections)
 
 ## Source Files
 

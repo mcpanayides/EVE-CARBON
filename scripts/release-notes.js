@@ -28,8 +28,9 @@ function releaseProblems(release, notes) {
   const out = [];
   if (!same(release.body)) out.push('the release has no notes');
   else if (same(release.body) !== same(notes)) out.push('the release notes are not the changelog section');
-  // Windows, Apple Silicon and Intel Macs each need their own installer.
-  for (const ext of ['.exe', '-arm64.dmg', '-x64.dmg']) {
+  // Windows; Apple Silicon and Intel Macs; Linux as an AppImage (any distro), a
+  // .deb (Ubuntu, Debian), an .rpm (Fedora) and a pacman package (Arch).
+  for (const ext of ['.exe', '-arm64.dmg', '-x64.dmg', '.AppImage', '.deb', '.rpm', '.pacman']) {
     if (!(release.assets || []).some(a => a.name.endsWith(ext) && a.state === 'uploaded')) out.push(`no ${ext} on the release`);
   }
   if (release.draft) out.push('it is still a draft');
@@ -52,7 +53,7 @@ if (require.main === module) {
       console.log(`Repair the notes with: node scripts/release-notes.js write ${tag} notes.md && gh release edit ${tag} --notes-file notes.md`);
       process.exit(1);
     }
-    console.log(`${tag}: notes and all three installers are up.`);
+    console.log(`${tag}: notes and every installer is up.`);
   } else {
     console.error('usage: release-notes.js write|check <tag> <file>');
     process.exit(2);

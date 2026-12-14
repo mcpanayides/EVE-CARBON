@@ -45,6 +45,35 @@ const CANDIDATE_DIRS = [
   ['OneDrive - Personal', 'Documents', 'EVE', 'logs', 'Chatlogs'],
 ];
 
+// Linux has no EVE client of its own: it runs under Steam's Proton, which keeps
+// a Windows folder tree per game in compatdata/<appid> (EVE is 8500), with the
+// Windows user always "steamuser". Steam itself may be the distro package, the
+// Flatpak or the Snap. Under plain Wine (Lutris and the like) Documents is in
+// the prefix under the real user name. A Steam library on another drive, or a
+// Lutris prefix of its own, is what the folder setting is for.
+const PROTON_DOCS = ['steamapps', 'compatdata', '8500', 'pfx', 'drive_c', 'users', 'steamuser'];
+const LINUX_STEAM_ROOTS = [
+  ['.local', 'share', 'Steam'],
+  ['.steam', 'steam'],
+  ['.var', 'app', 'com.valvesoftware.Steam', '.local', 'share', 'Steam'],
+  ['snap', 'steam', 'common', '.local', 'share', 'Steam'],
+];
+function linuxCandidateDirs() {
+  const out = [];
+  for (const root of LINUX_STEAM_ROOTS) {
+    for (const docs of ['Documents', 'My Documents']) out.push([...root, ...PROTON_DOCS, docs, 'EVE', 'logs', 'Chatlogs']);
+  }
+  let user = '';
+  try { user = os.userInfo().username; } catch (_) { /* no passwd entry */ }
+  if (user) out.push(['.wine', 'drive_c', 'users', user, 'Documents', 'EVE', 'logs', 'Chatlogs']);
+  return out;
+}
+
+/** Folders to look in, under the home folder, for this platform. */
+function candidateDirs(platform = process.platform) {
+  return platform === 'linux' ? [...CANDIDATE_DIRS, ...linuxCandidateDirs()] : CANDIDATE_DIRS;
+}
+
 const POLL_MS = 1000;
 
 const isDir = (p) => { try { return fs.statSync(p).isDirectory(); } catch (_) { return false; } };
@@ -71,7 +100,7 @@ function findChatlogDir(explicit) {
   const own = normalizeChatlogDir(explicit);
   if (own && isDir(own)) return own;
   const home = os.homedir();
-  for (const parts of CANDIDATE_DIRS) {
+  for (const parts of candidateDirs()) {
     const dir = path.join(home, ...parts);
     if (isDir(dir)) return dir;
   }
@@ -538,5 +567,5 @@ module.exports = {
   createChatlogReader, findChatlogDir, discoverChannels, detectOnlineCharacters,
   normalizeChatlogDir, describeChatlogDir,
   channelOf, readHeader, lineTimestamp,
-  CANDIDATE_DIRS, POLL_MS, BACKFILL_MAX_BYTES,
+  CANDIDATE_DIRS, candidateDirs, POLL_MS, BACKFILL_MAX_BYTES,
 };

@@ -33,8 +33,14 @@ function macArch() {
   return process.arch;
 }
 
-/** The release asset to download on this platform/arch, or undefined. */
-function pickInstallerAsset(assets, platform, arch) {
+/**
+ * The release asset to download on this platform/arch, or undefined (the
+ * caller then opens the release page). On Linux only an AppImage copy
+ * ($APPIMAGE is set) is handed a file: a .deb or .rpm install was put there by
+ * a package manager, and which package fits is the user's call, so they get the
+ * page listing all three.
+ */
+function pickInstallerAsset(assets, platform, arch, { appImage = false } = {}) {
   const list = Array.isArray(assets) ? assets : [];
   if (platform === 'darwin') {
     const dmgs = list.filter(a => /\.dmg$/i.test(a.name || ''));
@@ -43,8 +49,8 @@ function pickInstallerAsset(assets, platform, arch) {
     // must not be handed that (it will not run), so it gets the release page.
     return dmgs.find(a => want.test(a.name)) || (arch === 'arm64' ? dmgs[0] : undefined);
   }
-  const pattern = platform === 'linux' ? /\.AppImage$/i : /\.exe$/i;
-  return list.find(a => pattern.test(a.name || ''));
+  if (platform === 'linux') return appImage ? list.find(a => /\.AppImage$/i.test(a.name || '')) : undefined;
+  return list.find(a => /\.exe$/i.test(a.name || ''));
 }
 
 // ── Marking a release critical ───────────────────────────────────────────────
@@ -182,7 +188,8 @@ function registerUpdaterHandlers({ ipcHandle, app, loadConfig, saveConfig }) {
         // .exe regardless of OS, so macOS was handed the Windows installer URL.
         // Falls back to the release page if this OS has no matching asset yet
         // (e.g. the mac build for this release hasn't finished/uploaded).
-        const asset      = pickInstallerAsset(data.assets, process.platform, macArch());
+        const asset      = pickInstallerAsset(data.assets, process.platform, macArch(),
+                                              { appImage: !!process.env.APPIMAGE });
         const downloadUrl = asset?.browser_download_url || data.html_url || GH_RELEASES_URL;
         return { hasUpdate: true, latestVersion, currentVersion, downloadUrl, critical, criticalReason };
       }

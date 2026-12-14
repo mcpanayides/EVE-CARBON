@@ -37,6 +37,13 @@ See `test/updater_critical.test.js`.
   `-arm64.dmg` for Apple Silicon (M1 and later) and `-x64.dmg` for Intel Macs. The
   update prompt picks the right one for your Mac, and sends an Intel Mac to the
   downloads page rather than a build it can't run. Needs macOS 12 or later.
+- **EVE Carbon for Linux.** Four downloads, one per kind of system: `.deb` for
+  Ubuntu and Debian, `.rpm` for Fedora, `.pacman` for Arch (`sudo pacman -U`), and
+  an `.AppImage` that runs on any of them. EVE itself runs under Steam's Proton on
+  Linux, and EVE Carbon now finds its chat logs there (Steam installed normally, as
+  a Flatpak or as a Snap) for Early Warning and live positions; a Steam library on
+  another drive can be set in Settings → Fleet Commander. The AppImage updates
+  from the update prompt; the packages open the downloads page to pick from.
 
 ---
 

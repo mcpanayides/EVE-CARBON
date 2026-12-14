@@ -30,25 +30,29 @@ test('the current version has its own section', () => {
 
 test('what would be wrong with a published release is said', () => {
   const asset = (name, state = 'uploaded') => ({ name, state });
-  const good = { body: 'notes\r\n', draft: false, prerelease: false, assets: [asset('a.exe'), asset('a-arm64.dmg'), asset('a-x64.dmg')] };
+  const good = { body: 'notes\r\n', draft: false, prerelease: false, assets: ['a.exe', 'a-arm64.dmg', 'a-x64.dmg', 'a.AppImage', 'a.deb', 'a.rpm', 'a.pacman'].map(n => asset(n)) };
   assert.deepStrictEqual(releaseProblems(good, 'notes\n'), []);
-  assert.deepStrictEqual(releaseProblems({ ...good, assets: [asset('a.exe'), asset('a-arm64.dmg')] }, 'notes'), ['no -x64.dmg on the release']);
+  const without = (name) => good.assets.filter(a => a.name !== name);
+  assert.deepStrictEqual(releaseProblems({ ...good, assets: without('a-x64.dmg') }, 'notes'), ['no -x64.dmg on the release']);
+  for (const n of ['a.AppImage', 'a.deb', 'a.rpm', 'a.pacman']) {
+    assert.deepStrictEqual(releaseProblems({ ...good, assets: without(n) }, 'notes'), [`no ${n.slice(1)} on the release`]);
+  }
   assert.deepStrictEqual(releaseProblems({ ...good, body: null }, 'notes'), ['the release has no notes']);   // v4.1.4
   assert.deepStrictEqual(releaseProblems({ ...good, body: 'other' }, 'notes'), ['the release notes are not the changelog section']);
-  assert.deepStrictEqual(releaseProblems({ ...good, assets: [asset('a.exe'), asset('a-arm64.dmg', 'starter'), asset('a-x64.dmg')] }, 'notes'), ['no -arm64.dmg on the release']);
+  assert.deepStrictEqual(releaseProblems({ ...good, assets: [...without('a-arm64.dmg'), asset('a-arm64.dmg', 'starter')] }, 'notes'), ['no -arm64.dmg on the release']);
   assert.strictEqual(releaseProblems({ ...good, draft: true, prerelease: true }, 'notes').length, 2);
 });
 
 test('every job that publishes carries the notes, and the result is checked', () => {
   const { jobs } = yaml.load(fs.readFileSync(path.join(REPO, '.github', 'workflows', 'main.yml'), 'utf8'));
   const publishers = Object.entries(jobs).filter(([, j]) => j.steps.some(s => /action-gh-release/.test(s.uses || '')));
-  assert.deepStrictEqual(publishers.map(([n]) => n), ['build-windows', 'build-mac']);
+  assert.deepStrictEqual(publishers.map(([n]) => n), ['build-windows', 'build-mac', 'build-linux']);
   for (const [name, job] of publishers) {
     const at = job.steps.findIndex(s => /action-gh-release/.test(s.uses || ''));
     assert.strictEqual(job.steps[at].with.body_path, 'RELEASE_NOTES.md', `${name} uploads the notes`);
     assert.ok(job.steps.slice(0, at).some(s => /release-notes\.js write .* RELEASE_NOTES\.md/.test(s.run || '')), `${name} writes them first`);
   }
-  assert.deepStrictEqual(jobs['check-release'].needs, ['build-windows', 'build-mac']);
+  assert.deepStrictEqual(jobs['check-release'].needs, ['build-windows', 'build-mac', 'build-linux']);
   assert.ok(jobs['check-release'].steps.some(s => /release-notes\.js check/.test(s.run || '')));
 });
 
@@ -67,6 +71,28 @@ test('each machine is offered its own installer', () => {
   assert.strictEqual(pickInstallerAsset(armOnly, 'darwin', 'arm64').name, 'EVE-Carbon-4.2.0-arm64.dmg');
   assert.strictEqual(pickInstallerAsset(armOnly, 'darwin', 'x64'), undefined);
   assert.strictEqual(pickInstallerAsset(null, 'darwin', 'arm64'), undefined);
+});
+
+test('on Linux an AppImage updates itself; a package install gets the release page', () => {
+  const all = ['EVE-Carbon-4.2.0-x64.AppImage', 'EVE-Carbon-4.2.0-x64.deb', 'EVE-Carbon-4.2.0-x64.rpm', 'EVE-Carbon-4.2.0-x64.pacman']
+    .map(name => ({ name }));
+  assert.strictEqual(pickInstallerAsset(all, 'linux', 'x64', { appImage: true }).name, 'EVE-Carbon-4.2.0-x64.AppImage');
+  assert.strictEqual(pickInstallerAsset(all, 'linux', 'x64'), undefined, '.deb/.rpm/pacman users choose on the page');
+});
+
+test('the Linux build makes four packages, boots the app, and uploads them all', () => {
+  const { build } = require('../package.json');
+  assert.deepStrictEqual(build.linux.target.map(t => t.target), ['AppImage', 'deb', 'rpm', 'pacman']);
+  for (const t of ['appImage', 'deb', 'rpm', 'pacman']) assert.match(build[t].artifactName, /\$\{arch\}\.\$\{ext\}$/, t);
+  assert.match(build.linux.maintainer, /<.+@.+>/, 'deb and rpm need a maintainer address');
+  const { jobs } = yaml.load(fs.readFileSync(path.join(REPO, '.github', 'workflows', 'main.yml'), 'utf8'));
+  const steps = jobs['build-linux'].steps;
+  const built = steps.findIndex(s => /electron-builder --linux/.test(s.run || ''));
+  const booted = steps.findIndex(s => /xvfb-run/.test(s.run || ''));
+  const uploaded = steps.findIndex(s => /action-gh-release/.test(s.uses || ''));
+  assert.ok(built < booted && booted < uploaded, 'built, then booted, then uploaded');
+  const files = steps[uploaded].with.files.trim().split('\n').map(s => s.trim());
+  assert.deepStrictEqual(files, ['dist/*.AppImage', 'dist/*.deb', 'dist/*.rpm', 'dist/*.pacman']);
 });
 
 test('the Mac build makes both DMGs, checks their binaries, and uploads arm64 first', () => {

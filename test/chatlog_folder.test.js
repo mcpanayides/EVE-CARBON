@@ -61,3 +61,30 @@ test('describes what a folder holds: characters and channels', () => {
     assert.deepStrictEqual(describeChatlogDir(null), { channels: 0, characters: 0 });
   } finally { t.done(); }
 });
+
+// Linux: EVE runs under Steam's Proton, so its Documents folder is inside the
+// game's compatdata prefix, not the home folder.
+test('on Linux the Proton prefix is searched, for every way Steam is installed', () => {
+  const { candidateDirs } = require('../src/intel/chatlog_reader');
+  const linux = candidateDirs('linux').map(p => p.join('/'));
+  const tail = 'steamapps/compatdata/8500/pfx/drive_c/users/steamuser/Documents/EVE/logs/Chatlogs';
+  for (const root of ['.local/share/Steam', '.steam/steam', '.var/app/com.valvesoftware.Steam/.local/share/Steam']) {
+    assert.ok(linux.includes(`${root}/${tail}`), `${root} is searched`);
+  }
+  assert.ok(linux[0].startsWith('Documents/'), 'plain Documents still comes first');
+  assert.deepStrictEqual(candidateDirs('win32').map(p => p.join('/')).filter(p => p.includes('compatdata')), [], 'Windows is unchanged');
+});
+
+test('a Proton chat log folder is found from the home folder', () => {
+  const { findChatlogDir } = require('../src/intel/chatlog_reader');
+  if (process.platform !== 'linux') return;   // candidateDirs() follows the real platform
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'evecarbon-home-'));
+  const chat = path.join(home, '.local', 'share', 'Steam', 'steamapps', 'compatdata', '8500', 'pfx', 'drive_c',
+    'users', 'steamuser', 'Documents', 'EVE', 'logs', 'Chatlogs');
+  const was = process.env.HOME;
+  try {
+    fs.mkdirSync(chat, { recursive: true });
+    process.env.HOME = home;
+    assert.strictEqual(findChatlogDir(null), chat);
+  } finally { process.env.HOME = was; fs.rmSync(home, { recursive: true, force: true }); }
+});

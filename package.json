@@ -93,9 +93,30 @@
       "identity": null
     },
     "linux": {
-      "target": "AppImage",
+      "target": [
+        { "target": "AppImage", "arch": ["x64"] },
+        { "target": "deb", "arch": ["x64"] },
+        { "target": "rpm", "arch": ["x64"] },
+        { "target": "pacman", "arch": ["x64"] }
+      ],
       "icon": "assets/icon.png",
-      "category": "Utility"
+      "category": "Game",
+      "executableName": "eve-carbon",
+      "synopsis": "EVE Online desktop companion",
+      "maintainer": "Mia Christina Panayides <mcpanayides@users.noreply.github.com>",
+      "vendor": "EVE Carbon"
+    },
+    "appImage": {
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "deb": {
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "rpm": {
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "pacman": {
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
     },
     "files": [
       "main.js",

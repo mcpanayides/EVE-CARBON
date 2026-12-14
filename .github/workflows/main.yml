@@ -284,13 +284,122 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+  build-linux:
+    runs-on: ubuntu-latest
+    # Same gate, and the same trial runs, as build-mac.
+    needs: test-gate
+    if: ${{ !cancelled() && (needs.test-gate.result == 'success' || github.event_name == 'workflow_dispatch') }}
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      # rpmbuild makes the .rpm, bsdtar the Arch package; xvfb gives the boot
+      # test below a display.
+      - name: Install packaging tools
+        run: sudo apt-get update && sudo apt-get install -y rpm libarchive-tools xvfb
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Create .env file
+        shell: bash
+        run: |
+          echo "EVE_CLIENT_ID=${{ secrets.EVE_CLIENT_ID }}" >> .env
+          echo "PRESENCE_URL=${{ secrets.PRESENCE_URL }}" >> .env
+          if [ -z "${{ secrets.EVE_CLIENT_ID }}" ]; then
+            echo "::error::EVE_CLIENT_ID secret is empty — this build cannot authenticate."
+          fi
+
+      - name: Fetch SDE
+        run: node scripts/fetch-sde.js
+
+      # Four packages: .deb for Ubuntu and Debian, .rpm for Fedora, .pacman for
+      # Arch (sudo pacman -U), and an AppImage that runs on any of them.
+      # The .deb and .rpm install an AppArmor profile, which
+      # Ubuntu 24.04+ needs before Electron's sandbox will start.
+      - name: Build Linux packages
+        run: npx electron-builder --linux --publish never
+
+      # The e2e suite runs on Windows only, so nothing else proves the Linux app
+      # starts. Check the packages are what they claim, then boot the built app
+      # under a virtual display: still running after 40 s is a pass, any exit
+      # before that is a crash.
+      - name: Check the packages, and that the app starts
+        shell: bash
+        run: |
+          set -euo pipefail
+          v=$(node -p "require('./package.json').version")
+          ls -la dist/*.AppImage dist/*.deb dist/*.rpm dist/*.pacman
+          for f in "dist/EVE-Carbon-$v-x64.AppImage" dist/*.deb dist/*.rpm dist/*.pacman; do
+            [ -f "$f" ] || { echo "::error::$f was not built"; exit 1; }
+          done
+          dpkg-deb --info dist/*.deb | grep -E "Package|Version|Architecture|Depends"
+          rpm -qip dist/*.rpm | grep -E "Name|Version|Architecture"
+          bsdtar -xOf dist/*.pacman .PKGINFO | grep -E "pkgname|pkgver|arch|depend"
+          mod=$(find dist/linux-unpacked -name node_sqlite3.node | head -1)
+          [ -n "$mod" ] || { echo "::error::no sqlite3 module in the Linux app"; exit 1; }
+          file "$mod" | tee /dev/stderr | grep -q "x86-64" || { echo "::error::sqlite3 is not built for x86-64"; exit 1; }
+          home=$(mktemp -d)
+          set +e
+          HOME="$home" EVE_CARBON_E2E=1 timeout 40 xvfb-run -a dist/linux-unpacked/eve-carbon \
+            --no-sandbox --user-data-dir="$home/profile" > boot.log 2>&1
+          rc=$?
+          set -e
+          tail -n 40 boot.log
+          [ "$rc" = 124 ] || { echo "::error::the Linux app exited after starting (code $rc) — see boot.log above"; exit 1; }
+          echo "The Linux app was still running after 40 s."
+
+      - name: Attach the trial packages to the run
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v7
+        with:
+          name: linux-trial-packages
+          path: |
+            dist/*.AppImage
+            dist/*.deb
+            dist/*.rpm
+            dist/*.pacman
+          retention-days: 14
+
+      - name: Write the release notes
+        if: github.event_name == 'push'
+        env:
+          TAG: ${{ github.ref_name }}
+        run: node scripts/release-notes.js write "$TAG" RELEASE_NOTES.md
+        shell: bash
+
+      - name: Upload to GitHub Release
+        if: github.event_name == 'push'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.AppImage
+            dist/*.deb
+            dist/*.rpm
+            dist/*.pacman
+          body_path: RELEASE_NOTES.md
+          tag_name: ${{ github.ref_name }}
+          prerelease: false
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
   # ── What people will actually get ───────────────────────────────────────────
   # Reads the published release back: the notes (the in-app updater takes the
   # critical flag from them) and both installers. Fails loudly rather than
   # leaving it to be noticed.
   check-release:
     runs-on: ubuntu-latest
-    needs: [build-windows, build-mac]
+    needs: [build-windows, build-mac, build-linux]
     steps:
       - name: Checkout code
         uses: actions/checkout@v7

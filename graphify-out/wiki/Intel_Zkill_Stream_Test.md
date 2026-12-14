@@ -1,15 +1,17 @@
 # Intel Zkill Stream Test
 
-> 29 nodes · cohesion 0.10
+> 31 nodes · cohesion 0.09
 
 ## Key Concepts
 
 - **intel_zkill_stream.test.js** (24 connections) — `test/intel_zkill_stream.test.js`
 - **createKillWatch()** (10 connections) — `src/intel/kill_watch.js`
 - **createZkillStream()** (10 connections) — `src/intel/zkill_stream.js`
+- **kill_watch.js** (7 connections) — `src/intel/kill_watch.js`
 - **cycle()** (5 connections) — `src/intel/zkill_stream.js`
 - **bound()** (3 connections) — `src/intel/kill_watch.js`
 - **ingestPackage()** (3 connections) — `src/intel/kill_watch.js`
+- **normalisePackage()** (3 connections) — `src/intel/kill_watch.js`
 - **fail()** (3 connections) — `src/intel/zkill_stream.js`
 - **step()** (3 connections) — `src/intel/zkill_stream.js`
 - **refreshLosses()** (2 connections) — `src/intel/kill_watch.js`
@@ -27,17 +29,14 @@
 - **assert** (1 connections) — `test/intel_zkill_stream.test.js`
 - **SDE** (1 connections) — `test/intel_zkill_stream.test.js`
 - **SHIPS** (1 connections) — `test/intel_zkill_stream.test.js`
-- **test** (1 connections) — `test/intel_zkill_stream.test.js`
-- **src_intel_zkill_stream_front_check_every** (1 connections)
-- *... and 4 more nodes in this community*
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Forum IPC](Forum_IPC.md) (6 shared connections)
-- [Alert Rules](Alert_Rules.md) (3 shared connections)
-- [Intel Service](Intel_Service.md) (2 shared connections)
-- [Fleet Teams Test](Fleet_Teams_Test.md) (2 shared connections)
-- [Intel Test](Intel_Test.md) (1 shared connections)
+- [Intel Service](Intel_Service.md) (6 shared connections)
+- [Character IPC](Character_IPC.md) (4 shared connections)
+- [Intel Test](Intel_Test.md) (2 shared connections)
+- [Demo Mode Test](Demo_Mode_Test.md) (2 shared connections)
 - [Chart Umd (de)](Chart_Umd_de.md) (1 shared connections)
 
 ## Source Files
@@ -48,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 49 (91%)
-- INFERRED: 5 (9%)
+- EXTRACTED: 53 (90%)
+- INFERRED: 6 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

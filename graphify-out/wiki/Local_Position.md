@@ -33,9 +33,9 @@
 - [Chatlog Reader](Chatlog_Reader.md) (12 shared connections)
 - [Intel IPC](Intel_IPC.md) (4 shared connections)
 - [Chatlog Reader (createChatlogReader)](Chatlog_Reader_createChatlogReader.md) (3 shared connections)
-- [Fleet Ops Test](Fleet_Ops_Test.md) (3 shared connections)
-- [Fleet Teams Test](Fleet_Teams_Test.md) (2 shared connections)
-- [Alliance Packs Spec](Alliance_Packs_Spec.md) (1 shared connections)
+- [Performance Mode Spec](Performance_Mode_Spec.md) (3 shared connections)
+- [Demo Mode Test](Demo_Mode_Test.md) (2 shared connections)
+- [Asset Valuation Test](Asset_Valuation_Test.md) (1 shared connections)
 
 ## Source Files
 

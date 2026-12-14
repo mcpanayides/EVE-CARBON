@@ -23,8 +23,8 @@
 
 ## Relationships
 
-- [Electron App](Electron_App.md) (3 shared connections)
-- [Fleet Ops Test](Fleet_Ops_Test.md) (2 shared connections)
+- [Alliance Packs Spec](Alliance_Packs_Spec.md) (3 shared connections)
+- [Performance Mode Spec](Performance_Mode_Spec.md) (2 shared connections)
 
 ## Source Files
 

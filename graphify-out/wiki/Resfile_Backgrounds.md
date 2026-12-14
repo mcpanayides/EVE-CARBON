@@ -30,9 +30,9 @@
 ## Relationships
 
 - [Electron Main Process](Electron_Main_Process.md) (2 shared connections)
-- [Fleet Ops Test](Fleet_Ops_Test.md) (2 shared connections)
+- [Performance Mode Spec](Performance_Mode_Spec.md) (2 shared connections)
 - [Auto Updater](Auto_Updater.md) (1 shared connections)
-- [Presence](Presence.md) (1 shared connections)
+- [Account & Auth IPC](Account_&_Auth_IPC.md) (1 shared connections)
 
 ## Source Files
 

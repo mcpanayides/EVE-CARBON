@@ -1,6 +1,6 @@
 # Chart Umd (Js)
 
-> 72 nodes · cohesion 0.06
+> 75 nodes · cohesion 0.06
 
 ## Key Concepts
 
@@ -24,23 +24,21 @@
 - **._computeLabelSizes()** (6 connections) — `src/vendor/chartjs/chart.umd.js`
 - **._convertTicksToLabels()** (6 connections) — `src/vendor/chartjs/chart.umd.js`
 - **.drawBorder()** (6 connections) — `src/vendor/chartjs/chart.umd.js`
+- **._drawDataset()** (5 connections) — `src/vendor/chartjs/chart.umd.js`
+- **Ie()** (5 connections) — `src/vendor/chartjs/chart.umd.js`
 - **.drawGrid()** (5 connections) — `src/vendor/chartjs/chart.umd.js`
+- **ze()** (5 connections) — `src/vendor/chartjs/chart.umd.js`
 - **init()** (4 connections) — `src/vendor/chartjs/chart.umd.js`
-- **._calculatePadding()** (4 connections) — `src/vendor/chartjs/chart.umd.js`
-- **.getMatchingVisibleMetas()** (4 connections) — `src/vendor/chartjs/chart.umd.js`
-- **.getMinMax()** (4 connections) — `src/vendor/chartjs/chart.umd.js`
-- *... and 47 more nodes in this community*
+- *... and 50 more nodes in this community*
 
 ## Relationships
 
-- [Chart Umd (sn)](Chart_Umd_sn.md) (18 shared connections)
-- [Chart Umd (bo)](Chart_Umd_bo.md) (14 shared connections)
-- [Chart Umd](Chart_Umd.md) (12 shared connections)
-- [Chart Umd (Eo)](Chart_Umd_Eo.md) (10 shared connections)
-- [Chart Umd (ha)](Chart_Umd_ha.md) (5 shared connections)
-- [Chart Umd (buildOrUpdateScales)](Chart_Umd_buildOrUpdateScales.md) (2 shared connections)
-- [Chart Umd (An)](Chart_Umd_An.md) (1 shared connections)
-- [Chart Umd (bindEvents)](Chart_Umd_bindEvents.md) (1 shared connections)
+- [Chart Umd (ha)](Chart_Umd_ha.md) (14 shared connections)
+- [Chart Umd](Chart_Umd.md) (14 shared connections)
+- [Chart Umd (bn)](Chart_Umd_bn.md) (11 shared connections)
+- [Chart Umd (Eo)](Chart_Umd_Eo.md) (11 shared connections)
+- [Chart Umd (bo)](Chart_Umd_bo.md) (8 shared connections)
+- [Chart Umd (bt)](Chart_Umd_bt.md) (7 shared connections)
 - [Chart Umd (tn)](Chart_Umd_tn.md) (1 shared connections)
 
 ## Source Files
@@ -49,7 +47,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 230 (99%)
+- EXTRACTED: 239 (99%)
 - INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,14 +1,12 @@
 # SDE Fetch & Build
 
-> 17 nodes · cohesion 0.18
+> 15 nodes · cohesion 0.18
 
 ## Key Concepts
 
 - **sde_fetch.js** (33 connections) — `src/sde_fetch.js`
-- **fetchAndBuildSde()** (9 connections) — `src/sde_fetch.js`
 - **downloadFile()** (5 connections) — `src/sde_fetch.js`
 - **extractZipSafely()** (5 connections) — `src/sde_fetch.js`
-- **fetchManifest()** (5 connections) — `src/sde_fetch.js`
 - **idleTimeout()** (4 connections) — `src/sde_fetch.js`
 - **fetchChanges()** (3 connections) — `src/sde_fetch.js`
 - **safeEntryPath()** (3 connections) — `src/sde_fetch.js`
@@ -24,18 +22,18 @@
 
 ## Relationships
 
-- [Fetch SDE](Fetch_SDE.md) (5 shared connections)
-- [SDE Extract Test](SDE_Extract_Test.md) (3 shared connections)
-- [SDE Build](SDE_Build.md) (3 shared connections)
-- [SDE Update Test](SDE_Update_Test.md) (3 shared connections)
-- [Fleet Ops Test](Fleet_Ops_Test.md) (3 shared connections)
+- [Fetch SDE](Fetch_SDE.md) (6 shared connections)
+- [Asset Valuation Test](Asset_Valuation_Test.md) (4 shared connections)
+- [SDE Build](SDE_Build.md) (2 shared connections)
 - [SDE Store](SDE_Store.md) (2 shared connections)
+- [Performance Mode Spec](Performance_Mode_Spec.md) (2 shared connections)
 - [SDE Policy Test](SDE_Policy_Test.md) (2 shared connections)
 - [Electron Main Process](Electron_Main_Process.md) (1 shared connections)
-- [Alliance Packs Spec](Alliance_Packs_Spec.md) (1 shared connections)
-- [Presence](Presence.md) (1 shared connections)
-- [NPM Runtime Dependencies](NPM_Runtime_Dependencies.md) (1 shared connections)
+- [Account & Auth IPC](Account_&_Auth_IPC.md) (1 shared connections)
+- [NPM Dev Dependencies](NPM_Dev_Dependencies.md) (1 shared connections)
+- [SDE Cleanup](SDE_Cleanup.md) (1 shared connections)
 - [Auto Updater](Auto_Updater.md) (1 shared connections)
+- [SDE Update Test](SDE_Update_Test.md) (1 shared connections)
 
 ## Source Files
 
@@ -43,8 +41,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 44 (85%)
-- INFERRED: 8 (15%)
+- EXTRACTED: 36 (82%)
+- INFERRED: 8 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

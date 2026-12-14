@@ -19,7 +19,7 @@
 
 ## Relationships
 
-- [Theme IPC](Theme_IPC.md) (1 shared connections)
+- [Performance Mode Spec](Performance_Mode_Spec.md) (1 shared connections)
 
 ## Source Files
 

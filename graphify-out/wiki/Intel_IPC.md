@@ -24,12 +24,12 @@
 ## Relationships
 
 - [Chatlog Reader](Chatlog_Reader.md) (7 shared connections)
-- [Alert Rules](Alert_Rules.md) (5 shared connections)
+- [Alert Rules](Alert_Rules.md) (4 shared connections)
 - [Local Position](Local_Position.md) (4 shared connections)
-- [Assets IPC](Assets_IPC.md) (2 shared connections)
+- [Intel Service](Intel_Service.md) (2 shared connections)
+- [Forum IPC](Forum_IPC.md) (2 shared connections)
 - [Main Process ESI & Cache Layer](Main_Process_ESI_&_Cache_Layer.md) (2 shared connections)
 - [Electron Main Process](Electron_Main_Process.md) (1 shared connections)
-- [Intel Service](Intel_Service.md) (1 shared connections)
 
 ## Source Files
 

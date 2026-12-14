@@ -35,12 +35,13 @@
 
 - [Character DB Write Transactions](Character_DB_Write_Transactions.md) (12 shared connections)
 - [Character Database (getCharacterData)](Character_Database_getCharacterData.md) (7 shared connections)
-- [Fleet Ops Test](Fleet_Ops_Test.md) (4 shared connections)
 - [Character Database (ensureCharacterTables)](Character_Database_ensureCharacterTables.md) (4 shared connections)
 - [Asset Location Walk Test](Asset_Location_Walk_Test.md) (3 shared connections)
 - [Character Database (clearFallbackAssetLocations)](Character_Database_clearFallbackAssetLocations.md) (3 shared connections)
-- [Alliance Packs Spec](Alliance_Packs_Spec.md) (2 shared connections)
-- [Electron App](Electron_App.md) (1 shared connections)
+- [NPM Runtime Dependencies](NPM_Runtime_Dependencies.md) (2 shared connections)
+- [Performance Mode Spec](Performance_Mode_Spec.md) (2 shared connections)
+- [Asset Valuation Test](Asset_Valuation_Test.md) (2 shared connections)
+- [Alliance Packs Spec](Alliance_Packs_Spec.md) (1 shared connections)
 - [Seed Stress](Seed_Stress.md) (1 shared connections)
 - [Electron Main Process](Electron_Main_Process.md) (1 shared connections)
 

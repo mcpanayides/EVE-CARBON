@@ -1,6 +1,6 @@
 # NPM Dev Dependencies
 
-> 21 nodes · cohesion 0.11
+> 22 nodes · cohesion 0.10
 
 ## Key Concepts
 
@@ -9,7 +9,8 @@
 - **yazl** (4 connections) — `package.json`
 - **allowScripts** (3 connections) — `package.json`
 - **overrides** (3 connections) — `package.json`
-- **version** (3 connections) — `package.json`
+- **yauzl** (3 connections) — `package.json`
+- **yauzl@^3.4.0** (2 connections) — `package.json`
 - **electron@^45.7.0** (2 connections) — `package.json`
 - **electron-builder@^26.18.0** (2 connections) — `package.json`
 - **@electron/rebuild@^4.2.1** (2 connections) — `package.json`
@@ -28,17 +29,17 @@
 
 ## Relationships
 
-- [NPM Runtime Dependencies](NPM_Runtime_Dependencies.md) (4 shared connections)
-- [Auto Updater](Auto_Updater.md) (2 shared connections)
+- [NPM Runtime Dependencies](NPM_Runtime_Dependencies.md) (6 shared connections)
+- [Release Notes Test](Release_Notes_Test.md) (2 shared connections)
 - [Demo Data Spec](Demo_Data_Spec.md) (2 shared connections)
-- [Assets IPC](Assets_IPC.md) (2 shared connections)
-- [Fleet Ops Test](Fleet_Ops_Test.md) (2 shared connections)
 - [Forum IPC](Forum_IPC.md) (2 shared connections)
 - [Theme IPC](Theme_IPC.md) (1 shared connections)
+- [Character IPC](Character_IPC.md) (1 shared connections)
 - [Upkeep Test](Upkeep_Test.md) (1 shared connections)
 - [Electron Builder Config](Electron_Builder_Config.md) (1 shared connections)
 - [Package Manifest](Package_Manifest.md) (1 shared connections)
-- [SDE Extract Test](SDE_Extract_Test.md) (1 shared connections)
+- [SDE Fetch & Build](SDE_Fetch_&_Build.md) (1 shared connections)
+- [Asset Valuation Test](Asset_Valuation_Test.md) (1 shared connections)
 - [SDE Update Test](SDE_Update_Test.md) (1 shared connections)
 
 ## Source Files
@@ -47,7 +48,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 43 (100%)
+- EXTRACTED: 44 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,14 +1,19 @@
 # ESI Audit
 
-> 22 nodes · cohesion 0.09
+> 21 nodes · cohesion 0.09
 
 ## Key Concepts
 
 - **esi-audit.js** (15 connections) — `scripts/esi-audit.js`
-- **sso_scopes.test.js** (11 connections) — `test/sso_scopes.test.js`
+- **diagnostic-log.spec.js** (11 connections) — `e2e/diagnostic-log.spec.js`
 - **walk()** (3 connections) — `scripts/esi-audit.js`
+- **closeSettings()** (1 connections) — `e2e/diagnostic-log.spec.js`
+- **flip()** (1 connections) — `e2e/diagnostic-log.spec.js`
+- **logFile()** (1 connections) — `e2e/diagnostic-log.spec.js`
+- **openGeneralSettings()** (1 connections) — `e2e/diagnostic-log.spec.js`
 - **stripComments()** (1 connections) — `scripts/esi-audit.js`
-- **scopesIn()** (1 connections) — `test/sso_scopes.test.js`
+- **fs** (1 connections) — `e2e/diagnostic-log.spec.js`
+- **path** (1 connections) — `e2e/diagnostic-log.spec.js`
 - **ALLOWED** (1 connections) — `scripts/esi-audit.js`
 - **findings** (1 connections) — `scripts/esi-audit.js`
 - **fs** (1 connections) — `scripts/esi-audit.js`
@@ -20,22 +25,16 @@
 - **SKIP_DIRS** (1 connections) — `scripts/esi-audit.js`
 - **staleDocs** (1 connections) — `scripts/esi-audit.js`
 - **VERSIONED** (1 connections) — `scripts/esi-audit.js`
-- **asked** (1 connections) — `test/sso_scopes.test.js`
-- **assert** (1 connections) — `test/sso_scopes.test.js`
-- **checked** (1 connections) — `test/sso_scopes.test.js`
-- **fs** (1 connections) — `test/sso_scopes.test.js`
-- **path** (1 connections) — `test/sso_scopes.test.js`
-- **test** (1 connections) — `test/sso_scopes.test.js`
 
 ## Relationships
 
-- [Fleet Ops Test](Fleet_Ops_Test.md) (4 shared connections)
-- [Fleet Teams Test](Fleet_Teams_Test.md) (2 shared connections)
+- [Performance Mode Spec](Performance_Mode_Spec.md) (4 shared connections)
+- [Alliance Packs Spec](Alliance_Packs_Spec.md) (3 shared connections)
 
 ## Source Files
 
+- `e2e/diagnostic-log.spec.js`
 - `scripts/esi-audit.js`
-- `test/sso_scopes.test.js`
 
 ## Audit Trail
 

@@ -1,34 +1,41 @@
 # Electron Builder Config
 
-> 18 nodes · cohesion 0.11
+> 32 nodes · cohesion 0.06
 
 ## Key Concepts
 
-- **build** (12 connections) — `package.json`
-- **nsis** (7 connections) — `package.json`
+- **build** (16 connections) — `package.json`
+- **linux** (8 connections) — `package.json`
+- **mac** (5 connections) — `package.json`
 - **win** (3 connections) — `package.json`
+- **appImage** (2 connections) — `package.json`
+- **deb** (2 connections) — `package.json`
 - **directories** (2 connections) — `package.json`
+- **pacman** (2 connections) — `package.json`
+- **rpm** (2 connections) — `package.json`
+- **artifactName** (1 connections) — `package.json`
 - **appId** (1 connections) — `package.json`
 - **extraResources** (1 connections) — `package.json`
 - **files** (1 connections) — `package.json`
 - **icon** (1 connections) — `package.json`
 - **productName** (1 connections) — `package.json`
+- **artifactName** (1 connections) — `package.json`
 - **buildResources** (1 connections) — `package.json`
-- **allowToChangeInstallationDirectory** (1 connections) — `package.json`
-- **createDesktopShortcut** (1 connections) — `package.json`
-- **displayLanguageSelector** (1 connections) — `package.json`
-- **include** (1 connections) — `package.json`
-- **installerSidebar** (1 connections) — `package.json`
-- **oneClick** (1 connections) — `package.json`
+- **category** (1 connections) — `package.json`
+- **executableName** (1 connections) — `package.json`
 - **icon** (1 connections) — `package.json`
+- **maintainer** (1 connections) — `package.json`
+- **synopsis** (1 connections) — `package.json`
 - **target** (1 connections) — `package.json`
+- **vendor** (1 connections) — `package.json`
+- **artifactName** (1 connections) — `package.json`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Auto Updater](Auto_Updater.md) (1 shared connections)
+- [Release Notes Test](Release_Notes_Test.md) (1 shared connections)
 - [NPM Dev Dependencies](NPM_Dev_Dependencies.md) (1 shared connections)
-- [Package Manifest (mac)](Package_Manifest_mac.md) (1 shared connections)
-- [Package Manifest (linux)](Package_Manifest_linux.md) (1 shared connections)
+- [Package Manifest (nsis)](Package_Manifest_nsis.md) (1 shared connections)
 
 ## Source Files
 
@@ -36,7 +43,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 21 (100%)
+- EXTRACTED: 34 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

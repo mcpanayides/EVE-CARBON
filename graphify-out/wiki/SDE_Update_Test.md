@@ -1,15 +1,11 @@
 # SDE Update Test
 
-> 28 nodes · cohesion 0.08
+> 22 nodes · cohesion 0.10
 
 ## Key Concepts
 
 - **sde_update.test.js** (41 connections) — `test/sde_update.test.js`
-- **sde_cleanup.js** (10 connections) — `src/sde_cleanup.js`
-- **measure()** (4 connections) — `src/sde_cleanup.js`
 - **storeWith()** (4 connections) — `test/sde_update.test.js`
-- **findLeftovers()** (3 connections) — `src/sde_cleanup.js`
-- **removeLeftovers()** (2 connections) — `src/sde_cleanup.js`
 - **makeDb()** (2 connections) — `test/sde_update.test.js`
 - **tmp()** (2 connections) — `test/sde_update.test.js`
 - **fakeCcp()** (1 connections) — `test/sde_update.test.js`
@@ -18,8 +14,6 @@
 - **tempFolders()** (1 connections) — `test/sde_update.test.js`
 - **within()** (1 connections) — `test/sde_update.test.js`
 - **zipOf()** (1 connections) — `test/sde_update.test.js`
-- **fs** (1 connections) — `src/sde_cleanup.js`
-- **path** (1 connections) — `src/sde_cleanup.js`
 - **assert** (1 connections) — `test/sde_update.test.js`
 - **{ EventEmitter }** (1 connections) — `test/sde_update.test.js`
 - **fs** (1 connections) — `test/sde_update.test.js`
@@ -29,29 +23,33 @@
 - **{ Readable }** (1 connections) — `test/sde_update.test.js`
 - **sqlite3** (1 connections) — `test/sde_update.test.js`
 - **test** (1 connections) — `test/sde_update.test.js`
-- *... and 3 more nodes in this community*
+- **yazl** (1 connections) — `test/sde_update.test.js`
+- **ref_events** (1 connections)
+- **ref_stream** (1 connections)
 
 ## Relationships
 
-- [Fleet Ops Test](Fleet_Ops_Test.md) (6 shared connections)
-- [SDE Store](SDE_Store.md) (3 shared connections)
-- [Electron Main Process](Electron_Main_Process.md) (3 shared connections)
-- [SDE Fetch & Build](SDE_Fetch_&_Build.md) (3 shared connections)
+- [SDE Store](SDE_Store.md) (4 shared connections)
+- [SDE Cleanup](SDE_Cleanup.md) (3 shared connections)
 - [SDE Build](SDE_Build.md) (2 shared connections)
-- [Fleet Teams Test](Fleet_Teams_Test.md) (2 shared connections)
-- [Alliance Packs Spec](Alliance_Packs_Spec.md) (1 shared connections)
+- [Electron Main Process](Electron_Main_Process.md) (2 shared connections)
+- [Demo Mode Test](Demo_Mode_Test.md) (2 shared connections)
+- [Performance Mode Spec](Performance_Mode_Spec.md) (2 shared connections)
+- [Fetch SDE](Fetch_SDE.md) (1 shared connections)
+- [Asset Valuation Test](Asset_Valuation_Test.md) (1 shared connections)
 - [Auto Updater](Auto_Updater.md) (1 shared connections)
+- [NPM Runtime Dependencies](NPM_Runtime_Dependencies.md) (1 shared connections)
 - [NPM Dev Dependencies](NPM_Dev_Dependencies.md) (1 shared connections)
+- [SDE Fetch & Build](SDE_Fetch_&_Build.md) (1 shared connections)
 
 ## Source Files
 
-- `src/sde_cleanup.js`
 - `test/sde_update.test.js`
 
 ## Audit Trail
 
-- EXTRACTED: 53 (96%)
-- INFERRED: 2 (4%)
+- EXTRACTED: 44 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

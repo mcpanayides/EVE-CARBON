@@ -34,7 +34,7 @@
 ## Relationships
 
 - [Electron Main Process](Electron_Main_Process.md) (3 shared connections)
-- [Fleet Teams Test](Fleet_Teams_Test.md) (3 shared connections)
+- [Demo Mode Test](Demo_Mode_Test.md) (3 shared connections)
 
 ## Source Files
 

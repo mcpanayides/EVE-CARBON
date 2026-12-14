@@ -33,8 +33,8 @@
 
 ## Relationships
 
-- [Fleet Teams Test](Fleet_Teams_Test.md) (3 shared connections)
-- [Forum IPC](Forum_IPC.md) (1 shared connections)
+- [Demo Mode Test](Demo_Mode_Test.md) (3 shared connections)
+- [Character IPC](Character_IPC.md) (1 shared connections)
 
 ## Source Files
 

@@ -22,7 +22,7 @@
 ## Relationships
 
 - [Electron Main Process](Electron_Main_Process.md) (9 shared connections)
-- [Fleet Teams Test](Fleet_Teams_Test.md) (2 shared connections)
+- [Demo Mode Test](Demo_Mode_Test.md) (2 shared connections)
 - [Main Process ESI & Cache Layer](Main_Process_ESI_&_Cache_Layer.md) (1 shared connections)
 
 ## Source Files

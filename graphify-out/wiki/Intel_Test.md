@@ -33,14 +33,11 @@
 
 ## Relationships
 
+- [Intel Service](Intel_Service.md) (8 shared connections)
 - [Proximity](Proximity.md) (5 shared connections)
-- [Alert Rules](Alert_Rules.md) (4 shared connections)
-- [Intel Service](Intel_Service.md) (3 shared connections)
-- [Fleet Teams Test](Fleet_Teams_Test.md) (2 shared connections)
+- [Intel Zkill Stream Test](Intel_Zkill_Stream_Test.md) (2 shared connections)
+- [Demo Mode Test](Demo_Mode_Test.md) (2 shared connections)
 - [Chatlog Reader](Chatlog_Reader.md) (1 shared connections)
-- [Chatlog Reader (createChatlogReader)](Chatlog_Reader_createChatlogReader.md) (1 shared connections)
-- [Intel Zkill Stream Test](Intel_Zkill_Stream_Test.md) (1 shared connections)
-- [Forum IPC](Forum_IPC.md) (1 shared connections)
 
 ## Source Files
 

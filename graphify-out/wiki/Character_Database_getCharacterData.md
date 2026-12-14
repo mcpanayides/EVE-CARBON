@@ -19,7 +19,7 @@
 ## Relationships
 
 - [Character Database](Character_Database.md) (7 shared connections)
-- [Fleet Teams Test](Fleet_Teams_Test.md) (2 shared connections)
+- [Demo Mode Test](Demo_Mode_Test.md) (2 shared connections)
 - [Character DB Write Transactions](Character_DB_Write_Transactions.md) (1 shared connections)
 - [Character Database (ensureCharacterTables)](Character_Database_ensureCharacterTables.md) (1 shared connections)
 

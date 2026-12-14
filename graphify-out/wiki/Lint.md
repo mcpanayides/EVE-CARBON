@@ -31,10 +31,10 @@
 
 ## Relationships
 
-- [Fleet Ops Test](Fleet_Ops_Test.md) (2 shared connections)
-- [Chart Umd (sn)](Chart_Umd_sn.md) (1 shared connections)
+- [Performance Mode Spec](Performance_Mode_Spec.md) (2 shared connections)
+- [Chart Umd (bn)](Chart_Umd_bn.md) (1 shared connections)
 - [Auto Updater](Auto_Updater.md) (1 shared connections)
-- [Alliance Pack Test](Alliance_Pack_Test.md) (1 shared connections)
+- [Modern Layout Shipped Test](Modern_Layout_Shipped_Test.md) (1 shared connections)
 
 ## Source Files
 

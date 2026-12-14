@@ -1,12 +1,15 @@
 # Intel Service
 
-> 12 nodes · cohesion 0.33
+> 27 nodes · cohesion 0.13
 
 ## Key Concepts
 
+- **intel_service.js** (26 connections) — `src/intel/intel_service.js`
+- **intel_resume.test.js** (23 connections) — `test/intel_resume.test.js`
 - **createIntelService()** (19 connections) — `src/intel/intel_service.js`
 - **handleReport()** (8 connections) — `src/intel/intel_service.js`
 - **init()** (8 connections) — `src/intel/intel_service.js`
+- **buildAdjacency()** (6 connections) — `src/intel/proximity.js`
 - **resumeSweep()** (5 connections) — `src/intel/intel_service.js`
 - **shouldAlert()** (5 connections) — `src/intel/proximity.js`
 - **parserFor()** (4 connections) — `src/intel/intel_service.js`
@@ -14,18 +17,32 @@
 - **withDisplay()** (3 connections) — `src/intel/intel_service.js`
 - **withPrediction()** (3 connections) — `src/intel/intel_service.js`
 - **worstStandingFor()** (3 connections) — `src/intel/intel_service.js`
+- **readerOver()** (3 connections) — `test/intel_resume.test.js`
+- **serviceOver()** (3 connections) — `test/intel_resume.test.js`
+- **writeLog()** (3 connections) — `test/intel_resume.test.js`
+- **svcWith()** (3 connections) — `test/intel_zkill_stream.test.js`
 - **shouldEmit()** (2 connections) — `src/intel/intel_service.js`
 - **syncLiveKills()** (1 connections) — `src/intel/intel_service.js`
+- **stamp()** (1 connections) — `test/intel_resume.test.js`
+- **DEFAULTS** (1 connections) — `src/intel/intel_service.js`
+- **assert** (1 connections) — `test/intel_resume.test.js`
+- **fs** (1 connections) — `test/intel_resume.test.js`
+- **os** (1 connections) — `test/intel_resume.test.js`
+- **path** (1 connections) — `test/intel_resume.test.js`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Alert Rules](Alert_Rules.md) (5 shared connections)
-- [Chatlog Reader (createChatlogReader)](Chatlog_Reader_createChatlogReader.md) (3 shared connections)
-- [Intel Test](Intel_Test.md) (3 shared connections)
-- [Patterns](Patterns.md) (2 shared connections)
-- [Proximity](Proximity.md) (2 shared connections)
-- [Intel Zkill Stream Test](Intel_Zkill_Stream_Test.md) (2 shared connections)
-- [Intel IPC](Intel_IPC.md) (1 shared connections)
+- [Intel Test](Intel_Test.md) (8 shared connections)
+- [Proximity](Proximity.md) (7 shared connections)
+- [Patterns](Patterns.md) (6 shared connections)
+- [Alert Rules](Alert_Rules.md) (6 shared connections)
+- [Intel Zkill Stream Test](Intel_Zkill_Stream_Test.md) (6 shared connections)
+- [Chatlog Reader (createChatlogReader)](Chatlog_Reader_createChatlogReader.md) (4 shared connections)
+- [Intel IPC](Intel_IPC.md) (2 shared connections)
+- [Chatlog Reader](Chatlog_Reader.md) (2 shared connections)
+- [Demo Mode Test](Demo_Mode_Test.md) (2 shared connections)
+- [Performance Mode Spec](Performance_Mode_Spec.md) (2 shared connections)
 - [Main Process ESI & Cache Layer](Main_Process_ESI_&_Cache_Layer.md) (1 shared connections)
 - [Chart Umd](Chart_Umd.md) (1 shared connections)
 
@@ -33,11 +50,13 @@
 
 - `src/intel/intel_service.js`
 - `src/intel/proximity.js`
+- `test/intel_resume.test.js`
+- `test/intel_zkill_stream.test.js`
 
 ## Audit Trail
 
-- EXTRACTED: 36 (86%)
-- INFERRED: 6 (14%)
+- EXTRACTED: 87 (93%)
+- INFERRED: 7 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

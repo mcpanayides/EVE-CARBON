@@ -14,7 +14,7 @@
 
 ## Relationships
 
-- [Fleet Teams Test](Fleet_Teams_Test.md) (1 shared connections)
+- [Demo Mode Test](Demo_Mode_Test.md) (1 shared connections)
 
 ## Source Files
 

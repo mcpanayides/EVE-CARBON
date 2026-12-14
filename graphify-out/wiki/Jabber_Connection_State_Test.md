@@ -21,7 +21,7 @@
 ## Relationships
 
 - [Jabber XMPP IPC](Jabber_XMPP_IPC.md) (2 shared connections)
-- [Fleet Teams Test](Fleet_Teams_Test.md) (2 shared connections)
+- [Demo Mode Test](Demo_Mode_Test.md) (2 shared connections)
 - [Jabber XMPP IPC (bareJid)](Jabber_XMPP_IPC_bareJid.md) (1 shared connections)
 
 ## Source Files

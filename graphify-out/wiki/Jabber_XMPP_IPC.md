@@ -34,7 +34,7 @@
 - [Jabber Connection State Test](Jabber_Connection_State_Test.md) (2 shared connections)
 - [NPM Runtime Dependencies](NPM_Runtime_Dependencies.md) (1 shared connections)
 - [Electron Main Process](Electron_Main_Process.md) (1 shared connections)
-- [Assets IPC](Assets_IPC.md) (1 shared connections)
+- [Forum IPC](Forum_IPC.md) (1 shared connections)
 - [Message Styling](Message_Styling.md) (1 shared connections)
 - [Jabber Room Order Test](Jabber_Room_Order_Test.md) (1 shared connections)
 - [Message Styling Test](Message_Styling_Test.md) (1 shared connections)

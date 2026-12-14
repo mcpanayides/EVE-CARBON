@@ -33,7 +33,7 @@
 
 ## Relationships
 
-- [Fleet Teams Test](Fleet_Teams_Test.md) (2 shared connections)
+- [Demo Mode Test](Demo_Mode_Test.md) (2 shared connections)
 - [Chart Umd (bo)](Chart_Umd_bo.md) (1 shared connections)
 - [Chart Umd](Chart_Umd.md) (1 shared connections)
 

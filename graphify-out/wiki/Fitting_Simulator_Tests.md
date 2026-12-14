@@ -33,8 +33,8 @@
 
 ## Relationships
 
-- [Fleet Teams Test](Fleet_Teams_Test.md) (2 shared connections)
-- [Fleet Ops Test](Fleet_Ops_Test.md) (2 shared connections)
+- [Demo Mode Test](Demo_Mode_Test.md) (2 shared connections)
+- [Performance Mode Spec](Performance_Mode_Spec.md) (2 shared connections)
 - [Palette Accent Split Test](Palette_Accent_Split_Test.md) (1 shared connections)
 
 ## Source Files

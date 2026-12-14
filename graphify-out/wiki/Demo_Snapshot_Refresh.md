@@ -18,8 +18,9 @@
 
 ## Relationships
 
-- [Fleet Ops Test](Fleet_Ops_Test.md) (3 shared connections)
-- [Forum IPC](Forum_IPC.md) (1 shared connections)
+- [Performance Mode Spec](Performance_Mode_Spec.md) (2 shared connections)
+- [NPM Runtime Dependencies](NPM_Runtime_Dependencies.md) (1 shared connections)
+- [Character IPC](Character_IPC.md) (1 shared connections)
 
 ## Source Files
 

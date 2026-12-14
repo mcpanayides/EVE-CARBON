@@ -338,9 +338,13 @@ jobs:
         run: |
           set -euo pipefail
           v=$(node -p "require('./package.json').version")
-          ls -la dist/*.AppImage dist/*.deb dist/*.rpm dist/*.pacman
-          for f in "dist/EVE-Carbon-$v-x64.AppImage" dist/*.deb dist/*.rpm dist/*.pacman; do
-            [ -f "$f" ] || { echo "::error::$f was not built"; exit 1; }
+          # Each format spells the architecture its own way, as its distros expect:
+          # x86_64 (AppImage, rpm), amd64 (deb), x64 (pacman). So match by version.
+          shopt -s nullglob
+          for ext in AppImage deb rpm pacman; do
+            found=(dist/EVE-Carbon-"$v"-*."$ext")
+            [ "${#found[@]}" = 1 ] || { echo "::error::expected one .$ext for $v, found ${#found[@]}"; exit 1; }
+            ls -la "${found[0]}"
           done
           dpkg-deb --info dist/*.deb | grep -E "Package|Version|Architecture|Depends"
           rpm -qip dist/*.rpm | grep -E "Name|Version|Architecture"

@@ -160,19 +160,53 @@ async function joinBeehiveRoom() {
 // subject is push-only — if the join failed or we got dropped without an 'offline'
 // event, no update ever arrives and the widget silently goes stale. On any ping
 // failure, re-join; the server then re-sends the subject and the status refreshes.
+//
+// The user's own rooms get the same check. A MUC service that restarts, or kicks
+// an idle occupant, drops us from the room while the connection itself stays up:
+// no 'offline', no reconnect, so the re-join on 'online' never runs and the room
+// list goes quiet for good. Re-joined with no history: what came in while we
+// were out is the server's to replay, and a second burst would only duplicate.
+async function _selfPing(occupantJid) {
+  const { xml } = await getXmppClient();
+  await jabberClient.iqCaller.request(
+    xml('iq', { type: 'get', to: occupantJid }, xml('ping', { xmlns: 'urn:xmpp:ping' })),
+    15 * 1000);
+}
+
+// One pass at a time: each ping may wait its full 15 s, so a few unanswered
+// rooms can make a pass outlast the minute, and the next tick must not start a
+// second pass over the same rooms.
+let recheckRunning = false;
+
 function startBeehiveRecheck() {
   stopBeehiveRecheck();
   beehiveRecheckTimer = setInterval(async () => {
-    if (!jabberClient || !jabberConnectionActive || !beehiveNick) return;
+    if (recheckRunning || !jabberClient || !jabberConnectionActive) return;
+    recheckRunning = true;
+    const client = jabberClient;
+    // Stop if we reconnected (the new 'online' re-joins everything) or dropped.
+    const stale = () => jabberClient !== client || !jabberConnectionActive;
     try {
-      const { xml } = await getXmppClient();
-      await jabberClient.iqCaller.request(
-        xml('iq', { type: 'get', to: `${BEEHIVE_ROOM}/${beehiveNick}` },
-          xml('ping', { xmlns: 'urn:xmpp:ping' })),
-        15 * 1000);
-    } catch (_) {
-      try { await joinBeehiveRoom(); }
-      catch (e) { console.warn('[jabber] Beehive re-join failed:', e.message || e); }
+      if (beehiveNick) {
+        try { await _selfPing(`${BEEHIVE_ROOM}/${beehiveNick}`); }
+        catch (_) {
+          if (stale()) return;
+          try { await joinBeehiveRoom(); }
+          catch (e) { console.warn('[jabber] Beehive re-join failed:', e.message || e); }
+        }
+      }
+      for (const [jid, info] of [...joinedRooms]) {
+        if (stale()) return;
+        try { await _selfPing(`${jid}/${info.nick}`); }
+        catch (_) {
+          // Left while we waited on the ping: a leave must stay a leave.
+          if (stale() || joinedRooms.get(jid) !== info) continue;
+          try { await sendRoomJoin(jid, info.nick, 0); }
+          catch (e) { console.warn('[jabber] room re-join failed:', jid, e.message || e); }
+        }
+      }
+    } finally {
+      recheckRunning = false;
     }
   }, BEEHIVE_RECHECK_MS);
 }
@@ -199,6 +233,19 @@ function readRooms(loadConfig) {
     const rooms = loadConfig()?.app?.jabber?.rooms;
     return Array.isArray(rooms) ? rooms : [];
   } catch (_) { return []; }
+}
+
+/** Saved rooms in the order of `jids`; anything it doesn't name follows, as it was. */
+function reorderRooms(rooms, jids) {
+  const order = new Map();
+  for (const j of Array.isArray(jids) ? jids : []) {
+    const k = bareJid(j);
+    if (k && !order.has(k)) order.set(k, order.size);
+  }
+  return rooms
+    .map((r, i) => ({ r, i, at: order.has(bareJid(r.jid)) ? order.get(bareJid(r.jid)) : Infinity }))
+    .sort((a, b) => (a.at - b.at) || (a.i - b.i))
+    .map(x => x.r);
 }
 
 function writeRooms(loadConfig, saveConfig, rooms) {
@@ -483,7 +530,6 @@ function registerJabberHandlers({ jabberDataDb, createPingAlertWindow, loadConfi
           } catch (e) {
             console.warn('[jabber] Beehive MUC join failed:', e.message || e);
           }
-          startBeehiveRecheck();
         } else {
           beehiveNick = null;
         }
@@ -509,6 +555,8 @@ function registerJabberHandlers({ jabberDataDb, createPingAlertWindow, loadConfi
           }
         }
         broadcastToRenderers('jabber-rooms', { joined: [...joinedRooms.keys()] });
+        // Once a minute from here: still in Beehive and in every room? (see above)
+        startBeehiveRecheck();
       });
 
       jabberClient.on('stanza', async (stanza) => {
@@ -715,6 +763,14 @@ function registerJabberHandlers({ jabberDataDb, createPingAlertWindow, loadConfi
       }
     }
     return { ok: true, joined: joinedRooms.has(roomJid) };
+  });
+
+  // The user dragged the rail into a new order. Saved rooms only: a JID that
+  // isn't one is ignored, and a saved room the list left out keeps its place
+  // at the end, so a stale list can never lose a room.
+  ipcMain.handle('jabber-reorder-rooms', async (_, jids) => {
+    writeRooms(loadConfig, saveConfig, reorderRooms(readRooms(loadConfig), jids));
+    return { ok: true };
   });
 
   ipcMain.handle('jabber-remove-room', async (_, jid) => {
@@ -963,4 +1019,4 @@ function registerJabberHandlers({ jabberDataDb, createPingAlertWindow, loadConfi
 
 module.exports = { registerJabberHandlers, conferenceHostFor, parseDiscoItems, parseMamResult, delayStamp,
                    parseOccupantPresence, occupantSort, mamNamespaceFrom, broadcastToRenderers, parseBeehiveStatus,
-                   watchConnection };
+                   watchConnection, reorderRooms };

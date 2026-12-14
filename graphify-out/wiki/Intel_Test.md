@@ -30,12 +30,10 @@
 
 ## Relationships
 
+- [Intel Service](Intel_Service.md) (6 shared connections)
 - [Proximity](Proximity.md) (6 shared connections)
-- [Intel Service](Intel_Service.md) (2 shared connections)
-- [Alert Rules](Alert_Rules.md) (2 shared connections)
-- [System Index](System_Index.md) (2 shared connections)
 - [Intel Zkill Stream Test](Intel_Zkill_Stream_Test.md) (2 shared connections)
-- [Fleet AAR Test](Fleet_AAR_Test.md) (2 shared connections)
+- [Palette Slots Test](Palette_Slots_Test.md) (2 shared connections)
 - [Intel Multibox Test](Intel_Multibox_Test.md) (1 shared connections)
 
 ## Source Files

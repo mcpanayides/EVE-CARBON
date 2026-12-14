@@ -23,8 +23,8 @@
 
 ## Relationships
 
-- [SDE Progress Spec](SDE_Progress_Spec.md) (3 shared connections)
-- [Modern Layout Shipped Test](Modern_Layout_Shipped_Test.md) (2 shared connections)
+- [Electron App](Electron_App.md) (3 shared connections)
+- [Demo Data Spec](Demo_Data_Spec.md) (2 shared connections)
 
 ## Source Files
 

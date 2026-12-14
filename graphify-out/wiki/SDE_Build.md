@@ -25,9 +25,10 @@
 
 ## Relationships
 
-- [SDE Fetch & Build](SDE_Fetch_&_Build.md) (3 shared connections)
+- [SDE Fetch & Build](SDE_Fetch_&_Build.md) (2 shared connections)
 - [SDE Update Test](SDE_Update_Test.md) (2 shared connections)
-- [Modern Layout Shipped Test](Modern_Layout_Shipped_Test.md) (2 shared connections)
+- [Demo Data Spec](Demo_Data_Spec.md) (2 shared connections)
+- [Fetch SDE](Fetch_SDE.md) (1 shared connections)
 - [Fleet Ops Test](Fleet_Ops_Test.md) (1 shared connections)
 
 ## Source Files

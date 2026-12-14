@@ -313,3 +313,50 @@ test('the composer only offers formatting the standard defines', async ({ window
   });
   expect(wrapped).toBe('cancel ~the op~');
 });
+
+// Rooms are listed in the order the user dragged them into, and it holds across
+// a reload. Saving Jabber settings must not touch the room list (it used to wipe
+// it: app-save-config replaced the whole jabber section).
+test('rooms can be dragged into order, and the order and the rooms survive a reload and a settings save', async ({ window }) => {
+  await window.locator('.nav-btn[data-page="jabber"]').click();
+  await expect(window.locator('#page-jabber')).toBeVisible({ timeout: 15_000 });
+  for (const n of ['beehive', 'fightclub', 'elysium']) {
+    await window.evaluate((name) => window.eveAPI.jabberAddRoom({ jid: `${name}@conference.example.com`, name }), n);
+  }
+  await window.evaluate(() => jabberRefreshRooms());
+  const rows  = window.locator('#jabberRoomList .jabber-room-btn');
+  const order = () => rows.locator('.jabber-room-name').allTextContents();
+  await expect(rows).toHaveCount(3);
+  expect(await order()).toEqual(['beehive', 'fightclub', 'elysium']);
+
+  // Drag elysium onto the top half of beehive: it lands above it.
+  const beehive = rows.filter({ hasText: 'beehive' });
+  const box = await beehive.boundingBox();
+  await rows.filter({ hasText: 'elysium' }).dragTo(beehive, { targetPosition: { x: box.width / 2, y: 2 } });
+  await expect.poll(order).toEqual(['elysium', 'beehive', 'fightclub']);
+
+  // Keyboard: Alt+Down moves the focused room one place.
+  await rows.filter({ hasText: 'beehive' }).focus();
+  await window.keyboard.press('Alt+ArrowDown');
+  await expect.poll(order).toEqual(['elysium', 'fightclub', 'beehive']);
+
+  // A Settings save sends the login fields only; the rooms stay.
+  await window.evaluate(() => window.eveAPI.saveAppConfig({ jabber: { service: '', jid: 'me@example.com', password: '' } }));
+  await window.reload();
+  await window.locator('.nav-btn[data-page="jabber"]').click();
+  await expect.poll(order).toEqual(['elysium', 'fightclub', 'beehive']);
+});
+
+// The Jabber password is encrypted in config.json (src/config_secrets.js) and
+// still reaches the app as the password that was typed.
+test('the Jabber password is stored encrypted, and reads back as typed', async ({ window, profile }) => {
+  const fs = require('fs');
+  const path = require('path');
+  await window.evaluate(() => window.eveAPI.saveAppConfig({ jabber: { jid: 'me@example.com', password: 'hunter2-not-real' } }));
+  const disk = fs.readFileSync(path.join(profile.userDataDir, 'config.json'), 'utf8');
+  expect(disk).not.toContain('hunter2-not-real');
+  expect(JSON.parse(disk).app.jabber.passwordEnc).toBeTruthy();
+  const back = await window.evaluate(() => window.eveAPI.getAppConfig());
+  expect(back.app.jabber.password).toBe('hunter2-not-real');
+  expect(back.app.jabber.passwordEnc).toBeUndefined();
+});

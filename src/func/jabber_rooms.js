@@ -71,15 +71,94 @@ async function jabberRefreshRooms() {
       btn.appendChild(badge);
     }
 
+    btn.draggable = true;
     btn.addEventListener('click', () => jabberOpenRoom(room.jid));
     host.appendChild(btn);
   }
+  _jrBindReorder(host);
 
   const hint = document.getElementById('jabberRoomHint');
   if (hint) {
     hint.textContent = _jrRooms.length ? '' : 'No rooms yet — add one to start chatting.';
   }
   _jrPaintActive();
+}
+
+// ─── Reordering the rail ──────────────────────────────────────────────────────
+// Drag a room above or below another (a line shows where it lands), or move the
+// focused one with Alt+↑/↓. Broadcasts stays first: it isn't in this list. The
+// order is the saved room list's own order (jabber-reorder-rooms), so it holds
+// across restarts. Listeners go on the list once; the rows are rebuilt often.
+let _jrDragJid = null;
+
+function _jrClearDropMarks(host) {
+  host.querySelectorAll('.drop-before, .drop-after, .is-dragging')
+    .forEach(b => b.classList.remove('drop-before', 'drop-after', 'is-dragging'));
+}
+
+async function _jrSaveOrder(host) {
+  const jids = [...host.querySelectorAll('.jabber-room-btn')].map(b => b.dataset.room);
+  try { await window.eveAPI.jabberReorderRooms(jids); }
+  catch (e) { _jrNotify('Could not save the room order: ' + (e?.message || e), 'error'); }
+  await jabberRefreshRooms();
+}
+
+function _jrBindReorder(host) {
+  if (host.dataset.reorderBound) return;
+  host.dataset.reorderBound = '1';
+  const rowOf = (el) => el && el.closest && el.closest('.jabber-room-btn');
+
+  host.addEventListener('dragstart', (e) => {
+    const b = rowOf(e.target);
+    if (!b) return;
+    _jrDragJid = b.dataset.room;
+    b.classList.add('is-dragging');
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', _jrDragJid);
+  });
+  host.addEventListener('dragover', (e) => {
+    if (!_jrDragJid) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    host.querySelectorAll('.drop-before, .drop-after').forEach(b => b.classList.remove('drop-before', 'drop-after'));
+    const b = rowOf(e.target);
+    if (!b || b.dataset.room === _jrDragJid) return;
+    const r = b.getBoundingClientRect();
+    b.classList.add(e.clientY > r.top + r.height / 2 ? 'drop-after' : 'drop-before');
+  });
+  host.addEventListener('dragleave', (e) => {
+    if (!host.contains(e.relatedTarget)) host.querySelectorAll('.drop-before, .drop-after').forEach(b => b.classList.remove('drop-before', 'drop-after'));
+  });
+  host.addEventListener('drop', (e) => {
+    if (!_jrDragJid) return;
+    e.preventDefault();
+    const moving = [...host.querySelectorAll('.jabber-room-btn')].find(b => b.dataset.room === _jrDragJid);
+    const target = rowOf(e.target);
+    const after  = target && target.classList.contains('drop-after');
+    _jrClearDropMarks(host);
+    _jrDragJid = null;
+    if (!moving || target === moving) return;
+    if (!target) host.appendChild(moving);          // below the last room
+    else if (after) target.after(moving);
+    else target.before(moving);
+    _jrSaveOrder(host);
+  });
+  host.addEventListener('dragend', () => { _jrClearDropMarks(host); _jrDragJid = null; });
+
+  host.addEventListener('keydown', (e) => {
+    if (!e.altKey || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+    const b = rowOf(e.target);
+    if (!b) return;
+    const other = e.key === 'ArrowUp' ? b.previousElementSibling : b.nextElementSibling;
+    if (!other || !other.classList.contains('jabber-room-btn')) return;
+    e.preventDefault();
+    if (e.key === 'ArrowUp') other.before(b); else other.after(b);
+    const jid = b.dataset.room;
+    _jrSaveOrder(host).then(() => {
+      const again = [...host.querySelectorAll('.jabber-room-btn')].find(x => x.dataset.room === jid);
+      if (again) again.focus();
+    });
+  });
 }
 
 function _jrPaintActive() {

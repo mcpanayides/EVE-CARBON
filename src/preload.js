@@ -315,6 +315,7 @@ contextBridge.exposeInMainWorld('eveAPI', {
   jabberListRooms:    ()               => ipcRenderer.invoke('jabber-list-rooms'),
   jabberAddRoom:      (room)           => ipcRenderer.invoke('jabber-add-room', room),
   jabberRemoveRoom:   (jid)            => ipcRenderer.invoke('jabber-remove-room', jid),
+  jabberReorderRooms: (jids)           => ipcRenderer.invoke('jabber-reorder-rooms', jids),
   jabberRoomMessages: (jid, limit)     => ipcRenderer.invoke('jabber-room-messages', jid, limit),
   jabberMarkRoomRead: (jid)            => ipcRenderer.invoke('jabber-mark-room-read', jid),
   jabberSendRoom:     (jid, body)      => ipcRenderer.invoke('jabber-send-room', jid, body),

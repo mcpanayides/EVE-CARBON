@@ -197,3 +197,47 @@ test('the fresh-characters path reaches the self-heal', async ({ window }) => {
   });
   expect(healed, 'the all-fresh path skipped the self-heal').toBe(1);
 });
+
+// The incursion banner can be folded to its heading strip. The live check needs
+// sov and incursion data from ESI, so main's handler is replaced with one
+// incursion in our space and the banner is drawn directly.
+test('the incursion banner folds to its heading strip, and the choice sticks', async ({ window, electronApp }) => {
+  await electronApp.evaluate(({ ipcMain }) => {
+    ipcMain.removeHandler('get-sov-incursion-alert');
+    ipcMain.handle('get-sov-incursion-alert', () => ({ systems: [
+      { systemId: 30004759, systemName: '1DQ1-A', regionName: 'Delve', security: -0.4, state: 'Established', isHQ: true },
+      { systemId: 30004746, systemName: '4O-239', regionName: 'Delve', security: -0.2, state: 'Established', isHQ: false },
+    ] }));
+  });
+  await window.evaluate(() => localStorage.removeItem('incursionBannerCollapsed'));
+  const draw = () => window.evaluate(() => renderAllianceIncursionAlert(99000001));
+  await draw();
+
+  const banner = window.locator('#allianceIncursionAlert .inc-alert-widget');
+  const table  = banner.locator('.inc-alert-table');
+  const btn    = banner.locator('#incCollapseBtn');
+  await expect(table).toBeVisible();
+  await expect(btn).toHaveAttribute('aria-expanded', 'true');
+
+  // The button sits at the far right of the header, after the earnings.
+  const order = await window.evaluate(() =>
+    [...document.querySelector('#allianceIncursionAlert .inc-alert-header').children].map(c => c.id || c.className));
+  expect(order.at(-1)).toBe('incCollapseBtn');
+  expect(order.at(-2)).toBe('incProjectedEarnings');
+
+  await btn.click();
+  await expect(table).toBeHidden();
+  await expect(banner.locator('.inc-alert-title')).toBeVisible();
+  await expect(banner.locator('#incProjectedEarnings')).toBeVisible();
+  await expect(btn).toHaveAttribute('aria-expanded', 'false');
+
+  // Drawn again (every dashboard load does this), it stays folded.
+  await draw();
+  await expect(window.locator('#allianceIncursionAlert .inc-alert-widget')).toHaveClass(/is-collapsed/);
+  await expect(window.locator('#allianceIncursionAlert .inc-alert-table')).toBeHidden();
+
+  await window.locator('#incCollapseBtn').click();
+  await expect(window.locator('#allianceIncursionAlert .inc-alert-table')).toBeVisible();
+  await draw();
+  await expect(window.locator('#allianceIncursionAlert .inc-alert-table')).toBeVisible();
+});

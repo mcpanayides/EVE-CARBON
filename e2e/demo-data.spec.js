@@ -120,6 +120,25 @@ test('Jabber has a feed of broadcasts and joined rooms', async () => {
   await expect(win.locator('#page-jabber')).toContainText('Vaelin Ops');
 });
 
+test('the View button is the first column of the ping table', async () => {
+  await openPage('jabber');
+  await expect.poll(() => win.locator('#jabberTable tbody tr').count(), { timeout: 15_000 }).toBeGreaterThanOrEqual(25);
+  const layout = await win.evaluate(() => {
+    const ths = [...document.querySelectorAll('#jabberTable thead th')].map(th => th.textContent.trim());
+    const rows = [...document.querySelectorAll('#jabberTable tbody tr')];
+    return {
+      ths,
+      viewFirst: rows.every(r => r.cells[0]?.querySelector('.ping-view-btn')),
+      viewElsewhere: rows.some(r => [...r.cells].slice(1).some(c => c.querySelector('.ping-view-btn'))),
+    };
+  });
+  expect(layout.ths[0]).toBe('');
+  expect(layout.ths[1]).toBe('EVE Time');
+  expect(layout.ths.at(-1)).toBe('Message');
+  expect(layout.viewFirst).toBe(true);
+  expect(layout.viewElsewhere).toBe(false);
+});
+
 test('PI lists six working colonies, with our own planet art in the detail view', async () => {
   await openPage('pi');
   await expect.poll(() => win.locator('.pi-card').count(), { timeout: 30_000 }).toBe(6);

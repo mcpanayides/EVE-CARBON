@@ -5,8 +5,8 @@
 ## Key Concepts
 
 - **ping_classify.test.js** (8 connections) — `test/ping_classify.test.js`
-- **classifyPing()** (7 connections) — `src/intel/ping_classify.js`
 - **ping_classify.js** (7 connections) — `src/intel/ping_classify.js`
+- **classifyPing()** (6 connections) — `src/intel/ping_classify.js`
 - **jidNode()** (3 connections) — `src/intel/ping_classify.js`
 - **hasDirectorToken()** (2 connections) — `src/intel/ping_classify.js`
 - **at()** (2 connections) — `test/ping_classify.test.js`
@@ -17,8 +17,9 @@
 
 ## Relationships
 
-- [Jabber XMPP IPC](Jabber_XMPP_IPC.md) (3 shared connections)
-- [Fleet AAR Test](Fleet_AAR_Test.md) (2 shared connections)
+- [Palette Slots Test](Palette_Slots_Test.md) (2 shared connections)
+- [Jabber XMPP IPC (bareJid)](Jabber_XMPP_IPC_bareJid.md) (1 shared connections)
+- [Jabber XMPP IPC](Jabber_XMPP_IPC.md) (1 shared connections)
 
 ## Source Files
 
@@ -27,7 +28,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 17 (89%)
+- EXTRACTED: 16 (89%)
 - INFERRED: 2 (11%)
 - AMBIGUOUS: 0 (0%)
 

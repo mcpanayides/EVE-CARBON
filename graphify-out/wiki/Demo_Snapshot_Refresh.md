@@ -18,7 +18,7 @@
 
 ## Relationships
 
-- [Modern Layout Shipped Test](Modern_Layout_Shipped_Test.md) (2 shared connections)
+- [Demo Data Spec](Demo_Data_Spec.md) (2 shared connections)
 - [Fleet Ops Test](Fleet_Ops_Test.md) (1 shared connections)
 - [Character IPC](Character_IPC.md) (1 shared connections)
 

@@ -1,4 +1,5 @@
 ﻿const { ipcMain } = require('electron');
+const { mergeAppConfig } = require('../config_merge');
 
 /**
  * registerConfigHandlers
@@ -35,8 +36,8 @@ function registerConfigHandlers({
 
   ipcHandle('app-save-config', (_, appConfig) => {
     const cfg = loadConfig();
-    cfg.app = cfg.app || {};
-    cfg.app = { ...cfg.app, ...appConfig };
+    // Section by section: a save changes only the keys it sends (src/config_merge.js).
+    cfg.app = mergeAppConfig(cfg.app, appConfig);
     saveConfig(cfg);
     return true;
   });

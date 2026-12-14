@@ -33,18 +33,18 @@
 
 ## Relationships
 
-- [Modern Layout Shipped Test](Modern_Layout_Shipped_Test.md) (8 shared connections)
-- [Fleet AAR Test](Fleet_AAR_Test.md) (8 shared connections)
-- [SDE Progress Spec](SDE_Progress_Spec.md) (6 shared connections)
+- [Demo Data Spec](Demo_Data_Spec.md) (9 shared connections)
+- [Palette Slots Test](Palette_Slots_Test.md) (8 shared connections)
+- [Electron App](Electron_App.md) (6 shared connections)
 - [Fleet Ops Test](Fleet_Ops_Test.md) (5 shared connections)
+- [Chatlog Reader](Chatlog_Reader.md) (3 shared connections)
 - [Character Database](Character_Database.md) (2 shared connections)
 - [Seed Stress](Seed_Stress.md) (2 shared connections)
-- [File Logging](File_Logging.md) (2 shared connections)
-- [Intel IPC](Intel_IPC.md) (2 shared connections)
 - [SDE Fetch & Build](SDE_Fetch_&_Build.md) (2 shared connections)
 - [Region Layout Test](Region_Layout_Test.md) (1 shared connections)
 - [Demo Mode](Demo_Mode.md) (1 shared connections)
 - [Jabber Message Store](Jabber_Message_Store.md) (1 shared connections)
+- [File Logging](File_Logging.md) (1 shared connections)
 
 ## Source Files
 

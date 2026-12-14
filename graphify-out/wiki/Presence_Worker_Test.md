@@ -29,10 +29,10 @@
 
 ## Relationships
 
-- [Fleet AAR Test](Fleet_AAR_Test.md) (4 shared connections)
-- [Modern Layout Shipped Test](Modern_Layout_Shipped_Test.md) (2 shared connections)
+- [Palette Slots Test](Palette_Slots_Test.md) (4 shared connections)
+- [Demo Data Spec](Demo_Data_Spec.md) (2 shared connections)
 - [Electron Main Process](Electron_Main_Process.md) (2 shared connections)
-- [Resfile Backgrounds](Resfile_Backgrounds.md) (1 shared connections)
+- [HTTP Request Broker](HTTP_Request_Broker.md) (1 shared connections)
 
 ## Source Files
 

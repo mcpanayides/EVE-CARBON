@@ -26,7 +26,7 @@
 - [Demo Data](Demo_Data.md) (2 shared connections)
 - [Demo Cast & Names](Demo_Cast_&_Names.md) (2 shared connections)
 - [Demo Calendar Feeds](Demo_Calendar_Feeds.md) (2 shared connections)
-- [Jabber XMPP IPC](Jabber_XMPP_IPC.md) (2 shared connections)
+- [Jabber XMPP IPC (bareJid)](Jabber_XMPP_IPC_bareJid.md) (2 shared connections)
 - [Demo Alliance Forum](Demo_Alliance_Forum.md) (1 shared connections)
 - [Demo Skill Sheets](Demo_Skill_Sheets.md) (1 shared connections)
 - [Demo Pilot Belongings](Demo_Pilot_Belongings.md) (1 shared connections)

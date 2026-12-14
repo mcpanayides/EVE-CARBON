@@ -1001,6 +1001,25 @@
   opacity: 0.7;
 }
 
+/* Minimise toggle — far right of the header, folds the banner to its strip */
+.inc-collapse-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; flex-shrink: 0;
+  margin-left: -4px;
+  background: none; border: 1px solid transparent; border-radius: 6px;
+  color: var(--text-2); cursor: pointer;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+.inc-collapse-btn .material-symbols-outlined { font-size: 18px; }
+.inc-collapse-btn:hover {
+  background: color-mix(in srgb, var(--pal-red) 12%, transparent);
+  border-color: color-mix(in srgb, var(--pal-red) 30%, transparent);
+  color: var(--text-1);
+}
+.inc-collapse-btn:focus-visible { outline: 1px solid var(--accent); outline-offset: 1px; }
+.inc-alert-widget.is-collapsed .inc-alert-table { display: none; }
+.inc-alert-widget.is-collapsed .inc-alert-header { border-bottom-color: transparent; }
+
 .inc-earn-value {
   display: flex;
   flex-direction: column;

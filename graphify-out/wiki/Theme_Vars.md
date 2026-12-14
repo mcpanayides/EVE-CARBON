@@ -19,7 +19,7 @@
 
 ## Relationships
 
-- [Modern Layout Shipped Test](Modern_Layout_Shipped_Test.md) (1 shared connections)
+- [Demo Data Spec](Demo_Data_Spec.md) (1 shared connections)
 
 ## Source Files
 

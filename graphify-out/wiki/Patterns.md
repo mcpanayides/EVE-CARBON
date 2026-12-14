@@ -33,11 +33,10 @@
 
 ## Relationships
 
-- [Alert Rules](Alert_Rules.md) (3 shared connections)
+- [Intel Service](Intel_Service.md) (5 shared connections)
 - [Proximity](Proximity.md) (3 shared connections)
-- [Intel Service](Intel_Service.md) (2 shared connections)
 - [Jabber Disco Test](Jabber_Disco_Test.md) (2 shared connections)
-- [Fleet AAR Test](Fleet_AAR_Test.md) (2 shared connections)
+- [Palette Slots Test](Palette_Slots_Test.md) (2 shared connections)
 - [Demo Data Spec](Demo_Data_Spec.md) (1 shared connections)
 
 ## Source Files

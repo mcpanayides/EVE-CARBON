@@ -47,8 +47,15 @@ html, body {
   background-size: 4px 4px;
 }
 
+/* The two ambient glows hang off <html>, not <body>. The body is the window's
+   drag handle (-webkit-app-region: drag), and anything inside it inherits that.
+   As body::after the bottom-right glow came last in the page, so its drag area
+   was laid over the buttons' no-drag holes: every click on Join, Dismiss, the
+   close X and the comms and formup buttons started a window drag instead.
+   On <html> they inherit no drag area at all. Measured with WM_NCHITTEST. */
+
 /* Upper-left radial glow */
-body::before {
+html::before {
   content: '';
   position: fixed;
   top: -15px; left: -15px;
@@ -66,7 +73,7 @@ body::before {
 }
 
 /* Bottom-right secondary glow */
-body::after {
+html::after {
   content: '';
   position: fixed;
   bottom: -160px; right: -160px;

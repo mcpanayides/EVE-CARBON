@@ -21,11 +21,10 @@
 
 ## Relationships
 
-- [Chatlog Reader](Chatlog_Reader.md) (3 shared connections)
-- [Intel IPC](Intel_IPC.md) (3 shared connections)
-- [Local Position](Local_Position.md) (2 shared connections)
-- [Fleet AAR Test](Fleet_AAR_Test.md) (2 shared connections)
-- [Modern Layout Shipped Test](Modern_Layout_Shipped_Test.md) (2 shared connections)
+- [Chatlog Reader](Chatlog_Reader.md) (5 shared connections)
+- [Chatlog Reader (createChatlogReader)](Chatlog_Reader_createChatlogReader.md) (3 shared connections)
+- [Palette Slots Test](Palette_Slots_Test.md) (2 shared connections)
+- [Demo Data Spec](Demo_Data_Spec.md) (2 shared connections)
 - [Intel Test](Intel_Test.md) (1 shared connections)
 - [Alliance Packs Spec](Alliance_Packs_Spec.md) (1 shared connections)
 

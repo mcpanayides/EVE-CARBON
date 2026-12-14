@@ -27,12 +27,12 @@
 
 ## Relationships
 
-- [Fleet AAR Test](Fleet_AAR_Test.md) (4 shared connections)
+- [Palette Slots Test](Palette_Slots_Test.md) (4 shared connections)
 - [Character IPC](Character_IPC.md) (3 shared connections)
 - [Electron Main Process](Electron_Main_Process.md) (2 shared connections)
 - [Auto Updater](Auto_Updater.md) (1 shared connections)
 - [Demo Mode](Demo_Mode.md) (1 shared connections)
-- [Forum IPC](Forum_IPC.md) (1 shared connections)
+- [Intel IPC (_serveDemoForum)](Intel_IPC__serveDemoForum.md) (1 shared connections)
 
 ## Source Files
 

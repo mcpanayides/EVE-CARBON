@@ -80,6 +80,7 @@ const { APP_USER_AGENT, ESI_BASE, ESI_COMPATIBILITY_DATE, Esi } = require('./src
 const resfileBackgrounds      = require('./src/resfile_backgrounds');
 const sdeFetch                = require('./src/sde_fetch');
 const { decideSdeUpdate }     = require('./src/sde_policy');
+const { unsealConfig, sealConfig, hasPlainSecret } = require('./src/config_secrets');
 const { createSdeStore }      = require('./src/sde_store');
 const sdeCleanup              = require('./src/sde_cleanup');
 const { runWithWatchdog }     = require('./src/sde_watchdog');
@@ -2224,6 +2225,7 @@ ipcMain.handle('mail-delete', async (_, characterId, mailId) => {
 app.whenReady().then(async () => {
   if (!hasSingleInstanceLock) return;   // second instance is quitting — don't init/open
   initPaths();
+  sealPlainSecrets();   // safeStorage needs the app ready, so here and not at load
 
   // Opt-in diagnostic log (Settings → General). Off by default. Started first so
   // a failure during the rest of this sequence — the SDE, the character DB — is
@@ -2911,10 +2913,25 @@ function loadDB() {
   try { return JSON.parse(fs.readFileSync(dbPath, 'utf8')); } catch { return { accounts: {}, blueprints: {}, assets: {} }; }
 }
 function saveDB(db) { fs.writeFileSync(dbPath, JSON.stringify(db, null, 2)); }
+// Secrets (the Jabber password) are encrypted on disk and plain in memory: see
+// src/config_secrets.js. Nothing else here needs to know.
 function loadConfig() {
-  try { return JSON.parse(fs.readFileSync(configPath, 'utf8')); } catch { return {}; }
+  let cfg;
+  try { cfg = JSON.parse(fs.readFileSync(configPath, 'utf8')); } catch { return {}; }
+  return unsealConfig(cfg, safeStorage);
 }
-function saveConfig(cfg) { fs.writeFileSync(configPath, JSON.stringify(cfg, null, 2)); }
+function saveConfig(cfg) { fs.writeFileSync(configPath, JSON.stringify(sealConfig(cfg, safeStorage), null, 2)); }
+
+/** Once a launch: a password an older version saved in plain text is encrypted now. */
+function sealPlainSecrets() {
+  try {
+    const raw = JSON.parse(fs.readFileSync(configPath, 'utf8'));
+    if (hasPlainSecret(raw)) {
+      saveConfig(loadConfig());
+      console.log('[config] encrypted a saved password that was stored as plain text');
+    }
+  } catch (_) { /* no config yet */ }
+}
 
 // ─── Jump-bridge network store (encrypted at rest) ─────────────────────────────
 // The user's Ansiblex / jump-gate network can be sensitive alliance intel, so it

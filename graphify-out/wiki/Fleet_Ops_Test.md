@@ -33,18 +33,18 @@
 
 ## Relationships
 
-- [Modern Layout Shipped Test](Modern_Layout_Shipped_Test.md) (15 shared connections)
-- [Fleet AAR Test](Fleet_AAR_Test.md) (10 shared connections)
+- [Demo Data Spec](Demo_Data_Spec.md) (15 shared connections)
+- [Palette Slots Test](Palette_Slots_Test.md) (10 shared connections)
 - [Alliance Packs Spec](Alliance_Packs_Spec.md) (5 shared connections)
+- [NPM Runtime Dependencies](NPM_Runtime_Dependencies.md) (4 shared connections)
 - [Asset Index Schema](Asset_Index_Schema.md) (3 shared connections)
 - [Character Database](Character_Database.md) (2 shared connections)
 - [Fleet Op Records](Fleet_Op_Records.md) (2 shared connections)
 - [Jabber Message Store](Jabber_Message_Store.md) (2 shared connections)
-- [NPM Dev Dependencies](NPM_Dev_Dependencies.md) (2 shared connections)
 - [Asset Index Test](Asset_Index_Test.md) (2 shared connections)
-- [NPM Runtime Dependencies](NPM_Runtime_Dependencies.md) (2 shared connections)
 - [Chart Umd](Chart_Umd.md) (1 shared connections)
 - [Demo Data](Demo_Data.md) (1 shared connections)
+- [Electron Main Process](Electron_Main_Process.md) (1 shared connections)
 
 ## Source Files
 

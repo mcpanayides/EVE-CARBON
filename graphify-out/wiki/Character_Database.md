@@ -39,9 +39,9 @@
 - [Asset Location Walk Test](Asset_Location_Walk_Test.md) (3 shared connections)
 - [Character Database (clearFallbackAssetLocations)](Character_Database_clearFallbackAssetLocations.md) (3 shared connections)
 - [Fleet Ops Test](Fleet_Ops_Test.md) (2 shared connections)
-- [Modern Layout Shipped Test](Modern_Layout_Shipped_Test.md) (2 shared connections)
+- [Demo Data Spec](Demo_Data_Spec.md) (2 shared connections)
 - [Alliance Packs Spec](Alliance_Packs_Spec.md) (2 shared connections)
-- [SDE Progress Spec](SDE_Progress_Spec.md) (1 shared connections)
+- [Electron App](Electron_App.md) (1 shared connections)
 - [Seed Stress](Seed_Stress.md) (1 shared connections)
 - [Electron Main Process](Electron_Main_Process.md) (1 shared connections)
 

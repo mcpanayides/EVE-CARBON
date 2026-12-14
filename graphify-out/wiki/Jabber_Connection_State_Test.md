@@ -20,8 +20,9 @@
 
 ## Relationships
 
-- [Jabber XMPP IPC](Jabber_XMPP_IPC.md) (3 shared connections)
-- [Fleet AAR Test](Fleet_AAR_Test.md) (2 shared connections)
+- [Jabber XMPP IPC](Jabber_XMPP_IPC.md) (2 shared connections)
+- [Palette Slots Test](Palette_Slots_Test.md) (2 shared connections)
+- [Jabber XMPP IPC (bareJid)](Jabber_XMPP_IPC_bareJid.md) (1 shared connections)
 
 ## Source Files
 

@@ -90,7 +90,66 @@ const FORUM_SCRAPER_SRC = _forumScraper.toString();
  * @param {object} deps
  * @param {function} deps.ipcHandle - safe ipcMain.handle wrapper
  */
+// ── Staying logged in across restarts ────────────────────────────────────────
+// A forum login lives in this partition's cookie jar, which Chromium keeps on
+// disk (encrypted with the OS account's key on Windows). Two things lost it at
+// every restart:
+//   - Session cookies. A login without "Remember me" (or a forum whose login
+//     cookie has no expiry) is a cookie Chromium drops when the app closes.
+//     Each one is set again here with an expiry, the same as ticking
+//     "Remember me", and the box is ticked on the forum's login form so the
+//     forum issues its own long-lived login key as well.
+//   - Timing. Chromium writes cookies out on a timer; an app.exit (a restart
+//     after an SDE update or a demo switch) straight after logging in lost them.
+//     A change is flushed to disk a second later.
+// No user name or password is ever seen or kept: only the forum's own cookies.
+const KEEP_LOGIN_MS = 30 * 24 * 60 * 60 * 1000;
+
+// Runs inside forum pages: ticks a "Remember me" / "Keep me signed in" box,
+// including one in a login dialog opened after the page loaded.
+const REMEMBER_ME_SRC = `(() => {
+  const RE = /remember|keep.?me|stay.?signed|persist/i;
+  const tick = () => document.querySelectorAll('input[type=checkbox]').forEach((c) => {
+    const label = c.closest('label');
+    const words = [c.name, c.id, label && label.textContent].join(' ');
+    if (RE.test(words) && !c.checked) { c.checked = true; c.dispatchEvent(new Event('change', { bubbles: true })); }
+  });
+  tick();
+  const mo = new MutationObserver(tick);
+  mo.observe(document.documentElement, { childList: true, subtree: true });
+  setTimeout(() => mo.disconnect(), 120000);
+})()`;
+
+function keepForumLogin(ses, app) {
+  let flushTimer = null;
+  const flushSoon = () => {
+    clearTimeout(flushTimer);
+    flushTimer = setTimeout(() => { ses.cookies.flushStore().catch(() => {}); }, 1000);
+  };
+  ses.cookies.on('changed', (_e, cookie, _cause, removed) => {
+    flushSoon();
+    if (removed || !cookie.session || !cookie.value) return;
+    const host = String(cookie.domain || '').replace(/^\./, '');
+    if (!host) return;
+    ses.cookies.set({
+      url: `${cookie.secure ? 'https' : 'http'}://${host}${cookie.path || '/'}`,
+      name: cookie.name, value: cookie.value,
+      // A host-only cookie must stay host-only: passing a domain would widen it.
+      domain: cookie.hostOnly ? undefined : cookie.domain,
+      path: cookie.path, secure: cookie.secure, httpOnly: cookie.httpOnly,
+      sameSite: cookie.sameSite,
+      expirationDate: Math.floor((Date.now() + KEEP_LOGIN_MS) / 1000),
+    }).catch(() => {});
+  });
+  app.on('web-contents-created', (_e, wc) => {
+    if (wc.session !== ses) return;
+    wc.on('dom-ready', () => { wc.executeJavaScript(REMEMBER_ME_SRC, true).catch(() => {}); });
+  });
+  app.on('before-quit', () => { ses.cookies.flushStore().catch(() => {}); });
+}
+
 function registerForumHandlers({ ipcHandle }) {
+  keepForumLogin(session.fromPartition(FORUM_PARTITION), require('electron').app);
 
   // Open the forum in an embedded browser so the user can log in (2FA handled in
   // the window). Resolves when the window is closed. Cookies persist in

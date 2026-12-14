@@ -26,11 +26,11 @@
 
 ## Relationships
 
-- [Modern Layout Shipped Test](Modern_Layout_Shipped_Test.md) (4 shared connections)
+- [Demo Data Spec](Demo_Data_Spec.md) (4 shared connections)
 - [Electron Main Process](Electron_Main_Process.md) (2 shared connections)
 - [SDE Store](SDE_Store.md) (2 shared connections)
-- [Fleet AAR Test](Fleet_AAR_Test.md) (2 shared connections)
-- [NPM Dev Dependencies](NPM_Dev_Dependencies.md) (1 shared connections)
+- [Palette Slots Test](Palette_Slots_Test.md) (2 shared connections)
+- [NPM Runtime Dependencies](NPM_Runtime_Dependencies.md) (1 shared connections)
 - [Alliance Packs Spec](Alliance_Packs_Spec.md) (1 shared connections)
 
 ## Source Files

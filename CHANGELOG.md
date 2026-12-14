@@ -30,7 +30,7 @@ See `test/updater_critical.test.js`.
 
 ---
 
-## [4.1.5] - 2026-12-13
+## [4.1.5] - 2026-12-14
 
 Fewer game-data downloads, a chat log folder setting, and up-to-date foundations.
 
@@ -52,6 +52,37 @@ Fewer game-data downloads, a chat log folder setting, and up-to-date foundations
   it at once.
 - **Built on Electron 45** (from 43), with current versions of dotenv and the build
   tools. This clears every open security alert in what EVE Carbon ships.
+- **The forum remembers your login.** A forum login that lasted only until EVE
+  Carbon closed is now kept for 30 days, the way the forum's own "Remember me" would,
+  and that box is ticked for you on the forum's login page. Your user name and
+  password are never stored, only the forum's own login cookie, as before.
+- **Put your Jabber rooms in your own order.** Drag a room up or down the list (a line
+  shows where it will land), or move the selected one with Alt+↑ / Alt+↓. The order is
+  kept. Broadcasts stays at the top.
+- **Your Jabber password is encrypted.** It was kept as plain text in EVE Carbon's
+  settings file; it's now encrypted with your Windows account (your Mac's keychain on
+  a Mac), and the first launch of this version encrypts the one already saved. Nothing
+  changes for you, and you don't need to type it again.
+- **The incursion banner can be minimised.** The arrow at the right of the banner's
+  heading folds it down to that one strip, so a long incursion no longer pushes the
+  dashboard down. It stays folded until you open it again.
+- **View is now the first column of the Jabber ping table,** so re-opening a ping
+  is the same click wherever the table is scrolled. Column widths you had set move
+  with their columns.
+
+### Fixed
+- **Jabber rooms you added disappeared** each time Settings was saved. Saving the
+  Jabber login replaced everything stored beside it, and the room list went with it.
+  Settings now changes only what it shows. Rooms you had already lost need adding
+  once more.
+- **A Jabber room could go quiet without saying so** when the chat server dropped
+  you from it while staying connected. Every room is now checked once a minute and
+  rejoined if you've been dropped, as Beehive already was.
+- **Nothing on the Director Ping popup could be clicked.** Join, Dismiss, the close
+  ✕, and the Comms and Formup buttons all did nothing: a decorative glow at the back
+  of the window made Windows treat the whole popup as its title bar, so a click
+  started a window drag instead. The buttons work again, and the popup can still be
+  dragged by everything else.
 
 ---
 

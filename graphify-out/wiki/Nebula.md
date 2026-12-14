@@ -20,7 +20,7 @@
 
 ## Relationships
 
-- [Fleet AAR Test](Fleet_AAR_Test.md) (1 shared connections)
+- [Palette Slots Test](Palette_Slots_Test.md) (1 shared connections)
 
 ## Source Files
 

@@ -31,12 +31,10 @@
 
 ## Relationships
 
-- [Alert Rules](Alert_Rules.md) (3 shared connections)
+- [Intel Service](Intel_Service.md) (5 shared connections)
 - [Character IPC](Character_IPC.md) (3 shared connections)
 - [Intel Test](Intel_Test.md) (2 shared connections)
-- [Fleet AAR Test](Fleet_AAR_Test.md) (2 shared connections)
-- [Intel Service](Intel_Service.md) (1 shared connections)
-- [Chart Umd (de)](Chart_Umd_de.md) (1 shared connections)
+- [Palette Slots Test](Palette_Slots_Test.md) (2 shared connections)
 
 ## Source Files
 

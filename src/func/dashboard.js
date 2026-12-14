@@ -3011,6 +3011,31 @@ function _incStateClass(state) {
   }
 }
 
+// The banner can be folded down to its heading strip. The choice sticks across
+// reloads and across incursions, so a pilot who has seen it once can keep it small.
+const _INC_COLLAPSED_KEY = 'incursionBannerCollapsed';
+function _incCollapsed() {
+  try { return localStorage.getItem(_INC_COLLAPSED_KEY) === '1'; } catch { return false; }
+}
+function _incPaintCollapse(widget, btn) {
+  const collapsed = widget.classList.contains('is-collapsed');
+  btn.innerHTML = `<span class="material-symbols-outlined">${collapsed ? 'expand_more' : 'expand_less'}</span>`;
+  btn.title = collapsed ? 'Show the incursion systems' : 'Minimise to the heading';
+  btn.setAttribute('aria-label', btn.title);
+  btn.setAttribute('aria-expanded', String(!collapsed));
+}
+function _incBindCollapse(container) {
+  const widget = container.querySelector('.inc-alert-widget');
+  const btn = container.querySelector('#incCollapseBtn');
+  if (!widget || !btn) return;
+  _incPaintCollapse(widget, btn);
+  btn.addEventListener('click', () => {
+    const collapsed = widget.classList.toggle('is-collapsed');
+    try { localStorage.setItem(_INC_COLLAPSED_KEY, collapsed ? '1' : '0'); } catch { /* storage off */ }
+    _incPaintCollapse(widget, btn);
+  });
+}
+
 // Renders (or hides) the incursion alert widget for the selected character's alliance.
 // Called fire-and-forget from loadDashboard — never throws.
 async function renderAllianceIncursionAlert(allianceId) {
@@ -3059,7 +3084,7 @@ async function renderAllianceIncursionAlert(allianceId) {
 
     container.style.display = 'block';
     container.innerHTML = `
-      <div class="inc-alert-widget">
+      <div class="inc-alert-widget${_incCollapsed() ? ' is-collapsed' : ''}">
         <div class="inc-alert-header">
           <div class="inc-alert-light" title="Active incursion"></div>
           <img class="inc-alert-logo"
@@ -3079,6 +3104,7 @@ async function renderAllianceIncursionAlert(allianceId) {
             <div class="inc-earn-sub">avg last 3 runs</div>
             <div class="inc-earn-value" id="incEarnValue">—</div>
           </div>
+          <button type="button" class="inc-collapse-btn" id="incCollapseBtn"></button>
         </div>
         <table class="inc-alert-table">
           <thead>
@@ -3089,6 +3115,8 @@ async function renderAllianceIncursionAlert(allianceId) {
           <tbody>${rows}</tbody>
         </table>
       </div>`;
+
+    _incBindCollapse(container);
 
     // Load projected earnings in background — updates #incEarnValue when ready
     loadIncursionEarnings().catch(() => {});

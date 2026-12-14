@@ -335,7 +335,8 @@ function jabberApplyColVisibility(visible) {
   const style = document.getElementById('jabberColVisStyle');
   if (!style) return;
   style.textContent = visible.map((v, i) => v ? '' :
-    `#jabberTable th:nth-child(${i+1}),#jabberTable td:nth-child(${i+1}){display:none}`
+    // +2: nth-child counts from 1, and the View column sits before these
+    `#jabberTable th:nth-child(${i+2}),#jabberTable td:nth-child(${i+2}){display:none}`
   ).join('\n');
 }
 
@@ -399,14 +400,27 @@ function initJabberColsToggle() {
 
 // ── Column resizing ───────────────────────────────────────────────────────────
 
-const JABBER_DEFAULT_WIDTHS = [160,100,120,80,110,60,110,90,70,280,62];
+// View is the first column. Widths saved before it moved there (View last,
+// under the old key) are carried over by moving that last width to the front,
+// so nobody loses the column sizes they set.
+const JABBER_WIDTHS_KEY = 'jabberColWidthsViewFirst';
 
 function jabberGetColWidths() {
   try {
-    const s = localStorage.getItem('jabberColWidths');
+    const s = localStorage.getItem(JABBER_WIDTHS_KEY);
     if (s) {
       const w = JSON.parse(s);
       if (Array.isArray(w) && w.length === 11) return w;
+    }
+    const old = localStorage.getItem('jabberColWidths');
+    if (old) {
+      const w = JSON.parse(old);
+      if (Array.isArray(w) && w.length === 11) {
+        const moved = [w[10], ...w.slice(0, 10)];
+        localStorage.setItem(JABBER_WIDTHS_KEY, JSON.stringify(moved));
+        localStorage.removeItem('jabberColWidths');
+        return moved;
+      }
     }
   } catch(e) {}
   return null;
@@ -416,7 +430,7 @@ function jabberSaveColWidths() {
   const ths = document.querySelectorAll('#jabberTable thead th');
   const widths = Array.from(ths).map(th => Math.round(th.getBoundingClientRect().width));
   const table  = document.getElementById('jabberTable');
-  localStorage.setItem('jabberColWidths', JSON.stringify(widths));
+  localStorage.setItem(JABBER_WIDTHS_KEY, JSON.stringify(widths));
   if (table) localStorage.setItem('jabberTableWidth', table.style.width);
 }
 
@@ -436,8 +450,8 @@ function initJabberColResize() {
 
   const ths = document.querySelectorAll('#jabberTable thead th');
   ths.forEach((th, idx) => {
-    // Last column (View) has no resize handle
-    if (idx === ths.length - 1) return;
+    // The View column (first) is a fixed button column with no resize handle
+    if (idx === 0) return;
 
     const handle = document.createElement('div');
     handle.className = 'col-resize-handle';
@@ -559,6 +573,7 @@ function renderJabberTable() {
       : `<button class="ping-view-btn ping-view-btn--live" disabled title="Live ping — not yet stored">View</button>`;
 
     return `<tr title="${escHtml(row.raw_body || '')}">
+      <td style="text-align:center;">${viewBtn}</td>
       <td style="font-family:var(--mono);font-size:11px;">${escHtml(row.eve_timecode || row.ping_timestamp || '')}</td>
       <td style="overflow:visible;">${jabberFcCell(row.fc_name)}</td>
       <td style="overflow:visible;">${jabberFormupBtn(row.formup_location)}</td>
@@ -569,7 +584,6 @@ function renderJabberTable() {
       <td>${escHtml(row.gsol_member   || row.who_pinged || '')}</td>
       <td style="overflow:visible;">${jabberTargetBadge(row.target_sig)}</td>
       <td class="jabber-msg-cell" title="${escHtml(row.hurf || '')}">${jabberLinkify(row.hurf || row.raw_body || '')}</td>
-      <td style="text-align:center;">${viewBtn}</td>
     </tr>`;
   }).join('');
 
@@ -660,8 +674,8 @@ function gatherJabberSettings() {
     jid:          document.getElementById('jabberJid')?.value.trim()       || '',
     password:     document.getElementById('jabberPassword')?.value         || '',
     pack:         document.getElementById('jabberPackSelect')?.value       || 'gsf_sigs',
-    // Include the ping-sound choice so a Settings save doesn't wipe it
-    // (app-save-config replaces the whole jabber object).
+    // The ping-sound choice as the picker shows it. (A save no longer replaces the
+    // whole jabber section — src/config_merge.js — but this is what's on screen.)
     pingSound:    (document.getElementById('pingSoundSelect') ? _gatherPingSound() : jabberSettings.pingSound) || undefined,
   };
 }
@@ -714,12 +728,10 @@ function _gatherPingSound() {
 
 async function _savePingSound() {
   jabberSettings.pingSound = _gatherPingSound();
-  try {
-    const cfg    = await window.eveAPI.getAppConfig();
-    const jabber = (cfg?.app?.jabber) || {};
-    jabber.pingSound = jabberSettings.pingSound;   // preserves service/jid/pack/etc.
-    await window.eveAPI.saveAppConfig({ jabber });
-  } catch (e) { showToast('Could not save ping sound: ' + e.message, 'error'); }
+  // Only its own key: app-save-config merges a section key by key, so the login,
+  // pack and saved rooms beside it are left as they are.
+  try { await window.eveAPI.saveAppConfig({ jabber: { pingSound: jabberSettings.pingSound } }); }
+  catch (e) { showToast('Could not save ping sound: ' + e.message, 'error'); }
 }
 
 function _testPingSound() {

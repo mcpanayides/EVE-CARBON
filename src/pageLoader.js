@@ -443,20 +443,21 @@ const PAGE_HTML = {
       <div class="asset-table-wrapper" style="padding:0; flex:1; overflow-y:auto; overflow-x:auto;">
         <table id="jabberTable" class="asset-table ping-table" style="width:100%; table-layout:fixed; min-width:600px;">
           <colgroup>
-            <col id="jcol-0" style="width:160px"/><!-- EVE Time -->
-            <col id="jcol-1" style="width:100px"/><!-- FC Name -->
-            <col id="jcol-2" style="width:120px"/><!-- Formup -->
-            <col id="jcol-3" style="width:90px"/> <!-- PAP Type -->
-            <col id="jcol-4" style="width:110px"/><!-- Doctrine -->
-            <col id="jcol-5" style="width:60px"/> <!-- SIG -->
-            <col id="jcol-6" style="width:110px"/><!-- Comms -->
-            <col id="jcol-7" style="width:90px"/> <!-- Pinged By -->
-            <col id="jcol-8" style="width:70px"/> <!-- Target -->
-            <col id="jcol-9" style="width:280px"/><!-- Message -->
-            <col id="jcol-10" style="width:62px"/><!-- View -->
+            <col id="jcol-0" style="width:62px"/> <!-- View -->
+            <col id="jcol-1" style="width:160px"/><!-- EVE Time -->
+            <col id="jcol-2" style="width:100px"/><!-- FC Name -->
+            <col id="jcol-3" style="width:120px"/><!-- Formup -->
+            <col id="jcol-4" style="width:90px"/> <!-- PAP Type -->
+            <col id="jcol-5" style="width:110px"/><!-- Doctrine -->
+            <col id="jcol-6" style="width:60px"/> <!-- SIG -->
+            <col id="jcol-7" style="width:110px"/><!-- Comms -->
+            <col id="jcol-8" style="width:90px"/> <!-- Pinged By -->
+            <col id="jcol-9" style="width:70px"/> <!-- Target -->
+            <col id="jcol-10" style="width:280px"/><!-- Message -->
           </colgroup>
           <thead>
             <tr>
+              <th></th>
               <th style="position:relative;"><span class="jabber-th-text">EVE Time</span></th>
               <th style="position:relative;"><span class="jabber-th-text">FC Name</span></th>
               <th style="position:relative;"><span class="jabber-th-text">Formup</span></th>
@@ -467,7 +468,6 @@ const PAGE_HTML = {
               <th style="position:relative;"><span class="jabber-th-text">Pinged By</span></th>
               <th style="position:relative;"><span class="jabber-th-text">Target</span></th>
               <th style="position:relative;"><span class="jabber-th-text">Message</span></th>
-              <th></th>
             </tr>
           </thead>
           <tbody>

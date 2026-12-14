@@ -27,11 +27,10 @@
 
 ## Relationships
 
+- [Intel Service](Intel_Service.md) (6 shared connections)
 - [Intel Test](Intel_Test.md) (6 shared connections)
-- [Intel Service](Intel_Service.md) (3 shared connections)
-- [Alert Rules](Alert_Rules.md) (3 shared connections)
 - [Patterns](Patterns.md) (3 shared connections)
-- [Chatlog Reader](Chatlog_Reader.md) (3 shared connections)
+- [Chatlog Reader (createChatlogReader)](Chatlog_Reader_createChatlogReader.md) (3 shared connections)
 
 ## Source Files
 

@@ -28,7 +28,7 @@
 - [Demo Mode Fixtures](Demo_Mode_Fixtures.md) (3 shared connections)
 - [Demo Jabber Pings](Demo_Jabber_Pings.md) (2 shared connections)
 - [Demo Calendar Feeds](Demo_Calendar_Feeds.md) (2 shared connections)
-- [Modern Layout Shipped Test](Modern_Layout_Shipped_Test.md) (2 shared connections)
+- [Demo Data Spec](Demo_Data_Spec.md) (2 shared connections)
 - [Fleet Op Records](Fleet_Op_Records.md) (1 shared connections)
 - [Demo Cast & Names](Demo_Cast_&_Names.md) (1 shared connections)
 - [Demo Pilot Belongings](Demo_Pilot_Belongings.md) (1 shared connections)

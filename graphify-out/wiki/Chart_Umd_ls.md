@@ -35,8 +35,8 @@
 
 - [Chart Umd](Chart_Umd.md) (14 shared connections)
 - [Chart Umd (bn)](Chart_Umd_bn.md) (3 shared connections)
-- [Chart Umd (va)](Chart_Umd_va.md) (2 shared connections)
-- [Chart Umd ($n)](Chart_Umd_$n.md) (1 shared connections)
+- [Chart Umd (Eo)](Chart_Umd_Eo.md) (2 shared connections)
+- [Chart Umd (bo)](Chart_Umd_bo.md) (1 shared connections)
 
 ## Source Files
 

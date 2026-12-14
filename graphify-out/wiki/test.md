@@ -2,7 +2,7 @@
 
 > God node · 45 connections · `e2e/support/electron-app.js`
 
-**Community:** [SDE Progress Spec](SDE_Progress_Spec.md)
+**Community:** [Electron App](Electron_App.md)
 
 ## Connections by Relation
 

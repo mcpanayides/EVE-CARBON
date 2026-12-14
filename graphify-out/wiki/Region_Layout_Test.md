@@ -27,8 +27,8 @@
 
 ## Relationships
 
-- [Modern Layout Shipped Test](Modern_Layout_Shipped_Test.md) (3 shared connections)
-- [Fleet AAR Test](Fleet_AAR_Test.md) (2 shared connections)
+- [Demo Data Spec](Demo_Data_Spec.md) (3 shared connections)
+- [Palette Slots Test](Palette_Slots_Test.md) (2 shared connections)
 - [Alliance Packs Spec](Alliance_Packs_Spec.md) (1 shared connections)
 - [Map IPC](Map_IPC.md) (1 shared connections)
 

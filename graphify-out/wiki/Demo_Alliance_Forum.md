@@ -26,13 +26,14 @@
 ## Relationships
 
 - [Demo Calendar Feeds](Demo_Calendar_Feeds.md) (3 shared connections)
-- [Forum IPC](Forum_IPC.md) (3 shared connections)
 - [Ics Parse](Ics_Parse.md) (2 shared connections)
 - [Demo Mode Fixtures](Demo_Mode_Fixtures.md) (2 shared connections)
 - [Demo Cast & Names](Demo_Cast_&_Names.md) (2 shared connections)
+- [Intel IPC (_serveDemoForum)](Intel_IPC__serveDemoForum.md) (2 shared connections)
 - [Fleet Commander Core](Fleet_Commander_Core.md) (1 shared connections)
 - [Demo Jabber Pings](Demo_Jabber_Pings.md) (1 shared connections)
 - [Demo Data](Demo_Data.md) (1 shared connections)
+- [Forum IPC](Forum_IPC.md) (1 shared connections)
 
 ## Source Files
 

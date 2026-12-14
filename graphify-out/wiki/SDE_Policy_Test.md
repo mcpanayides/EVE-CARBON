@@ -26,7 +26,7 @@
 
 - [SDE Fetch & Build](SDE_Fetch_&_Build.md) (2 shared connections)
 - [Electron Main Process](Electron_Main_Process.md) (2 shared connections)
-- [Fleet AAR Test](Fleet_AAR_Test.md) (2 shared connections)
+- [Palette Slots Test](Palette_Slots_Test.md) (2 shared connections)
 
 ## Source Files
 

@@ -1,13 +1,23 @@
 # HTTP Request Broker
 
-> 29 nodes · cohesion 0.11
+> 60 nodes · cohesion 0.05
 
 ## Key Concepts
 
 - **request_broker.js** (32 connections) — `src/request_broker.js`
+- **resfile_backgrounds.js** (18 connections) — `src/resfile_backgrounds.js`
+- **request_broker.test.js** (11 connections) — `test/request_broker.test.js`
+- **resfile.js** (10 connections) — `src/resfile.js`
 - **get()** (8 connections) — `src/request_broker.js`
 - **_token()** (6 connections) — `src/request_broker.js`
+- **_ensureCached()** (6 connections) — `src/resfile_backgrounds.js`
 - **_pump()** (5 connections) — `src/request_broker.js`
+- **fetchText()** (5 connections) — `src/resfile.js`
+- **resolveResourcePaths()** (5 connections) — `src/resfile.js`
+- **_assetPath()** (4 connections) — `src/resfile_backgrounds.js`
+- **fetchBuffer()** (4 connections) — `src/resfile.js`
+- **getBuildNumber()** (4 connections) — `src/resfile.js`
+- **_url()** (4 connections) — `src/resfile.js`
 - **_acquire()** (3 connections) — `src/request_broker.js`
 - **cacheKey()** (3 connections) — `src/request_broker.js`
 - **_hostOf()** (3 connections) — `src/request_broker.js`
@@ -15,37 +25,32 @@
 - **_refill()** (3 connections) — `src/request_broker.js`
 - **_release()** (3 connections) — `src/request_broker.js`
 - **reserve()** (3 connections) — `src/request_broker.js`
-- **_bucket()** (2 connections) — `src/request_broker.js`
-- **_hash()** (2 connections) — `src/request_broker.js`
-- **_prune()** (2 connections) — `src/request_broker.js`
-- **setRate()** (2 connections) — `src/request_broker.js`
-- **ttlFromHeaders()** (2 connections) — `src/request_broker.js`
-- **_waitFor()** (2 connections) — `src/request_broker.js`
-- **invalidate()** (1 connections) — `src/request_broker.js`
-- **resetRates()** (1 connections) — `src/request_broker.js`
-- **snapshot()** (1 connections) — `src/request_broker.js`
-- **_buckets** (1 connections) — `src/request_broker.js`
-- **crypto** (1 connections) — `src/request_broker.js`
-- **DEFAULT_RATE** (1 connections) — `src/request_broker.js`
-- **_fresh** (1 connections) — `src/request_broker.js`
-- **_inflight** (1 connections) — `src/request_broker.js`
-- *... and 4 more nodes in this community*
+- **_assetsDir()** (3 connections) — `src/resfile_backgrounds.js`
+- **listResfileBackgrounds()** (3 connections) — `src/resfile_backgrounds.js`
+- **_readResolvedCache()** (3 connections) — `src/resfile_backgrounds.js`
+- **_resolvedCachePath()** (3 connections) — `src/resfile_backgrounds.js`
+- *... and 35 more nodes in this community*
 
 ## Relationships
 
-- [Electron Main Process](Electron_Main_Process.md) (1 shared connections)
+- [Auto Updater](Auto_Updater.md) (3 shared connections)
+- [Electron Main Process](Electron_Main_Process.md) (2 shared connections)
+- [Demo Data Spec](Demo_Data_Spec.md) (2 shared connections)
+- [Palette Slots Test](Palette_Slots_Test.md) (2 shared connections)
 - [Character IPC](Character_IPC.md) (1 shared connections)
-- [Account & Auth IPC](Account_&_Auth_IPC.md) (1 shared connections)
-- [Fleet AAR Test](Fleet_AAR_Test.md) (1 shared connections)
+- [Presence Worker Test](Presence_Worker_Test.md) (1 shared connections)
 
 ## Source Files
 
 - `src/request_broker.js`
+- `src/resfile.js`
+- `src/resfile_backgrounds.js`
+- `test/request_broker.test.js`
 
 ## Audit Trail
 
-- EXTRACTED: 42 (84%)
-- INFERRED: 8 (16%)
+- EXTRACTED: 92 (87%)
+- INFERRED: 14 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

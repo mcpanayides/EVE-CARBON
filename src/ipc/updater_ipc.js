@@ -19,6 +19,34 @@ const os   = require('os');
 const GH_RELEASES_API = 'https://api.github.com/repos/mcpanayides/EVE-CARBON/releases?per_page=30';
 const GH_RELEASES_URL = 'https://github.com/mcpanayides/EVE-CARBON/releases/latest';
 
+// ── Which installer this machine needs ───────────────────────────────────────
+// Macs get two DMGs, "-arm64.dmg" (Apple Silicon) and "-x64.dmg" (Intel). A
+// copy running under Rosetta reports x64 but is on Apple Silicon, so it is sent
+// the arm64 build. Copies from before the Intel build take the FIRST .dmg, which
+// is why the arm64 one is uploaded first (dist/*.dmg sorts it first).
+function macArch() {
+  if (process.platform !== 'darwin') return process.arch;
+  try {
+    const { app } = require('electron');
+    if (app && app.runningUnderARM64Translation) return 'arm64';
+  } catch (_) { /* outside Electron */ }
+  return process.arch;
+}
+
+/** The release asset to download on this platform/arch, or undefined. */
+function pickInstallerAsset(assets, platform, arch) {
+  const list = Array.isArray(assets) ? assets : [];
+  if (platform === 'darwin') {
+    const dmgs = list.filter(a => /\.dmg$/i.test(a.name || ''));
+    const want = arch === 'arm64' ? /[-_.]arm64\.dmg$/i : /[-_.]x64\.dmg$/i;
+    // A release from before the Intel build has only an arm64 DMG: an Intel Mac
+    // must not be handed that (it will not run), so it gets the release page.
+    return dmgs.find(a => want.test(a.name)) || (arch === 'arm64' ? dmgs[0] : undefined);
+  }
+  const pattern = platform === 'linux' ? /\.AppImage$/i : /\.exe$/i;
+  return list.find(a => pattern.test(a.name || ''));
+}
+
 // ── Marking a release critical ───────────────────────────────────────────────
 // The release body IS the CHANGELOG section for that tag (see the "Release
 // notes" step in .github/workflows/main.yml), so the marker lives in
@@ -154,10 +182,7 @@ function registerUpdaterHandlers({ ipcHandle, app, loadConfig, saveConfig }) {
         // .exe regardless of OS, so macOS was handed the Windows installer URL.
         // Falls back to the release page if this OS has no matching asset yet
         // (e.g. the mac build for this release hasn't finished/uploaded).
-        const pattern = process.platform === 'darwin' ? /\.dmg$/i
-                      : process.platform === 'linux'  ? /\.AppImage$/i
-                      : /\.exe$/i;
-        const asset      = (data.assets || []).find(a => pattern.test(a.name));
+        const asset      = pickInstallerAsset(data.assets, process.platform, macArch());
         const downloadUrl = asset?.browser_download_url || data.html_url || GH_RELEASES_URL;
         return { hasUpdate: true, latestVersion, currentVersion, downloadUrl, critical, criticalReason };
       }
@@ -269,4 +294,4 @@ function downloadBinary(url, destPath, onProgress, redirectsLeft = 10) {
   });
 }
 
-module.exports = { parseReleaseFlags, registerUpdaterHandlers };
+module.exports = { parseReleaseFlags, pickInstallerAsset, registerUpdaterHandlers };

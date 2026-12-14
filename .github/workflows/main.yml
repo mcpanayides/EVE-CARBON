@@ -10,6 +10,10 @@ on:
   push:
     tags:
       - 'v*'
+  # A trial Mac build, from the Actions tab: both DMGs are built and checked and
+  # attached to the run as an artifact. Nothing is released, the test gate and
+  # the Windows job are skipped. For trying the Intel build before a tag.
+  workflow_dispatch:
 
 # Least privilege by default. Without this the token handed to every job is
 # whatever the repository default happens to be — which is write access to the
@@ -29,6 +33,7 @@ jobs:
   # same reasoning.
   test-gate:
     name: Test gate (lint + unit + e2e)
+    if: github.event_name == 'push'
     runs-on: windows-latest
     steps:
       - name: Checkout code
@@ -152,6 +157,9 @@ jobs:
     # shipped a .dmg. The comment on test-gate has always claimed both builds
     # wait for it; now they do.
     needs: test-gate
+    # On a tag, only after a green test gate. On a trial run the gate is skipped
+    # on purpose, and that must not skip this job with it.
+    if: ${{ !cancelled() && (needs.test-gate.result == 'success' || github.event_name == 'workflow_dispatch') }}
     permissions:
       contents: write
     steps:
@@ -205,17 +213,70 @@ jobs:
           CSC_IDENTITY_AUTO_DISCOVERY: false
         run: npx electron-builder --mac --publish never
 
+      # Both DMGs are built here, on the Apple Silicon runner: package.json's mac
+      # target lists arm64 and x64, and electron-builder fetches sqlite3's
+      # darwin-x64 prebuild for the Intel app. A wrong-architecture native module
+      # would only show up as a crash on a real Intel Mac, so prove each app's
+      # sqlite3 and Electron binary are the architecture its DMG is named for.
+      - name: Check each Mac app is built for its own architecture
+        shell: bash
+        run: |
+          set -euo pipefail
+          check() {  # <app dir> <arch>
+            local app="$1" want="$2" bad=0
+            [ -d "$app" ] || { echo "::error::$app is missing"; exit 1; }
+            while IFS= read -r f; do
+              got=$(lipo -archs "$f")
+              echo "$want  $got  ${f#"$app"/}"
+              [ "$got" = "$want" ] || bad=1
+            done < <(find "$app" \( -name 'node_sqlite3.node' -o -path '*/Contents/MacOS/*' -type f \) | grep -v '\.dylib$' | head -20)
+            [ "$(find "$app" -name node_sqlite3.node | wc -l)" -ge 1 ] || { echo "::error::no sqlite3 module in $app"; exit 1; }
+            [ "$bad" = 0 ] || { echo "::error::$app holds binaries that are not $want"; exit 1; }
+          }
+          # electron-builder puts each arch in its own folder (mac-arm64, and mac
+          # or mac-x64 for Intel). Judge each app by its main binary's folder name.
+          seen=""
+          for app in dist/mac*/*.app; do
+            case "$(basename "$(dirname "$app")")" in
+              mac-arm64) want=arm64 ;;
+              mac|mac-x64) want=x86_64 ;;
+              *) echo "::error::unexpected build folder for $app"; exit 1 ;;
+            esac
+            check "$app" "$want"; seen="$seen $want"
+          done
+          case "$seen" in *arm64*) ;; *) echo "::error::no Apple Silicon app was built"; exit 1 ;; esac
+          case "$seen" in *x86_64*) ;; *) echo "::error::no Intel app was built"; exit 1 ;; esac
+          ls -la dist/*.dmg
+          v=$(node -p "require('./package.json').version")
+          for a in arm64 x64; do
+            [ -f "dist/EVE-Carbon-$v-$a.dmg" ] || { echo "::error::dist/EVE-Carbon-$v-$a.dmg was not built"; exit 1; }
+          done
+
+      - name: Attach the trial DMGs to the run
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v7
+        with:
+          name: mac-trial-dmgs
+          path: dist/*.dmg
+          retention-days: 14
+
       # The same notes the Windows job writes: see there.
       - name: Write the release notes
+        if: github.event_name == 'push'
         env:
           TAG: ${{ github.ref_name }}
         run: node scripts/release-notes.js write "$TAG" RELEASE_NOTES.md
         shell: bash
 
       - name: Upload to GitHub Release
+        if: github.event_name == 'push'
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/*.dmg
+          # arm64 FIRST: copies of EVE Carbon from before the Intel build open the
+          # first .dmg on the release, and nearly every Mac user is on Apple Silicon.
+          files: |
+            dist/*-arm64.dmg
+            dist/*-x64.dmg
           body_path: RELEASE_NOTES.md
           tag_name: ${{ github.ref_name }}
           prerelease: false

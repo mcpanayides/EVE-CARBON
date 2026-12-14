@@ -30,11 +30,12 @@ test('the current version has its own section', () => {
 
 test('what would be wrong with a published release is said', () => {
   const asset = (name, state = 'uploaded') => ({ name, state });
-  const good = { body: 'notes\r\n', draft: false, prerelease: false, assets: [asset('a.exe'), asset('a.dmg')] };
+  const good = { body: 'notes\r\n', draft: false, prerelease: false, assets: [asset('a.exe'), asset('a-arm64.dmg'), asset('a-x64.dmg')] };
   assert.deepStrictEqual(releaseProblems(good, 'notes\n'), []);
+  assert.deepStrictEqual(releaseProblems({ ...good, assets: [asset('a.exe'), asset('a-arm64.dmg')] }, 'notes'), ['no -x64.dmg on the release']);
   assert.deepStrictEqual(releaseProblems({ ...good, body: null }, 'notes'), ['the release has no notes']);   // v4.1.4
   assert.deepStrictEqual(releaseProblems({ ...good, body: 'other' }, 'notes'), ['the release notes are not the changelog section']);
-  assert.deepStrictEqual(releaseProblems({ ...good, assets: [asset('a.exe'), asset('a.dmg', 'starter')] }, 'notes'), ['no .dmg on the release']);
+  assert.deepStrictEqual(releaseProblems({ ...good, assets: [asset('a.exe'), asset('a-arm64.dmg', 'starter'), asset('a-x64.dmg')] }, 'notes'), ['no -arm64.dmg on the release']);
   assert.strictEqual(releaseProblems({ ...good, draft: true, prerelease: true }, 'notes').length, 2);
 });
 
@@ -49,4 +50,36 @@ test('every job that publishes carries the notes, and the result is checked', ()
   }
   assert.deepStrictEqual(jobs['check-release'].needs, ['build-windows', 'build-mac']);
   assert.ok(jobs['check-release'].steps.some(s => /release-notes\.js check/.test(s.run || '')));
+});
+
+// ── Intel and Apple Silicon Macs ─────────────────────────────────────────────
+const { pickInstallerAsset } = require('../src/ipc/updater_ipc');
+
+test('each machine is offered its own installer', () => {
+  const both = ['EVE-Carbon.Setup.4.2.0.exe', 'EVE-Carbon-4.2.0-arm64.dmg', 'EVE-Carbon-4.2.0-x64.dmg'].map(name => ({ name }));
+  assert.strictEqual(pickInstallerAsset(both, 'darwin', 'arm64').name, 'EVE-Carbon-4.2.0-arm64.dmg');
+  assert.strictEqual(pickInstallerAsset(both, 'darwin', 'x64').name, 'EVE-Carbon-4.2.0-x64.dmg');
+  assert.strictEqual(pickInstallerAsset([...both].reverse(), 'darwin', 'arm64').name, 'EVE-Carbon-4.2.0-arm64.dmg', 'order does not matter');
+  assert.strictEqual(pickInstallerAsset(both, 'win32', 'x64').name, 'EVE-Carbon.Setup.4.2.0.exe');
+  // A release from before the Intel build: Apple Silicon still updates, an
+  // Intel Mac is sent to the release page rather than an app it cannot run.
+  const armOnly = both.slice(0, 2);
+  assert.strictEqual(pickInstallerAsset(armOnly, 'darwin', 'arm64').name, 'EVE-Carbon-4.2.0-arm64.dmg');
+  assert.strictEqual(pickInstallerAsset(armOnly, 'darwin', 'x64'), undefined);
+  assert.strictEqual(pickInstallerAsset(null, 'darwin', 'arm64'), undefined);
+});
+
+test('the Mac build makes both DMGs, checks their binaries, and uploads arm64 first', () => {
+  const { build } = require('../package.json');
+  const dmg = build.mac.target.find(t => t.target === 'dmg');
+  assert.deepStrictEqual(dmg.arch, ['arm64', 'x64']);
+  assert.match(build.mac.artifactName, /\$\{arch\}\.\$\{ext\}$/, 'the Intel DMG is named -x64, not left unsuffixed');
+  const { jobs } = yaml.load(fs.readFileSync(path.join(REPO, '.github', 'workflows', 'main.yml'), 'utf8'));
+  const steps = jobs['build-mac'].steps;
+  const built = steps.findIndex(s => /electron-builder --mac/.test(s.run || ''));
+  const checked = steps.findIndex(s => /lipo -archs/.test(s.run || ''));
+  const uploaded = steps.findIndex(s => /action-gh-release/.test(s.uses || ''));
+  assert.ok(built < checked && checked < uploaded, 'built, then checked, then uploaded');
+  const files = steps[uploaded].with.files.trim().split('\n').map(s => s.trim());
+  assert.deepStrictEqual(files, ['dist/*-arm64.dmg', 'dist/*-x64.dmg']);
 });

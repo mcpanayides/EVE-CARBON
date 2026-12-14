@@ -79,7 +79,16 @@
       "displayLanguageSelector": false
     },
     "mac": {
-      "target": "dmg",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "${productName}-${version}-${arch}.${ext}",
       "icon": "assets/icon.icns",
       "identity": null
     },

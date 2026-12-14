@@ -30,6 +30,16 @@ See `test/updater_critical.test.js`.
 
 ---
 
+## [4.1.6] - Unreleased
+
+### Added
+- **EVE Carbon for Intel Macs.** Each release now has two Mac downloads:
+  `-arm64.dmg` for Apple Silicon (M1 and later) and `-x64.dmg` for Intel Macs. The
+  update prompt picks the right one for your Mac, and sends an Intel Mac to the
+  downloads page rather than a build it can't run. Needs macOS 12 or later.
+
+---
+
 ## [4.1.5] - 2026-12-14
 
 Fewer game-data downloads, a chat log folder setting, and up-to-date foundations.

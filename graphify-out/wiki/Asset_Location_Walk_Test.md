@@ -22,8 +22,8 @@
 ## Relationships
 
 - [Character Database](Character_Database.md) (3 shared connections)
-- [Demo Mode Test](Demo_Mode_Test.md) (2 shared connections)
-- [Palette Accent Split Test](Palette_Accent_Split_Test.md) (1 shared connections)
+- [Presence Worker Test](Presence_Worker_Test.md) (2 shared connections)
+- [Dashboard FW Test](Dashboard_FW_Test.md) (1 shared connections)
 
 ## Source Files
 

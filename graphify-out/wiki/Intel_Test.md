@@ -36,7 +36,7 @@
 - [Intel Service](Intel_Service.md) (8 shared connections)
 - [Proximity](Proximity.md) (5 shared connections)
 - [Intel Zkill Stream Test](Intel_Zkill_Stream_Test.md) (2 shared connections)
-- [Demo Mode Test](Demo_Mode_Test.md) (2 shared connections)
+- [Presence Worker Test](Presence_Worker_Test.md) (2 shared connections)
 - [Chatlog Reader](Chatlog_Reader.md) (1 shared connections)
 
 ## Source Files

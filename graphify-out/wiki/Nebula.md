@@ -20,7 +20,7 @@
 
 ## Relationships
 
-- [Demo Mode Test](Demo_Mode_Test.md) (1 shared connections)
+- [Presence Worker Test](Presence_Worker_Test.md) (1 shared connections)
 
 ## Source Files
 

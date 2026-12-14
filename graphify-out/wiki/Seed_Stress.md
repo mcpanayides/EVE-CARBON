@@ -33,10 +33,10 @@
 
 ## Relationships
 
-- [Performance Mode Spec](Performance_Mode_Spec.md) (7 shared connections)
-- [Asset Valuation Test](Asset_Valuation_Test.md) (2 shared connections)
+- [Dashboard FW Test](Dashboard_FW_Test.md) (6 shared connections)
+- [Demo Data Spec](Demo_Data_Spec.md) (2 shared connections)
+- [Alliance Packs Spec](Alliance_Packs_Spec.md) (2 shared connections)
 - [Character Database](Character_Database.md) (1 shared connections)
-- [Demo Data Spec](Demo_Data_Spec.md) (1 shared connections)
 
 ## Source Files
 

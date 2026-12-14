@@ -33,8 +33,8 @@
 
 - [Intel Service](Intel_Service.md) (6 shared connections)
 - [Intel IPC](Intel_IPC.md) (4 shared connections)
-- [Character IPC](Character_IPC.md) (2 shared connections)
-- [Demo Mode Test](Demo_Mode_Test.md) (2 shared connections)
+- [Forum IPC](Forum_IPC.md) (2 shared connections)
+- [Presence Worker Test](Presence_Worker_Test.md) (2 shared connections)
 
 ## Source Files
 

@@ -1,67 +1,66 @@
 # Forum IPC
 
-> 32 nodes · cohesion 0.08
+> 40 nodes · cohesion 0.07
 
 ## Key Concepts
 
-- **electron** (20 connections) — `package.json`
+- **app_ident.js** (21 connections) — `src/app_ident.js`
+- **esi_client.test.js** (13 connections) — `test/esi_client.test.js`
+- **src_app_ident_esi_base** (12 connections)
+- **APP_USER_AGENT** (11 connections) — `src/app_ident.js`
+- **character_ipc.js** (9 connections) — `src/ipc/character_ipc.js`
 - **forum_ipc.js** (9 connections) — `src/ipc/forum_ipc.js`
-- **intel_ipc.js** (8 connections) — `src/ipc/intel_ipc.js`
-- **config_ipc.js** (6 connections) — `src/ipc/config_ipc.js`
-- **config_merge.test.js** (6 connections) — `test/config_merge.test.js`
-- **mergeAppConfig()** (5 connections) — `src/config_merge.js`
+- **demo_fixtures.test.js** (9 connections) — `test/demo_fixtures.test.js`
+- **esi_headers.test.js** (9 connections) — `test/esi_headers.test.js`
+- **assets_ipc.js** (6 connections) — `src/ipc/assets_ipc.js`
 - **registerForumHandlers()** (5 connections) — `src/ipc/forum_ipc.js`
-- **_serveDemoForum()** (4 connections) — `main.js`
-- **_setDemoForumCookies()** (4 connections) — `main.js`
-- **config_merge.js** (4 connections) — `src/config_merge.js`
-- **station_ipc.js** (4 connections) — `src/ipc/station_ipc.js`
-- **preload.js** (4 connections) — `src/preload.js`
-- **registerConfigHandlers()** (3 connections) — `src/ipc/config_ipc.js`
+- **esi.js** (5 connections) — `src/shared/esi.js`
+- **registerAssetHandlers()** (4 connections) — `src/ipc/assets_ipc.js`
+- **registerCharacterHandlers()** (3 connections) — `src/ipc/character_ipc.js`
 - **_forumScraper()** (3 connections) — `src/ipc/forum_ipc.js`
-- **isPlainObject()** (2 connections) — `src/config_merge.js`
+- **src_app_ident_esi** (3 connections)
+- **src_app_ident_esi_compatibility_date** (3 connections)
 - **classify()** (2 connections) — `src/ipc/forum_ipc.js`
 - **tableData()** (2 connections) — `src/ipc/forum_ipc.js`
 - **keepForumLogin()** (2 connections) — `src/ipc/forum_ipc.js`
-- **registerStationHandlers()** (2 connections) — `src/ipc/station_ipc.js`
-- **src_demo_forum_base** (2 connections)
-- **{ ipcMain }** (1 connections) — `src/ipc/config_ipc.js`
-- **{ BrowserWindow, session, net }** (1 connections) — `src/ipc/forum_ipc.js`
-- **FORUM_SCRAPER_SRC** (1 connections) — `src/ipc/forum_ipc.js`
-- **{ BrowserWindow }** (1 connections) — `src/ipc/intel_ipc.js`
-- **fs** (1 connections) — `src/ipc/intel_ipc.js`
-- *... and 7 more nodes in this community*
+- **syncAssetsInternal()** (1 connections) — `src/ipc/assets_ipc.js`
+- **worker()** (1 connections) — `src/ipc/assets_ipc.js`
+- **fetchZkillFeed()** (1 connections) — `src/ipc/character_ipc.js`
+- **headers()** (1 connections) — `src/shared/esi.js`
+- **url()** (1 connections) — `src/shared/esi.js`
+- **u()** (1 connections) — `test/demo_fixtures.test.js`
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Electron Main Process](Electron_Main_Process.md) (10 shared connections)
-- [Character IPC](Character_IPC.md) (4 shared connections)
-- [Demo Alliance Forum](Demo_Alliance_Forum.md) (3 shared connections)
-- [Performance Mode Spec](Performance_Mode_Spec.md) (3 shared connections)
-- [Intel IPC](Intel_IPC.md) (2 shared connections)
-- [Demo Mode Test](Demo_Mode_Test.md) (2 shared connections)
-- [NPM Dev Dependencies](NPM_Dev_Dependencies.md) (2 shared connections)
-- [Auto Updater](Auto_Updater.md) (2 shared connections)
-- [Account & Auth IPC](Account_&_Auth_IPC.md) (1 shared connections)
-- [ESI IPC](ESI_IPC.md) (1 shared connections)
-- [Fleet Mining](Fleet_Mining.md) (1 shared connections)
-- [Map IPC](Map_IPC.md) (1 shared connections)
+- [Electron Main Process](Electron_Main_Process.md) (11 shared connections)
+- [Auto Updater](Auto_Updater.md) (6 shared connections)
+- [Presence Worker Test](Presence_Worker_Test.md) (6 shared connections)
+- [ESI IPC](ESI_IPC.md) (3 shared connections)
+- [Station & Structure Locator](Station_&_Structure_Locator.md) (3 shared connections)
+- [Fetch SDE](Fetch_SDE.md) (2 shared connections)
+- [Intel Zkill Stream Test](Intel_Zkill_Stream_Test.md) (2 shared connections)
+- [Alert Rules](Alert_Rules.md) (2 shared connections)
+- [HTTP Request Broker](HTTP_Request_Broker.md) (2 shared connections)
+- [Account & Auth IPC](Account_&_Auth_IPC.md) (2 shared connections)
+- [Force Projection](Force_Projection.md) (2 shared connections)
+- [PI IPC](PI_IPC.md) (2 shared connections)
 
 ## Source Files
 
-- `main.js`
-- `package.json`
-- `src/config_merge.js`
-- `src/ipc/config_ipc.js`
+- `src/app_ident.js`
+- `src/ipc/assets_ipc.js`
+- `src/ipc/character_ipc.js`
 - `src/ipc/forum_ipc.js`
-- `src/ipc/intel_ipc.js`
-- `src/ipc/station_ipc.js`
-- `src/preload.js`
-- `test/config_merge.test.js`
+- `src/shared/esi.js`
+- `test/demo_fixtures.test.js`
+- `test/esi_client.test.js`
+- `test/esi_headers.test.js`
 
 ## Audit Trail
 
-- EXTRACTED: 66 (93%)
-- INFERRED: 5 (7%)
+- EXTRACTED: 95 (94%)
+- INFERRED: 6 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

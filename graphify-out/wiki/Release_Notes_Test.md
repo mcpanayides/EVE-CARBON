@@ -20,11 +20,11 @@
 
 ## Relationships
 
-- [Performance Mode Spec](Performance_Mode_Spec.md) (4 shared connections)
+- [Dashboard FW Test](Dashboard_FW_Test.md) (4 shared connections)
 - [Auto Updater](Auto_Updater.md) (3 shared connections)
 - [NPM Dev Dependencies](NPM_Dev_Dependencies.md) (2 shared connections)
-- [Demo Mode Test](Demo_Mode_Test.md) (2 shared connections)
-- [Character IPC](Character_IPC.md) (1 shared connections)
+- [Presence Worker Test](Presence_Worker_Test.md) (2 shared connections)
+- [Forum IPC](Forum_IPC.md) (1 shared connections)
 - [Electron Builder Config](Electron_Builder_Config.md) (1 shared connections)
 - [Theme IPC](Theme_IPC.md) (1 shared connections)
 

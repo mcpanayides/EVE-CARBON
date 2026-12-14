@@ -24,9 +24,9 @@
 - [Electron Main Process](Electron_Main_Process.md) (3 shared connections)
 - [Upkeep Test](Upkeep_Test.md) (2 shared connections)
 - [SDE Fetch & Build](SDE_Fetch_&_Build.md) (2 shared connections)
-- [Performance Mode Spec](Performance_Mode_Spec.md) (2 shared connections)
+- [Dashboard FW Test](Dashboard_FW_Test.md) (2 shared connections)
 - [Fetch SDE](Fetch_SDE.md) (1 shared connections)
-- [NPM Runtime Dependencies](NPM_Runtime_Dependencies.md) (1 shared connections)
+- [Fleet Ops Test](Fleet_Ops_Test.md) (1 shared connections)
 
 ## Source Files
 

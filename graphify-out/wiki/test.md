@@ -2,7 +2,7 @@
 
 > God node · 45 connections · `e2e/support/electron-app.js`
 
-**Community:** [Alliance Packs Spec](Alliance_Packs_Spec.md)
+**Community:** [Electron App](Electron_App.md)
 
 ## Connections by Relation
 

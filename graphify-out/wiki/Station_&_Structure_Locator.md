@@ -33,10 +33,10 @@
 
 ## Relationships
 
-- [Character IPC](Character_IPC.md) (3 shared connections)
-- [Demo Mode Test](Demo_Mode_Test.md) (2 shared connections)
+- [Forum IPC](Forum_IPC.md) (3 shared connections)
+- [Presence Worker Test](Presence_Worker_Test.md) (2 shared connections)
 - [Electron Main Process](Electron_Main_Process.md) (1 shared connections)
-- [Auto Updater](Auto_Updater.md) (1 shared connections)
+- [Account & Auth IPC](Account_&_Auth_IPC.md) (1 shared connections)
 
 ## Source Files
 

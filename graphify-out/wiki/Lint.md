@@ -31,10 +31,10 @@
 
 ## Relationships
 
-- [Performance Mode Spec](Performance_Mode_Spec.md) (2 shared connections)
+- [Dashboard FW Test](Dashboard_FW_Test.md) (2 shared connections)
 - [Chart Umd (bn)](Chart_Umd_bn.md) (1 shared connections)
 - [Auto Updater](Auto_Updater.md) (1 shared connections)
-- [Modern Layout Shipped Test](Modern_Layout_Shipped_Test.md) (1 shared connections)
+- [ESI Audit](ESI_Audit.md) (1 shared connections)
 
 ## Source Files
 

@@ -18,7 +18,7 @@
 
 - [Electron Main Process](Electron_Main_Process.md) (3 shared connections)
 - [Main Process ESI & Cache Layer](Main_Process_ESI_&_Cache_Layer.md) (2 shared connections)
-- [Character IPC](Character_IPC.md) (2 shared connections)
+- [Forum IPC](Forum_IPC.md) (2 shared connections)
 
 ## Source Files
 

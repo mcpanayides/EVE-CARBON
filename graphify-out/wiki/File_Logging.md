@@ -1,10 +1,11 @@
 # File Logging
 
-> 20 nodes · cohesion 0.21
+> 28 nodes · cohesion 0.13
 
 ## Key Concepts
 
 - **file_log.js** (24 connections) — `src/file_log.js`
+- **file_log.test.js** (13 connections) — `test/file_log.test.js`
 - **write()** (7 connections) — `src/file_log.js`
 - **closeFd()** (6 connections) — `src/file_log.js`
 - **clear()** (5 connections) — `src/file_log.js`
@@ -20,25 +21,32 @@
 - **stat()** (2 connections) — `src/file_log.js`
 - **stop()** (2 connections) — `src/file_log.js`
 - **tail()** (2 connections) — `src/file_log.js`
+- **fresh()** (2 connections) — `test/file_log.test.js`
+- **tmpDir()** (2 connections) — `test/file_log.test.js`
 - **fs** (1 connections) — `src/file_log.js`
 - **os** (1 connections) — `src/file_log.js`
 - **path** (1 connections) — `src/file_log.js`
 - **REDACTIONS** (1 connections) — `src/file_log.js`
+- **assert** (1 connections) — `test/file_log.test.js`
+- **fs** (1 connections) — `test/file_log.test.js`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Performance Mode Spec](Performance_Mode_Spec.md) (2 shared connections)
-- [Asset Valuation Test](Asset_Valuation_Test.md) (2 shared connections)
+- [Dashboard FW Test](Dashboard_FW_Test.md) (4 shared connections)
+- [Alliance Packs Spec](Alliance_Packs_Spec.md) (2 shared connections)
+- [Presence Worker Test](Presence_Worker_Test.md) (2 shared connections)
 - [Electron Main Process](Electron_Main_Process.md) (1 shared connections)
 
 ## Source Files
 
 - `src/file_log.js`
+- `test/file_log.test.js`
 
 ## Audit Trail
 
-- EXTRACTED: 36 (82%)
-- INFERRED: 8 (18%)
+- EXTRACTED: 49 (86%)
+- INFERRED: 8 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

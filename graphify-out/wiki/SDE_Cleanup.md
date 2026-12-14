@@ -14,7 +14,7 @@
 ## Relationships
 
 - [SDE Update Test](SDE_Update_Test.md) (3 shared connections)
-- [Performance Mode Spec](Performance_Mode_Spec.md) (2 shared connections)
+- [Dashboard FW Test](Dashboard_FW_Test.md) (2 shared connections)
 - [Electron Main Process](Electron_Main_Process.md) (1 shared connections)
 - [SDE Fetch & Build](SDE_Fetch_&_Build.md) (1 shared connections)
 

@@ -1,12 +1,10 @@
 # PI Model
 
-> 34 nodes · cohesion 0.08
+> 18 nodes · cohesion 0.18
 
 ## Key Concepts
 
 - **pi_model.js** (19 connections) — `src/shared/pi_model.js`
-- **pi_model.test.js** (11 connections) — `test/pi_model.test.js`
-- **pi_roles.test.js** (9 connections) — `test/pi_roles.test.js`
 - **tierOf()** (5 connections) — `src/shared/pi_model.js`
 - **colonyBudget()** (4 connections) — `src/shared/pi_model.js`
 - **rolesForCcu()** (4 connections) — `src/shared/pi_model.js`
@@ -24,27 +22,19 @@
 - **indexSchematics()** (1 connections) — `src/shared/pi_model.js`
 - **rawFixFor()** (1 connections) — `src/shared/pi_model.js`
 - **tallyNetwork()** (1 connections) — `src/shared/pi_model.js`
-- **extractor()** (1 connections) — `test/pi_model.test.js`
-- **factory()** (1 connections) — `test/pi_model.test.js`
-- **idx()** (1 connections) — `test/pi_model.test.js`
-- **perPlanet()** (1 connections) — `test/pi_model.test.js`
-- **alloc()** (1 connections) — `test/pi_roles.test.js`
-- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Demo Mode Test](Demo_Mode_Test.md) (4 shared connections)
+- [Presence Worker Test](Presence_Worker_Test.md) (2 shared connections)
 
 ## Source Files
 
 - `src/shared/pi_model.js`
-- `test/pi_model.test.js`
-- `test/pi_roles.test.js`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (65%)
-- INFERRED: 17 (35%)
+- EXTRACTED: 13 (43%)
+- INFERRED: 17 (57%)
 - AMBIGUOUS: 0 (0%)
 
 ---

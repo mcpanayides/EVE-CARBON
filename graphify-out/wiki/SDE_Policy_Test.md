@@ -26,7 +26,7 @@
 
 - [SDE Fetch & Build](SDE_Fetch_&_Build.md) (2 shared connections)
 - [Electron Main Process](Electron_Main_Process.md) (2 shared connections)
-- [Demo Mode Test](Demo_Mode_Test.md) (2 shared connections)
+- [Presence Worker Test](Presence_Worker_Test.md) (2 shared connections)
 
 ## Source Files
 

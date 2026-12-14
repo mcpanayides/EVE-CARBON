@@ -35,10 +35,10 @@
 
 - [Local Position](Local_Position.md) (12 shared connections)
 - [Chatlog Reader (createChatlogReader)](Chatlog_Reader_createChatlogReader.md) (11 shared connections)
-- [Performance Mode Spec](Performance_Mode_Spec.md) (8 shared connections)
+- [Dashboard FW Test](Dashboard_FW_Test.md) (8 shared connections)
 - [Intel IPC](Intel_IPC.md) (7 shared connections)
-- [Demo Mode Test](Demo_Mode_Test.md) (4 shared connections)
-- [Asset Valuation Test](Asset_Valuation_Test.md) (3 shared connections)
+- [Presence Worker Test](Presence_Worker_Test.md) (4 shared connections)
+- [Alliance Packs Spec](Alliance_Packs_Spec.md) (3 shared connections)
 - [Intel Service](Intel_Service.md) (2 shared connections)
 - [Intel Test](Intel_Test.md) (1 shared connections)
 

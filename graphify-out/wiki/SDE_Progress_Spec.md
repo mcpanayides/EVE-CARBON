@@ -17,7 +17,7 @@
 
 ## Relationships
 
-- [Alliance Packs Spec](Alliance_Packs_Spec.md) (3 shared connections)
+- [Electron App](Electron_App.md) (3 shared connections)
 
 ## Source Files
 

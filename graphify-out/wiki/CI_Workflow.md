@@ -1,10 +1,10 @@
 # CI Workflow
 
-> 47 nodes · cohesion 0.05
+> 48 nodes · cohesion 0.05
 
 ## Key Concepts
 
-- **steps** (6 connections) — `.github/workflows/ci.yml`
+- **steps** (7 connections) — `.github/workflows/ci.yml`
 - **build** (6 connections) — `.github/workflows/ci.yml`
 - **steps** (6 connections) — `.github/workflows/ci.yml`
 - **with** (6 connections) — `.github/workflows/ci.yml`
@@ -29,7 +29,7 @@
 - **name** (1 connections) — `.github/workflows/ci.yml`
 - **needs** (1 connections) — `.github/workflows/ci.yml`
 - **runs-on** (1 connections) — `.github/workflows/ci.yml`
-- *... and 22 more nodes in this community*
+- *... and 23 more nodes in this community*
 
 ## Relationships
 
@@ -41,7 +41,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 58 (100%)
+- EXTRACTED: 59 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -26,12 +26,11 @@
 
 ## Relationships
 
-- [Demo Mode Test](Demo_Mode_Test.md) (2 shared connections)
-- [Performance Mode Spec](Performance_Mode_Spec.md) (2 shared connections)
-- [NPM Runtime Dependencies](NPM_Runtime_Dependencies.md) (2 shared connections)
-- [Asset Valuation Test](Asset_Valuation_Test.md) (1 shared connections)
-- [Asset Index Schema](Asset_Index_Schema.md) (1 shared connections)
-- [Asset Valuation](Asset_Valuation.md) (1 shared connections)
+- [Presence Worker Test](Presence_Worker_Test.md) (2 shared connections)
+- [Dashboard FW Test](Dashboard_FW_Test.md) (2 shared connections)
+- [Fleet Ops Test](Fleet_Ops_Test.md) (2 shared connections)
+- [Asset Index Schema](Asset_Index_Schema.md) (2 shared connections)
+- [Alliance Packs Spec](Alliance_Packs_Spec.md) (1 shared connections)
 
 ## Source Files
 

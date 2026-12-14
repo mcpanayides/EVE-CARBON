@@ -19,8 +19,8 @@
 ## Relationships
 
 - [SDE Fetch & Build](SDE_Fetch_&_Build.md) (6 shared connections)
-- [Character IPC](Character_IPC.md) (2 shared connections)
-- [Performance Mode Spec](Performance_Mode_Spec.md) (2 shared connections)
+- [Forum IPC](Forum_IPC.md) (2 shared connections)
+- [Dashboard FW Test](Dashboard_FW_Test.md) (2 shared connections)
 - [SDE Build](SDE_Build.md) (1 shared connections)
 - [SDE Store](SDE_Store.md) (1 shared connections)
 - [SDE Update Test](SDE_Update_Test.md) (1 shared connections)

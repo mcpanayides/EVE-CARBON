@@ -1,11 +1,11 @@
 # Electron Builder Config
 
-> 32 nodes · cohesion 0.06
+> 31 nodes · cohesion 0.06
 
 ## Key Concepts
 
 - **build** (16 connections) — `package.json`
-- **linux** (8 connections) — `package.json`
+- **nsis** (7 connections) — `package.json`
 - **mac** (5 connections) — `package.json`
 - **win** (3 connections) — `package.json`
 - **appImage** (2 connections) — `package.json`
@@ -21,21 +21,21 @@
 - **productName** (1 connections) — `package.json`
 - **artifactName** (1 connections) — `package.json`
 - **buildResources** (1 connections) — `package.json`
-- **category** (1 connections) — `package.json`
-- **executableName** (1 connections) — `package.json`
-- **icon** (1 connections) — `package.json`
-- **maintainer** (1 connections) — `package.json`
-- **synopsis** (1 connections) — `package.json`
-- **target** (1 connections) — `package.json`
-- **vendor** (1 connections) — `package.json`
 - **artifactName** (1 connections) — `package.json`
-- *... and 7 more nodes in this community*
+- **icon** (1 connections) — `package.json`
+- **identity** (1 connections) — `package.json`
+- **target** (1 connections) — `package.json`
+- **allowToChangeInstallationDirectory** (1 connections) — `package.json`
+- **createDesktopShortcut** (1 connections) — `package.json`
+- **displayLanguageSelector** (1 connections) — `package.json`
+- **include** (1 connections) — `package.json`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
 - [Release Notes Test](Release_Notes_Test.md) (1 shared connections)
 - [NPM Dev Dependencies](NPM_Dev_Dependencies.md) (1 shared connections)
-- [Package Manifest (nsis)](Package_Manifest_nsis.md) (1 shared connections)
+- [Package Manifest (linux)](Package_Manifest_linux.md) (1 shared connections)
 
 ## Source Files
 
@@ -43,7 +43,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 34 (100%)
+- EXTRACTED: 33 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

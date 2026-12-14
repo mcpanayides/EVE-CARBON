@@ -42,8 +42,8 @@
 - [Electron Main Process](Electron_Main_Process.md) (1 shared connections)
 - [Demo Skill Sheets](Demo_Skill_Sheets.md) (1 shared connections)
 - [Demo Public Data Snapshots](Demo_Public_Data_Snapshots.md) (1 shared connections)
-- [Character IPC](Character_IPC.md) (1 shared connections)
-- [Demo Mode Test](Demo_Mode_Test.md) (1 shared connections)
+- [Forum IPC](Forum_IPC.md) (1 shared connections)
+- [Presence Worker Test](Presence_Worker_Test.md) (1 shared connections)
 - [Demo Calendar Feeds](Demo_Calendar_Feeds.md) (1 shared connections)
 
 ## Source Files

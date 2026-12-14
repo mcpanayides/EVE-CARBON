@@ -26,12 +26,12 @@
 
 ## Relationships
 
-- [Performance Mode Spec](Performance_Mode_Spec.md) (4 shared connections)
+- [Dashboard FW Test](Dashboard_FW_Test.md) (4 shared connections)
 - [Electron Main Process](Electron_Main_Process.md) (2 shared connections)
 - [SDE Store](SDE_Store.md) (2 shared connections)
-- [Demo Mode Test](Demo_Mode_Test.md) (2 shared connections)
+- [Presence Worker Test](Presence_Worker_Test.md) (2 shared connections)
 - [NPM Dev Dependencies](NPM_Dev_Dependencies.md) (1 shared connections)
-- [Asset Valuation Test](Asset_Valuation_Test.md) (1 shared connections)
+- [Alliance Packs Spec](Alliance_Packs_Spec.md) (1 shared connections)
 
 ## Source Files
 

@@ -41,8 +41,8 @@
 - [Chatlog Reader (createChatlogReader)](Chatlog_Reader_createChatlogReader.md) (4 shared connections)
 - [Intel IPC](Intel_IPC.md) (2 shared connections)
 - [Chatlog Reader](Chatlog_Reader.md) (2 shared connections)
-- [Demo Mode Test](Demo_Mode_Test.md) (2 shared connections)
-- [Performance Mode Spec](Performance_Mode_Spec.md) (2 shared connections)
+- [Presence Worker Test](Presence_Worker_Test.md) (2 shared connections)
+- [Dashboard FW Test](Dashboard_FW_Test.md) (2 shared connections)
 - [Main Process ESI & Cache Layer](Main_Process_ESI_&_Cache_Layer.md) (1 shared connections)
 - [Chart Umd](Chart_Umd.md) (1 shared connections)
 

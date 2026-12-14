@@ -34,17 +34,17 @@
 ## Relationships
 
 - [Main Process ESI & Cache Layer](Main_Process_ESI_&_Cache_Layer.md) (36 shared connections)
-- [Forum IPC](Forum_IPC.md) (10 shared connections)
-- [Character IPC](Character_IPC.md) (9 shared connections)
+- [Forum IPC](Forum_IPC.md) (11 shared connections)
 - [Electron Main Process (loadConfig)](Electron_Main_Process_loadConfig.md) (9 shared connections)
-- [Valuation IPC](Valuation_IPC.md) (4 shared connections)
-- [Auto Updater](Auto_Updater.md) (4 shared connections)
-- [Presence](Presence.md) (4 shared connections)
-- [Account & Auth IPC](Account_&_Auth_IPC.md) (4 shared connections)
+- [Auto Updater](Auto_Updater.md) (8 shared connections)
+- [Presence](Presence.md) (5 shared connections)
+- [Account & Auth IPC](Account_&_Auth_IPC.md) (5 shared connections)
+- [Asset Index Schema](Asset_Index_Schema.md) (4 shared connections)
 - [SDE Store](SDE_Store.md) (3 shared connections)
+- [Theme IPC](Theme_IPC.md) (3 shared connections)
 - [PI IPC](PI_IPC.md) (3 shared connections)
 - [Jump Gates IPC](Jump_Gates_IPC.md) (3 shared connections)
-- [Performance Mode Spec](Performance_Mode_Spec.md) (3 shared connections)
+- [SDE Update Test](SDE_Update_Test.md) (2 shared connections)
 
 ## Source Files
 

@@ -29,7 +29,8 @@
 
 ## Relationships
 
-- [Performance Mode Spec](Performance_Mode_Spec.md) (3 shared connections)
+- [Dashboard FW Test](Dashboard_FW_Test.md) (2 shared connections)
+- [Demo Data Spec](Demo_Data_Spec.md) (1 shared connections)
 
 ## Source Files
 

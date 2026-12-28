@@ -136,7 +136,7 @@ jobs:
         shell: bash
 
       - name: Upload to GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: dist/*.exe
           body_path: RELEASE_NOTES.md
@@ -270,7 +270,7 @@ jobs:
 
       - name: Upload to GitHub Release
         if: github.event_name == 'push'
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           # arm64 FIRST: copies of EVE Carbon from before the Intel build open the
           # first .dmg on the release, and nearly every Mac user is on Apple Silicon.
@@ -383,7 +383,7 @@ jobs:
 
       - name: Upload to GitHub Release
         if: github.event_name == 'push'
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: |
             dist/*.AppImage
